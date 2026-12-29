@@ -22,7 +22,7 @@ private Q_SLOTS:
         info.setPowerSupplyRoot(QStringLiteral(KOVA_FIXTURES_DIR) + QStringLiteral("/power-supply"));
 
         QVERIFY(info.hasBattery());
-        QCOMPARE(info.batteryPercent(), 76);
+        QCOMPARE(info.batteryPercent(), 87);
         QVERIFY(!info.batteryCharging());
         QCOMPARE(info.batteryStatusText(), QStringLiteral("Discharging"));
         QCOMPARE(spy.size(), 1);

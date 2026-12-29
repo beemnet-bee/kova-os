@@ -28,16 +28,20 @@ qt_add_qml_module(kova_ui
     SOURCES
         src/iconimageprovider.h
         src/iconimageprovider.cpp
+        src/fonts.cpp
 )
 
 # Branding assets are embedded so the module is self-contained.
 file(GLOB_RECURSE KOVA_ICON_FILES CONFIGURE_DEPENDS "${KOVA_BRANDING_DIR}/icons/kova/*.svg")
+file(GLOB KOVA_APP_ICON_FILES CONFIGURE_DEPENDS "${KOVA_BRANDING_DIR}/icons/apps/*.svg")
 file(GLOB KOVA_WALLPAPER_FILES CONFIGURE_DEPENDS "${KOVA_BRANDING_DIR}/wallpapers/*.svg")
 file(GLOB KOVA_LOGO_FILES CONFIGURE_DEPENDS "${KOVA_BRANDING_DIR}/logo/*.svg")
+file(GLOB KOVA_FONT_FILES CONFIGURE_DEPENDS "${KOVA_BRANDING_DIR}/fonts/Inter/*.ttf")
 qt_add_resources(kova_ui "kova_branding"
     PREFIX "/kova"
     BASE "${KOVA_BRANDING_DIR}"
-    FILES ${KOVA_ICON_FILES} ${KOVA_WALLPAPER_FILES} ${KOVA_LOGO_FILES}
+    FILES ${KOVA_ICON_FILES} ${KOVA_APP_ICON_FILES} ${KOVA_WALLPAPER_FILES} ${KOVA_LOGO_FILES}
+           ${KOVA_FONT_FILES}
 )
 
 target_include_directories(kova_ui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")

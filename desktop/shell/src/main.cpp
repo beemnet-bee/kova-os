@@ -23,6 +23,7 @@
 #endif
 
 using Kova::ShellSetup::earlyInit;
+using Kova::ShellSetup::prepareEngine;
 
 namespace {
 
@@ -78,7 +79,10 @@ int main(int argc, char* argv[]) {
     earlyInit();
 
     QQmlApplicationEngine engine;
+    prepareEngine(engine);
 
+    if (parser.isSet(fixturesOption))
+        qputenv("KOVA_SHELL_FIXTURES", "1");
     StartupOptions options(parser.value(stateOption), parser.isSet(fixturesOption));
     engine.rootContext()->setContextProperty(QStringLiteral("kovaStartup"), &options);
 

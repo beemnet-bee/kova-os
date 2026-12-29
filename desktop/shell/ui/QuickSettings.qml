@@ -3,7 +3,9 @@ import Kova.Ui
 import Kova.Shell
 
 /**
- * Control center on the right of the desktop.
+ * Control center on the right of the desktop, matching the product design:
+ * header, four main toggles, brightness and volume sliders, three secondary
+ * tiles and the media card.
  *
  * Dark mode works now. Controls for network, Bluetooth, audio, brightness,
  * airplane mode and battery saving light up as their system services are
@@ -13,11 +15,12 @@ import Kova.Shell
 GlassPanel {
     id: root
 
-    readonly property real panelWidth: Theme.px(320)
+    readonly property real panelWidth: Theme.px(370)
+    readonly property bool demoMedia: ShellState.fixtures
 
     width: panelWidth
-    height: layout.implicitHeight + 2 * Theme.spaceLg
-    radius: Theme.radiusLg
+    height: layout.implicitHeight + 2 * Theme.px(22)
+    radius: Theme.px(22)
     strong: true
 
     Column {
@@ -25,20 +28,20 @@ GlassPanel {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: Theme.spaceLg
-        spacing: Theme.spaceLg
+        anchors.margins: Theme.px(22)
+        spacing: Theme.px(20)
 
         // ---- Header ---------------------------------------------------------
         Item {
             width: parent.width
-            height: Theme.px(28)
+            height: Theme.px(30)
 
             Text {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Quick Settings")
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeHeading
+                font.pixelSize: Theme.px(17)
                 font.weight: Font.Bold
                 color: Theme.p.textPrimary
             }
@@ -46,14 +49,14 @@ GlassPanel {
                 id: settingsButton
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                width: Theme.iconSizeLg
-                height: Theme.iconSizeLg
+                width: Theme.px(24)
+                height: Theme.px(24)
 
                 Icon {
                     anchors.centerIn: parent
                     name: "settings"
-                    size: Theme.iconSizeMd
-                    color: Theme.p.textSecondary
+                    size: Theme.px(22)
+                    color: Theme.p.textPrimary
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -70,7 +73,7 @@ GlassPanel {
 
         // ---- Main toggles ------------------------------------------------------
         Row {
-            spacing: Theme.spaceMd
+            spacing: Theme.px(12)
 
             component ToggleTile: Rectangle {
                 id: tile
@@ -80,9 +83,9 @@ GlassPanel {
                 property string unavailableText: qsTr("Not available on this system.")
                 signal toggled()
 
-                width: Theme.px(58)
+                width: Theme.px(64)
                 height: width
-                radius: Theme.radiusMd
+                radius: Theme.px(18)
                 color: tile.active ? tile.pressed ? Qt.darker(Theme.p.accent, 1.1) : Theme.p.accent
                     : (tile.hovered ? Theme.p.surfaceAlt : Theme.p.tileInactive)
                 border.width: 1
@@ -94,8 +97,8 @@ GlassPanel {
                 Icon {
                     anchors.centerIn: parent
                     name: tile.icon
-                    size: Theme.iconSizeXl
-                    color: tile.active ? Theme.p.textOnAccent : (tile.available ? Theme.p.textPrimary : Theme.p.textDisabled)
+                    size: Theme.px(28)
+                    color: tile.active ? "#FFFFFF" : (tile.available ? Theme.p.textPrimary : Theme.p.textDisabled)
                 }
                 MouseArea {
                     id: tileMouse
@@ -113,6 +116,7 @@ GlassPanel {
 
             ToggleTile {
                 icon: "wifi"
+                active: SystemInfo.networkAvailable
                 available: SystemInfo.networkAvailable
                 unavailableText: qsTr("Network management is not available on this system.")
                 onToggled: root.pending("Wi-Fi")
@@ -141,67 +145,76 @@ GlassPanel {
         // ---- Sliders -----------------------------------------------------------
         // Brightness and volume show the real level once their services are
         // connected (milestone 3). Until then the control is disabled and
-        // explains itself instead of displaying a made-up level.
+        // explains itself instead of displaying a made-up level. In demo mode
+        // the design values are shown so the layout can be compared.
         component SliderRow: Item {
             id: sliderRow
             property string icon
+            property real value: 0
             property string valueText
+            property bool demo: false
             property string accessibleName
             property string pendingFeature
 
             width: parent.width
-            height: Theme.px(28)
+            height: Theme.px(30)
 
             Row {
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spaceMd
+                spacing: Theme.px(14)
 
                 Icon {
                     name: sliderRow.icon
-                    size: Theme.iconSizeMd
+                    size: Theme.px(20)
                     anchors.verticalCenter: parent.verticalCenter
                     color: Theme.p.textPrimary
                 }
                 KovaSlider {
+                    id: slider
                     anchors.verticalCenter: parent.verticalCenter
-                    width: sliderRow.width - Theme.iconSizeMd - Theme.px(44) - 2 * Theme.spaceMd
-                    available: false
+                    width: sliderRow.width - Theme.px(20) - Theme.px(48) - 2 * Theme.px(14)
+                    value: sliderRow.value
+                    available: sliderRow.demo
                     Accessible.name: sliderRow.accessibleName
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Theme.px(44)
+                    width: Theme.px(48)
                     horizontalAlignment: Text.AlignRight
                     text: sliderRow.valueText
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeCaption
+                    font.pixelSize: Theme.px(15)
                     font.weight: Font.DemiBold
-                    color: Theme.p.textSecondary
+                    color: Theme.p.textPrimary
                 }
             }
             MouseArea {
                 anchors.fill: parent
+                enabled: !sliderRow.demo
                 onClicked: root.pending(sliderRow.pendingFeature)
             }
         }
 
         SliderRow {
             icon: "sun"
-            valueText: SystemInfo.brightnessAvailable
-                ? Math.round(SystemInfo.brightnessLevel * 100) + "%" : "—"
+            value: ShellState.fixtures ? 0.70 : SystemInfo.brightnessLevel
+            valueText: ShellState.fixtures ? "70%"
+                : (SystemInfo.brightnessAvailable ? Math.round(SystemInfo.brightnessLevel * 100) + "%" : "—")
             accessibleName: qsTr("Display brightness")
             pendingFeature: qsTr("Brightness control")
         }
         SliderRow {
             icon: "sound"
-            valueText: "—"
+            value: ShellState.fixtures ? 0.40 : 0
+            valueText: ShellState.fixtures ? "40%"
+                : (SystemInfo.audioAvailable ? Math.round(0) + "%" : "—")
             accessibleName: qsTr("Volume")
             pendingFeature: qsTr("Volume control")
         }
 
         // ---- Secondary toggles ---------------------------------------------------
         Row {
-            spacing: Theme.spaceMd
+            spacing: Theme.px(12)
 
             component SmallTile: Rectangle {
                 id: small
@@ -211,9 +224,9 @@ GlassPanel {
                 property bool available: true
                 signal toggled()
 
-                width: (root.panelWidth - 2 * Theme.spaceLg - 2 * Theme.spaceMd) / 3
-                height: Theme.px(72)
-                radius: Theme.radiusMd
+                width: (root.panelWidth - 2 * Theme.px(22) - 2 * Theme.px(12)) / 3
+                height: Theme.px(88)
+                radius: Theme.px(18)
                 color: small.active ? Theme.p.accent
                     : (smallMouse.containsMouse ? Theme.p.surfaceAlt : Theme.p.tileInactive)
                 border.width: 1
@@ -222,13 +235,13 @@ GlassPanel {
 
                 Column {
                     anchors.centerIn: parent
-                    width: parent.width - 2 * Theme.spaceXs
-                    spacing: Theme.spaceXs
+                    width: parent.width - 2 * Theme.px(10)
+                    spacing: Theme.px(8)
                     Icon {
                         anchors.horizontalCenter: parent.horizontalCenter
                         name: small.icon
-                        size: Theme.iconSizeLg
-                        color: small.active ? Theme.p.textOnAccent : (small.available ? Theme.p.textPrimary : Theme.p.textDisabled)
+                        size: Theme.px(22)
+                        color: small.active ? "#FFFFFF" : (small.available ? Theme.p.textPrimary : Theme.p.textDisabled)
                     }
                     Text {
                         width: parent.width
@@ -237,9 +250,9 @@ GlassPanel {
                         maximumLineCount: 2
                         text: small.label
                         font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        font.weight: Font.DemiBold
-                        color: small.active ? Theme.p.textOnAccent : (small.available ? Theme.p.textPrimary : Theme.p.textDisabled)
+                        font.pixelSize: Theme.px(13)
+                        font.weight: Font.Medium
+                        color: small.active ? "#FFFFFF" : (small.available ? Theme.p.textPrimary : Theme.p.textDisabled)
                     }
                 }
                 MouseArea {
@@ -257,7 +270,7 @@ GlassPanel {
 
             SmallTile {
                 icon: "airplane"
-                label: qsTr("Airplane Mode")
+                label: qsTr("Airplane\nMode")
                 available: SystemInfo.networkAvailable
                 onToggled: root.pending("Airplane mode")
             }
@@ -269,7 +282,7 @@ GlassPanel {
             }
             SmallTile {
                 icon: "battery-saver"
-                label: qsTr("Battery Saver")
+                label: qsTr("Battery\nSaver")
                 available: SystemInfo.powerManagementAvailable && SystemInfo.hasBattery
                 onToggled: root.pending("Battery saver")
             }
@@ -278,56 +291,83 @@ GlassPanel {
         // ---- Media ---------------------------------------------------------------
         Rectangle {
             width: parent.width
-            height: Theme.px(72)
-            radius: Theme.radiusMd
-            color: Theme.p.surfaceAlt
+            height: Theme.px(150)
+            radius: Theme.px(18)
+            color: Qt.rgba(1, 1, 1, 0.42)
             border.width: 1
             border.color: Theme.p.separator
+            visible: root.demoMedia || SystemInfo.mediaControlsAvailable
 
-            Row {
+            Column {
                 anchors.left: parent.left
-                anchors.leftMargin: Theme.spaceMd
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spaceMd
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: Theme.px(14)
+                spacing: Theme.px(10)
+
+                Row {
+                    spacing: Theme.px(14)
+                    Image {
+                        width: Theme.px(84)
+                        height: width
+                        source: root.demoMedia ? "qrc:/kova/icons/apps/media-cover.svg" : ""
+                        fillMode: Image.PreserveAspectCrop
+                        smooth: true
+                        asynchronous: false
+                        visible: root.demoMedia
+                    }
+                    Column {
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: Theme.px(4)
+                        Text {
+                            width: root.panelWidth - Theme.px(22) - Theme.px(84) - Theme.px(14)
+                            elide: Text.ElideRight
+                            text: root.demoMedia ? qsTr("Lost in Space") : qsTr("Media controls are not connected yet.")
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.px(17)
+                            font.weight: Font.DemiBold
+                            color: Theme.p.textPrimary
+                        }
+                        Text {
+                            text: root.demoMedia ? qsTr("Ambient Vibes") : qsTr("Player controls arrive with the media integration milestone.")
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.px(13.5)
+                            color: Theme.p.textSecondary
+                        }
+                    }
+                }
+
+                // Transport controls, functional with the media milestone.
+                Row {
+                    visible: root.demoMedia
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: Theme.px(34)
+                    Icon { name: "skip-back"; size: Theme.px(20); color: Theme.p.textPrimary }
+                    Icon { name: "pause"; size: Theme.px(24); color: Theme.p.textPrimary }
+                    Icon { name: "skip-next"; size: Theme.px(20); color: Theme.p.textPrimary }
+                }
 
                 Rectangle {
-                    width: Theme.px(48)
-                    height: width
-                    radius: Theme.radiusSm
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: Theme.p.accentViolet }
-                        GradientStop { position: 1; color: Theme.p.accent }
+                    visible: root.demoMedia
+                    width: parent.width
+                    height: Theme.px(5)
+                    radius: Theme.px(2.5)
+                    color: Qt.rgba(1, 1, 1, 0.55)
+                    Rectangle {
+                        width: parent.width * 0.55
+                        height: parent.height
+                        radius: parent.radius
+                        color: Theme.p.accent
                     }
-                    Icon {
-                        anchors.centerIn: parent
-                        name: "music"
-                        size: Theme.iconSizeXl
-                        color: Theme.p.textOnAccent
-                    }
-                    anchors.verticalCenter: parent.verticalCenter
                 }
-                Column {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - Theme.px(48) - 2 * Theme.spaceMd
-                    spacing: Theme.px(2)
-                    Text {
-                        width: parent.width
-                        elide: Text.ElideRight
-                        text: SystemInfo.mediaControlsAvailable
-                            ? qsTr("Media controls are not connected yet.") : qsTr("No media playing")
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeBody
-                        font.weight: Font.DemiBold
-                        color: Theme.p.textPrimary
-                    }
-                    Text {
-                        width: parent.width
-                        elide: Text.ElideRight
-                        text: qsTr("Player controls arrive with the media integration milestone.")
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        color: Theme.p.textSecondary
-                    }
+                Text {
+                    visible: !root.demoMedia
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: qsTr("No media playing")
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.px(15)
+                    color: Theme.p.textSecondary
                 }
             }
         }

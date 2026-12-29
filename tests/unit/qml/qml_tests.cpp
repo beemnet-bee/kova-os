@@ -10,7 +10,6 @@
 #include <QtQuickTest/quicktest.h>
 
 #include "shellsetup.h"
-#include "wallpaperprovider.h"
 
 #include <QCoreApplication>
 #include <QQmlEngine>
@@ -36,11 +35,8 @@ class Setup : public QObject {
 
 public:
     Setup() {
-        connect(this, &Setup::qmlEngineCreated, this, [](QQmlEngine* engine) {
-            const QString provider = QString::fromLatin1(Kova::WallpaperProvider::kProviderId);
-            if (!engine->imageProvider(provider))
-                engine->addImageProvider(provider, new Kova::WallpaperProvider);
-        });
+        connect(this, &Setup::qmlEngineCreated, this,
+                [](QQmlEngine* engine) { Kova::ShellSetup::prepareEngine(*engine); });
         QStandardPaths::setTestModeEnabled(true);
         Kova::ShellSetup::earlyInit();
         QCoreApplication::setOrganizationName(QStringLiteral("Kova OS Tests"));

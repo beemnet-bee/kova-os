@@ -17,6 +17,28 @@ the end of every milestone. Nothing here is a finished operating system.
 | 7     | Production engineering: signed updates, rollback, recovery, SBOM, audits | not started |
 | 8     | Release: ISO, VM image, documentation, public beta      | not started |
 
+## Milestone 1.1 — design fidelity (current)
+
+The shell now follows the product design sheet closely: gradient top bar with
+blue active section pill and search field, frosted launcher with a five-column
+pinned grid, colorful application tiles, Recommended section, floating dock
+with application icons, quick settings with the media card, notification rows
+with relative times, a large desktop clock with the AM/PM suffix, and light
+desktop shortcut tiles. The Inter typeface (SIL OFL) is bundled. A `showcase`
+render (`kova-shell --state showcase --fixtures`) draws all panels together
+for comparison against the design sheet.
+
+Deliberate differences from the mockup:
+
+- Application icons and names are original Kova artwork (`branding/icons/apps`)
+  and neutral fixture names; third-party trademarks are not reproduced.
+- The wallpaper is a procedural original (dawn palette). The mockup uses a
+  photographic image; a clean wallpaper file can be dropped in for an exact
+  match.
+- Sample notifications carry a visible "Sample" badge, because the
+  notification service is not connected yet.
+- Live values (clock, battery, user name) come from the running system.
+
 ## Milestone 0 — current state
 
 ### Functional (reads or changes real state)
@@ -103,6 +125,6 @@ Not verified here:
 
 ## Next milestone
 
-**M0.2 — finish Phase 0 on GitHub.** Push the repository, run the CI
-workflow for the first time and fix whatever it finds, then start Phase 1
-(M1.1: wallpaper and theme settings in the shell, lock screen design).
+**M1.2 — theme and appearance settings.** Connect the dark mode preview,
+reduced transparency and reduced motion to real controls in the shell and
+start the lock screen design.

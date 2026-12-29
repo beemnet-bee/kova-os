@@ -5,9 +5,10 @@ import Kova.Shell
 /**
  * Root scene of the shell: wallpaper, desktop, top bar, dock and panels.
  *
- * Phase 0: runs as an ordinary window so the desktop can be developed and
- * verified anywhere. Panel behaviour that is visual-only in this phase is
- * listed in docs/STATUS.md.
+ * Runs as an ordinary window so the desktop can be developed and verified
+ * anywhere; the layer-shell surface comes with the functional-desktop
+ * milestone. Panel behaviour that is visual-only in this phase is listed in
+ * docs/STATUS.md.
  */
 Window {
     id: window
@@ -37,10 +38,12 @@ Window {
         if (kovaStartup.fixtures) {
             ShellState.fixtures = true
             AppModel.additionalDirectories = kovaStartup.fixturesDirectory + "/desktop-files"
-            ShellState.addNotification(qsTr("Kova Store"), qsTr("Sample notification"),
-                qsTr("Notifications appear here once the notification service is connected."), true)
-            ShellState.addNotification(qsTr("Kova Files"), qsTr("Sample notification"),
-                qsTr("A second sample so the list layout can be checked."), true)
+            SystemInfo.enableDemoMode(kovaStartup.fixturesDirectory)
+            ShellState.addNotification(qsTr("Backup Complete"), qsTr("Your files are safely backed up."),
+                "", true, qsTr("10m ago"), "success")
+            ShellState.addNotification(qsTr("System Update"), qsTr("New update is available!"),
+                "", true, qsTr("2m ago"), "update")
+            ShellSettings.hourMode = 1
         }
         switch (kovaStartup.initialState) {
         case "launcher": ShellState.openLauncher("pinned"); break
@@ -48,6 +51,7 @@ Window {
         case "search": ShellState.openLauncher("apps"); ShellState.searchText = "edit"; break
         case "quicksettings": ShellState.openQuickSettings(); break
         case "notifications": ShellState.openNotifications(); break
+        case "showcase": ShellState.openShowcase(); break
         default: break
         }
     }
@@ -64,13 +68,13 @@ Window {
     DesktopIcons {
         anchors.left: parent.left
         anchors.top: parent.top
-        anchors.margins: Theme.px(48)
-        anchors.topMargin: Theme.px(96)
+        anchors.leftMargin: Theme.px(60)
+        anchors.topMargin: Theme.px(100)
     }
 
     DesktopClock {
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Theme.px(96)
+        y: Theme.px(104)
     }
 
     // Clicking an empty area of the desktop closes any open panel.
@@ -81,39 +85,48 @@ Window {
 
     TopBar {
         id: topBar
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.topMargin: -Theme.radiusLg
     }
 
     StartMenu {
         visible: ShellState.launcherOpen
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -Theme.px(24)
+        anchors.verticalCenterOffset: Theme.px(112)
     }
 
     QuickSettings {
+        id: quickSettingsPanel
         visible: ShellState.quickSettingsOpen
         anchors.right: parent.right
         anchors.top: topBar.bottom
-        anchors.rightMargin: Theme.px(48)
-        anchors.topMargin: Theme.px(44)
+        anchors.rightMargin: Theme.px(11)
+        anchors.topMargin: Theme.px(41)
     }
 
     NotificationsPanel {
+        id: notificationsPanel
         visible: ShellState.notificationsOpen
         anchors.right: parent.right
         anchors.top: topBar.bottom
-        anchors.rightMargin: Theme.px(48)
-        anchors.topMargin: Theme.px(44)
+        anchors.rightMargin: Theme.px(11)
+        anchors.topMargin: Theme.px(41)
+    }
+
+    // In showcase mode the notifications sit below the quick settings panel,
+    // exactly as in the product design sheet.
+    Binding {
+        target: notificationsPanel
+        property: "anchors.topMargin"
+        value: Theme.px(41) + quickSettingsPanel.height + Theme.px(69)
+        when: notificationsPanel.visible && ShellState.quickSettingsOpen
+        restoreMode: Binding.RestoreBindingOrValue
     }
 
     Dock {
         id: dock
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottomMargin: Theme.px(10)
     }
 
     Toast {

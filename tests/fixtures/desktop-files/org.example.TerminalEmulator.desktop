@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Terminal
-Comment=Command line (requires a terminal; the shell must refuse it)
+Name=Console
+Comment=Requires a terminal
+Icon=terminal
 Exec=bash
 Terminal=true
 Categories=System;TerminalEmulator;

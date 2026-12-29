@@ -26,6 +26,7 @@ class ShellSettings : public QObject {
     Q_PROPERTY(
         QStringList launcherPinned READ launcherPinned WRITE setLauncherPinned NOTIFY launcherPinnedChanged)
     Q_PROPERTY(QStringList dockPinned READ dockPinned WRITE setDockPinned NOTIFY dockPinnedChanged)
+    Q_PROPERTY(QStringList favorites READ favorites WRITE setFavorites NOTIFY favoritesChanged)
     Q_PROPERTY(QString launcherShortcut READ launcherShortcut WRITE setLauncherShortcut NOTIFY
                    launcherShortcutChanged)
 
@@ -38,6 +39,9 @@ public:
     static QStringList defaultLauncherPinned();
     //! Application ids shown in the dock when installed.
     static QStringList defaultDockPinned();
+    //! Pinning for the design-sheet demo (kova-shell --fixtures).
+    static QStringList demoLauncherPinned();
+    static QStringList demoDockPinned();
 
     QString themeMode() const { return m_themeMode; }
     void setThemeMode(const QString& mode);
@@ -52,6 +56,8 @@ public:
     QStringList launcherPinned() const { return m_launcherPinned; }
     void setLauncherPinned(const QStringList& ids);
     QStringList dockPinned() const { return m_dockPinned; }
+    QStringList favorites() const { return m_favorites; }
+    void setFavorites(const QStringList& ids);
     void setDockPinned(const QStringList& ids);
     QString launcherShortcut() const { return m_launcherShortcut; }
     void setLauncherShortcut(const QString& sequence);
@@ -64,6 +70,7 @@ Q_SIGNALS:
     void reducedMotionChanged();
     void launcherPinnedChanged();
     void dockPinnedChanged();
+    void favoritesChanged();
     void launcherShortcutChanged();
 
 private:
@@ -74,6 +81,7 @@ private:
     bool m_reducedMotion = false;
     QStringList m_launcherPinned;
     QStringList m_dockPinned;
+    QStringList m_favorites;
     QString m_launcherShortcut;
 };
 

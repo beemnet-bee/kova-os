@@ -22,15 +22,15 @@ WIDTH, HEIGHT = 1920, 1080
 
 PALETTES = {
     "light": {
-        "sky": ["#7FAEEF", "#AFC9F4", "#E3ECFA", "#F6F8FD"],
-        "planet": ["#FFFFFF", "#B9CDF3"],
-        "planet_rim": "#FFFFFF",
-        "cloud": "#FFFFFF",
-        "ridges": ["#B4C6EA", "#8CA6DA", "#5F7CB8", "#33486F"],
-        "snow": "#FFFFFF",
-        "mist": "#FFFFFF",
-        "lake": ["#C7D8F1", "#E9F0FB"],
-        "tree": "#1E2B45",
+        "sky": ["#6E9BE4", "#A9C3EE", "#E0DCF2", "#F4E3E8"],
+        "planet": ["#FFF7F0", "#C3CFF0"],
+        "planet_rim": "#FFF2E4",
+        "cloud": "#FBEFF0",
+        "ridges": ["#AEC2E8", "#87A2D6", "#5F7CB8", "#2E4272"],
+        "snow": "#FDF6F2",
+        "mist": "#F2E7F0",
+        "lake": ["#C9D6EE", "#EFE3EE"],
+        "tree": "#1B2740",
     },
     "dark": {
         "sky": ["#0B1026", "#1A2450", "#33406F", "#4B5789"],

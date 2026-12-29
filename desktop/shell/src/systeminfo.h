@@ -33,15 +33,19 @@ class SystemInfo : public QObject {
     Q_PROPERTY(int batteryPercent READ batteryPercent NOTIFY batteryChanged)
     Q_PROPERTY(bool batteryCharging READ batteryCharging NOTIFY batteryChanged)
     Q_PROPERTY(QString batteryStatusText READ batteryStatusText NOTIFY batteryChanged)
-    Q_PROPERTY(bool networkAvailable READ networkAvailable CONSTANT)
-    Q_PROPERTY(bool bluetoothAvailable READ bluetoothAvailable CONSTANT)
-    Q_PROPERTY(bool audioAvailable READ audioAvailable CONSTANT)
-    Q_PROPERTY(bool powerManagementAvailable READ powerManagementAvailable CONSTANT)
-    Q_PROPERTY(bool sessionControlAvailable READ sessionControlAvailable CONSTANT)
-    Q_PROPERTY(bool notificationsAvailable READ notificationsAvailable CONSTANT)
-    Q_PROPERTY(bool mediaControlsAvailable READ mediaControlsAvailable CONSTANT)
+    Q_PROPERTY(bool networkAvailable READ networkAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool bluetoothAvailable READ bluetoothAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool audioAvailable READ audioAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool powerManagementAvailable READ powerManagementAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool sessionControlAvailable READ sessionControlAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool notificationsAvailable READ notificationsAvailable NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool mediaControlsAvailable READ mediaControlsAvailable NOTIFY capabilitiesChanged)
     Q_PROPERTY(QDateTime now READ now NOTIFY clockChanged)
     Q_PROPERTY(QString timeText READ timeText NOTIFY clockChanged)
+    //! The time without an AM/PM suffix, for the large desktop clock.
+    Q_PROPERTY(QString timeMainText READ timeMainText NOTIFY clockChanged)
+    //! "AM"/"PM" when the active clock format is 12-hour, otherwise empty.
+    Q_PROPERTY(QString timeSuffixText READ timeSuffixText NOTIFY clockChanged)
     Q_PROPERTY(QString longDateText READ longDateText NOTIFY clockChanged)
     Q_PROPERTY(QString shortDateText READ shortDateText NOTIFY clockChanged)
     Q_PROPERTY(int hourMode READ hourMode WRITE setHourMode NOTIFY hourModeChanged)
@@ -73,6 +77,8 @@ public:
 
     QDateTime now() const;
     QString timeText() const;
+    QString timeMainText() const;
+    QString timeSuffixText() const;
     QString longDateText() const;
     QString shortDateText() const;
 
@@ -89,6 +95,10 @@ public:
     void setPowerSupplyRoot(const QString& path);
     //! Reads brightness from an alternative backlight directory.
     void setBacklightRoot(const QString& path);
+    //! Development/demo mode (kova-shell --fixtures): reports the design
+    //! sample services as available so layouts can be compared. Never used
+    //! by the default run.
+    Q_INVOKABLE void enableDemoMode(const QString& fixtureDirectory);
 
 private:
     void scheduleClock();
@@ -118,6 +128,7 @@ private:
     QTimer* m_batteryTimer = nullptr;
 
 Q_SIGNALS:
+    void capabilitiesChanged();
     void identityChanged();
     void batteryChanged();
     void brightnessChanged();

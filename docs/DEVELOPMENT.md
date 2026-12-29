@@ -57,7 +57,7 @@ QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
 ```
 
 `--state` selects the initial panel (`desktop`, `launcher`, `allapps`,
-`search`, `quicksettings`, `notifications`). `--fixtures` loads development
+`search`, `quicksettings`, `notifications`, `showcase`). `--fixtures` loads development
 sample data (applications and notifications marked "Sample") so that layouts
 can be checked with content; it is never used by default.
 

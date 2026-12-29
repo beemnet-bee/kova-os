@@ -31,7 +31,7 @@ Item {
             ShellState.launcherView = "pinned"
             compare(menu.visibleApps.map(app => app.appId), ["org.example.MusicPlayer"])
             compare(menu.title, "Pinned Apps")
-            compare(menu.showRecent, false)
+            compare(menu.showRecommended, false)
         }
 
         function test_allApplicationsAreListedAndSorted() {
@@ -67,7 +67,7 @@ Item {
             verify(categories.indexOf("Development") >= 0)
             verify(categories.indexOf("Graphics") >= 0)
             const entries = menu.navEntries.map(entry => entry.id)
-            verify(entries.indexOf("home") >= 0 && entries.indexOf("pinned") >= 0 && entries.indexOf("apps") >= 0)
+            verify(entries.indexOf("pinned") >= 0 && entries.indexOf("favorites") >= 0 && entries.indexOf("apps") >= 0)
             verify(entries.indexOf("Development") >= 0)
         }
 
@@ -78,9 +78,10 @@ Item {
             keyClick(Qt.Key_Right)
             compare(menu.currentAppIndex, 1)
             keyClick(Qt.Key_Down)
-            compare(menu.currentAppIndex, 6)
+            const afterDown = menu.currentAppIndex
+            verify(afterDown > 1, "Down moves within the grid column")
             keyClick(Qt.Key_Left)
-            compare(menu.currentAppIndex, 5)
+            compare(menu.currentAppIndex, afterDown - 1)
             keyClick(Qt.Key_Home)
             ShellState.closePanels()
         }

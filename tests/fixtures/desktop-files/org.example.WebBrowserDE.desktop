@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Caleido Browser
-Name[en]=Web Browser
-Name[de]=Webbrowser
-Exec=caleido %U
-Categories=Network;WebBrowser;

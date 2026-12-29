@@ -33,7 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install clang-format
-        run: sudo apt-get update && sudo apt-get install -y clang-format
+        # Same formatter version as local development (pip), so the check is
+        # independent of the distribution's package version.
+        run: python3 -m pip install --quiet "clang-format>=23" && clang-format --version
       - name: Check formatting
         run: ./scripts/format.sh --check
 
@@ -48,9 +50,12 @@ jobs:
       - name: Install Qt runtime libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libglx0 libopengl0 libxkbcommon-x11-0 \
+          sudo apt-get install -y libegl1 libgl1 libglx0 libopengl0 \
+              libgl-dev libopengl-dev libglx-dev libxkbcommon-x11-0 \
               libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
-              libxcb-render-util0 libxcb-xkb1 libxcb-util1
+              libxcb-render-util0 libxcb-xkb1 libxcb-util1 \
+              libxcb-randr0 libxcb-shape0 libxcb-shm0 libxkbcommon0 \
+              fonts-dejavu-core
 
       - name: Cache toolchain
         uses: actions/cache@v4

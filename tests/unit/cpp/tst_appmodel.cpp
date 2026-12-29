@@ -66,8 +66,16 @@ private Q_SLOTS:
                  QStringList({QStringLiteral("AudioVideo"), QStringLiteral("Audio"), QStringLiteral("Player"),
                               QStringLiteral("Music")}));
         QCOMPARE(music.value(QStringLiteral("icon")).toString(), QStringLiteral("music-player"));
-        // No theme installs this icon, so the lookup yields no file.
-        QVERIFY(music.value(QStringLiteral("iconPath")).toUrl().isEmpty());
+        // No theme installs the icon, so the category fallback supplies the
+        // colorful Kova tile for music applications.
+        const QUrl musicIcon = music.value(QStringLiteral("iconPath")).toUrl();
+        QVERIFY2(musicIcon.toString().contains(QStringLiteral("app-music")),
+                 qPrintable(musicIcon.toString()));
+        // A category without a mapping yields no fallback icon.
+        QVERIFY(model.app(QStringLiteral("org.example.TextEditor"))
+                    .value(QStringLiteral("iconPath"))
+                    .toUrl()
+                    .isEmpty());
         QVERIFY(model.app(QStringLiteral("org.example.Missing")).isEmpty());
     }
 

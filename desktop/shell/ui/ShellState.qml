@@ -6,8 +6,9 @@ import Kova.Ui
  * Shared state of the shell's panels and transient messages.
  *
  * Exactly one panel (launcher, quick settings, notifications) is open at a
- * time; opening one closes the others. Components call these functions
- * instead of touching each other's properties.
+ * time; opening one closes the others. Showcase mode (development and
+ * screenshots) keeps several panels open at once, like the product design
+ * sheet. Components call these functions instead of touching properties.
  */
 QtObject {
     id: state
@@ -23,6 +24,8 @@ QtObject {
 
     /*! Development fixture data is loaded (screenshots and tests only). */
     property bool fixtures: false
+    /*! Showcase mode keeps all panels open (design comparison only). */
+    property bool showcaseMode: false
 
     /*! Notifications known to the shell. Empty until the notification
         service integration lands; fixture mode adds clearly marked samples. */
@@ -40,8 +43,13 @@ QtObject {
         "System": ["System", "Settings", "Security", "TerminalEmulator"]
     })
 
+    /*! Applications shown as "Recommended" in showcase/demo mode. */
+    readonly property var demoRecommended: ["org.example.CodeStudio", "org.example.DesignStudio",
+        "org.example.ChatLounge", "org.example.GameHub"]
+
     function openLauncher(view) {
-        closePanels()
+        if (!showcaseMode)
+            closePanels()
         launcherView = view || "pinned"
         launcherOpen = true
     }
@@ -52,7 +60,8 @@ QtObject {
             openLauncher(view)
     }
     function openQuickSettings() {
-        closePanels()
+        if (!showcaseMode)
+            closePanels()
         quickSettingsOpen = true
     }
     function toggleQuickSettings() {
@@ -62,7 +71,8 @@ QtObject {
             openQuickSettings()
     }
     function openNotifications() {
-        closePanels()
+        if (!showcaseMode)
+            closePanels()
         notificationsOpen = true
     }
     function toggleNotifications() {
@@ -71,11 +81,19 @@ QtObject {
         else
             openNotifications()
     }
+    function openShowcase() {
+        showcaseMode = true
+        launcherView = "pinned"
+        launcherOpen = true
+        quickSettingsOpen = true
+        notificationsOpen = true
+    }
     function closePanels() {
         launcherOpen = false
         quickSettingsOpen = false
         notificationsOpen = false
         searchText = ""
+        showcaseMode = false
     }
 
     // Components that need the launcher's grid to take keyboard focus bump
@@ -95,8 +113,11 @@ QtObject {
     }
 
     // ---- Notifications -----------------------------------------------------
-    function addNotification(appName, summary, body, sample) {
-        const entry = notificationComponent.createObject(state, {            "appName": appName, "summary": summary, "body": body, "sample": !!sample
+    //! `variant` selects the circle style: "update" (blue) or "success" (green).
+    function addNotification(appName, summary, body, sample, timeText, variant) {
+        const entry = notificationComponent.createObject(state, {
+            "appName": appName, "summary": summary, "body": body, "sample": !!sample,
+            "timeText": timeText || "", "variant": variant || "update"
         })
         notifications = [entry].concat(notifications)
         return entry
@@ -131,6 +152,7 @@ QtObject {
         property string body
         property string timeText
         property bool sample
+        property string variant
     }
 
     component ToastTimer: Timer {

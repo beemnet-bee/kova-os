@@ -23,6 +23,35 @@ const QString kRecentsKey = QStringLiteral("recent/apps");
 const QString kDesktopSuffix = QStringLiteral(".desktop");
 
 //! Returns true when the entry must not be shown in Kova (NotShowIn).
+//! Maps application categories to a bundled Kova app-style icon.
+QString categoryIconFallback(const QStringList& categories) {
+    static const QHash<QString, QString> mapping = {
+        {QStringLiteral("WebBrowser"), QStringLiteral("app-browser")},
+        {QStringLiteral("FileManager"), QStringLiteral("app-files")},
+        {QStringLiteral("TerminalEmulator"), QStringLiteral("app-terminal")},
+        {QStringLiteral("Settings"), QStringLiteral("app-settings")},
+        {QStringLiteral("Audio"), QStringLiteral("app-music")},
+        {QStringLiteral("Music"), QStringLiteral("app-music")},
+        {QStringLiteral("Video"), QStringLiteral("app-videos")},
+        {QStringLiteral("Graphics"), QStringLiteral("app-photos")},
+        {QStringLiteral("Photography"), QStringLiteral("app-photos")},
+        {QStringLiteral("Calendar"), QStringLiteral("app-calendar")},
+        {QStringLiteral("Game"), QStringLiteral("app-game-hub")},
+        {QStringLiteral("IDE"), QStringLiteral("app-code-studio")},
+        {QStringLiteral("Development"), QStringLiteral("app-code-studio")},
+        {QStringLiteral("InstantMessaging"), QStringLiteral("app-chat-lounge")},
+        {QStringLiteral("Chat"), QStringLiteral("app-chat-lounge")},
+        {QStringLiteral("Utility"), QStringLiteral("app-store")},
+        {QStringLiteral("Weather"), QStringLiteral("app-weather")},
+    };
+    for (const QString& category : categories) {
+        const auto it = mapping.constFind(category);
+        if (it != mapping.constEnd())
+            return QStringLiteral("qrc:/kova/icons/apps/") + it.value() + QStringLiteral(".svg");
+    }
+    return QString();
+}
+
 bool suppressedHere(const DesktopEntry& entry) {
     static const QStringList ourNames = {QStringLiteral("Kova"), QStringLiteral("KovaOS")};
     for (const QString& name : entry.notShowIn) {
@@ -159,7 +188,11 @@ QVariant AppModel::data(const QModelIndex& index, int role) const {
             return entry.icon;
         case IconPathRole: {
             const QString path = m_locator.locate(entry.icon);
-            return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path);
+            if (!path.isEmpty())
+                return QUrl::fromLocalFile(path);
+            // Applications without a usable icon get a colorful Kova tile
+            // that matches their category instead of a bare letter.
+            return QUrl(categoryIconFallback(entry.categories));
         }
         case CategoriesRole:
             return entry.categories;

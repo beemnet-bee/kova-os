@@ -5,4 +5,4 @@ GenericName=Editor
 Comment=Edit plain text files
 Icon=accessories-text-editor
 Exec=texteditor %U
-Categories=Utility;TextEditor;
+Categories=Office;TextEditor;

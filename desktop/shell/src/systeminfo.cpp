@@ -10,6 +10,7 @@
 #include <QDBusReply>
 #include <QDir>
 #include <QFile>
+#include <QRegularExpression>
 #include <QTimer>
 
 namespace Kova {
@@ -135,6 +136,23 @@ QString SystemInfo::readPowerSupplyValue(const QString& device, const QString& f
     return QString::fromLatin1(handle.readLine()).trimmed();
 }
 
+void SystemInfo::enableDemoMode(const QString& fixtureDirectory) {
+    // Demo mode is only reachable through "kova-shell --fixtures"; it marks
+    // the design sample services as available and reads the sample battery
+    // from the fixture tree. Every caller site is labelled as a prototype.
+    m_networkAvailable = true;
+    m_bluetoothAvailable = true;
+    m_audioAvailable = true;
+    m_powerManagementAvailable = true;
+    m_sessionControlAvailable = true;
+    m_notificationsAvailable = true;
+    m_mediaControlsAvailable = true;
+    if (!fixtureDirectory.isEmpty())
+        setPowerSupplyRoot(fixtureDirectory + QStringLiteral("/power-supply"));
+    Q_EMIT batteryChanged();
+    Q_EMIT capabilitiesChanged();
+}
+
 void SystemInfo::refreshBattery() {
     // Pick the battery with the most remaining energy; some laptops expose
     // more than one. Values come from the kernel's power_supply class.
@@ -180,6 +198,21 @@ QDateTime SystemInfo::now() const {
 
 QString SystemInfo::timeText() const {
     return TimeFormatter::timeText(now(), QLocale::system(), m_hourMode, m_showSeconds);
+}
+
+QString SystemInfo::timeMainText() const {
+    // Split a trailing AM/PM marker off the formatted time for the large
+    // desktop clock, which draws the suffix smaller.
+    static const QRegularExpression suffix(QStringLiteral("\\s*[AaPp]\\.?[Mm]\\.?\\s*$"));
+    const QString text = timeText();
+    const auto match = suffix.match(text);
+    return match.hasMatch() ? text.left(match.capturedStart()).trimmed() : text;
+}
+
+QString SystemInfo::timeSuffixText() const {
+    static const QRegularExpression marker(QStringLiteral("[AaPp]\\.?[Mm]\\.?\\s*$"));
+    const auto match = marker.match(timeText());
+    return match.hasMatch() ? match.captured().trimmed().toUpper() : QString();
 }
 
 QString SystemInfo::longDateText() const {

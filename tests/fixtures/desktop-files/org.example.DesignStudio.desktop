@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Design Studio
+Comment=Design better
+Icon=design-studio
+Exec=/bin/true
+Categories=Graphics;VectorGraphics;

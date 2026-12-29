@@ -17,6 +17,10 @@ namespace ShellSetup {
 //! and the application identity used for settings storage.
 void earlyInit();
 
+//! Registers the shell's image providers with an engine. Idempotent; called
+//! before the shell's QML loads and by the test harness.
+void prepareEngine(QQmlEngine& engine);
+
 }  // namespace ShellSetup
 
 //! Registers the shell's image providers with the QQmlEngine it is created

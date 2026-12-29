@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Chat Lounge
+Comment=Chat freely
+Icon=chat-lounge
+Exec=/bin/true
+Categories=Network;InstantMessaging;

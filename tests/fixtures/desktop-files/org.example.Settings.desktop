@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Change your settings
+Icon=settings
+Exec=/bin/true
+Categories=Settings;System;

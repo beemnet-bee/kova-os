@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Run commands
+Icon=terminal
+Exec=/bin/true
+Categories=System;TerminalEmulator;

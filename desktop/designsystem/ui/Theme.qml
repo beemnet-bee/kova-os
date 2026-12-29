@@ -36,8 +36,8 @@ QtObject {
     }
 
     // ---- Typography ------------------------------------------------------
-    // Preferred UI typeface. The final brand typeface is a licensing decision;
-    // until it is bundled, the platform's font matching supplies a fallback.
+    // Inter is bundled with the design system under the SIL Open Font
+    // License; the platform fallback applies when it is unavailable.
     readonly property string fontFamily: "Inter"
     readonly property real fontSizeDisplay: px(96)
     readonly property real fontSizeTitle: px(20)

@@ -24,6 +24,12 @@ void earlyInit() {
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 }
 
+void prepareEngine(QQmlEngine& engine) {
+    const QString provider = QString::fromLatin1(WallpaperProvider::kProviderId);
+    if (!engine.imageProvider(provider))
+        engine.addImageProvider(provider, new WallpaperProvider);
+}
+
 }  // namespace ShellSetup
 
 ShellRegistration::ShellRegistration(QObject* parent) : QObject(parent) {}

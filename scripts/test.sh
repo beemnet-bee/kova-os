@@ -8,13 +8,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+ENV_FILE="${KOVA_TOOLCHAIN_DIR:-/tmp/kova-toolchain}/env.sh"
 # shellcheck source=/dev/null
+if [ -f "$ENV_FILE" ]; then source "$ENV_FILE"; fi
 if ! command -v ctest >/dev/null 2>&1; then
-  ENV_FILE="${KOVA_TOOLCHAIN_DIR:-/tmp/kova-toolchain}/env.sh"
-  # shellcheck source=/dev/null
-  if [ -f "$ENV_FILE" ]; then source "$ENV_FILE"; else
-    echo "error: ctest not found. Run scripts/bootstrap-toolchain.sh first." >&2; exit 1
-  fi
+  echo "error: ctest not found. Run scripts/bootstrap-toolchain.sh first." >&2
+  exit 1
 fi
 
 PRESET="${1:-dev}"

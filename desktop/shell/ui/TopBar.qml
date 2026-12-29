@@ -3,41 +3,52 @@ import Kova.Ui
 import Kova.Shell
 
 /**
- * Full-width translucent navigation bar.
+ * Full-width navigation bar.
  *
- * Left: Kova identity and section buttons. Centre: universal search.
- * Right: system status, clock and the user. Every value shown is read from
- * the system; capabilities that are missing are drawn as unavailable.
+ * A soft dark gradient scrim over the wallpaper (as in the product design)
+ * with the identity, section navigation, universal search and the status
+ * area. Every value shown is read from the system; capabilities that are
+ * missing are drawn as unavailable.
  */
-GlassPanel {
+Item {
     id: root
 
-    readonly property real barHeight: Theme.px(56)
+    readonly property real barHeight: Theme.px(60)
 
-    height: barHeight + Theme.radiusLg
-    radius: Theme.radiusLg
-    strong: true
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: barHeight
 
     /*! Puts keyboard focus in the search field. */
     function focusSearch() {
         searchInput.forceActiveFocus()
     }
 
+    // Soft scrim fading towards the bottom, over the wallpaper.
+    Rectangle {
+        anchors.fill: parent
+        gradient: Gradient {
+            GradientStop { position: 0; color: Qt.rgba(0.02, 0.05, 0.13, 0.44) }
+            GradientStop { position: 0.55; color: Qt.rgba(0.02, 0.05, 0.13, 0.24) }
+            GradientStop { position: 1; color: Qt.rgba(0.02, 0.05, 0.13, 0.10) }
+        }
+    }
+
     // ---- Left: identity and sections ---------------------------------------
     Row {
         anchors.left: parent.left
-        anchors.leftMargin: Theme.spaceXl
+        anchors.leftMargin: Theme.px(22)
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -Theme.radiusLg / 2
-        spacing: Theme.spaceXl
+        spacing: Theme.px(24)
 
         Row {
-            spacing: Theme.spaceMd
+            spacing: Theme.px(11)
             anchors.verticalCenter: parent.verticalCenter
 
             Image {
                 anchors.verticalCenter: parent.verticalCenter
-                width: Theme.px(34)
+                width: Theme.px(40)
                 height: width
                 source: Theme.logoSymbol
                 sourceSize: Qt.size(width * 2, height * 2)
@@ -47,16 +58,16 @@ GlassPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Kova OS")
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeTitle
+                font.pixelSize: Theme.px(18)
                 font.weight: Font.Bold
-                color: Theme.p.textPrimary
+                color: "#FFFFFF"
             }
         }
 
         Row {
             id: sections
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spaceXs
+            spacing: Theme.px(8)
 
             Repeater {
                 model: [
@@ -73,29 +84,29 @@ GlassPanel {
                     readonly property bool active: activeSection === modelData.action
                     readonly property bool hovered: sectionMouse.containsMouse
 
-                    width: row.implicitWidth + 2 * Theme.spaceLg
-                    height: Theme.px(36)
+                    width: row.implicitWidth + 2 * Theme.px(19)
+                    height: Theme.px(40)
                     radius: Theme.radiusPill
                     anchors.verticalCenter: parent.verticalCenter
-                    color: active ? Theme.p.pillActive : (hovered ? Theme.p.surfaceAlt : "transparent")
+                    color: active ? Theme.p.accent : (hovered ? Qt.rgba(1, 1, 1, 0.14) : "transparent")
                     Behavior on color { ColorAnimation { duration: Theme.durationFast } }
 
                     Row {
                         id: row
                         anchors.centerIn: parent
-                        spacing: Theme.spaceSm
+                        spacing: Theme.px(9)
                         Icon {
                             name: section.modelData.icon
-                            size: Theme.iconSizeMd
+                            size: Theme.px(19)
                             anchors.verticalCenter: parent.verticalCenter
-                            color: section.active ? Theme.p.accent : Theme.p.textPrimary
+                            color: "#FFFFFF"
                         }
                         Text {
                             text: section.modelData.label
                             font.family: Theme.fontFamily
-                            font.pixelSize: Theme.fontSizeBody
-                            font.weight: Font.DemiBold
-                            color: section.active ? Theme.p.accent : Theme.p.textPrimary
+                            font.pixelSize: Theme.px(15)
+                            font.weight: Font.Medium
+                            color: "#FFFFFF"
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
@@ -108,6 +119,13 @@ GlassPanel {
                     }
                 }
             }
+        }
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 1
+            height: Theme.px(26)
+            color: Qt.rgba(1, 1, 1, 0.30)
         }
     }
 
@@ -137,36 +155,36 @@ GlassPanel {
     Rectangle {
         id: searchPill
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: Theme.px(66)
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -Theme.radiusLg / 2
-        width: Theme.px(420)
-        height: Theme.px(38)
+        width: Theme.px(352)
+        height: Theme.px(46)
         radius: Theme.radiusPill
         color: searchMouse.containsMouse || searchInput.activeFocus
-            ? Theme.p.glassTintStrong : Theme.p.surfaceAlt
+            ? Qt.rgba(1, 1, 1, 0.30) : Qt.rgba(1, 1, 1, 0.18)
         border.width: 1
-        border.color: searchInput.activeFocus ? Theme.p.accent : Theme.p.separator
+        border.color: searchInput.activeFocus ? Qt.rgba(1, 1, 1, 0.75) : Qt.rgba(1, 1, 1, 0.42)
 
         Row {
             anchors.fill: parent
-            anchors.leftMargin: Theme.spaceMd
-            anchors.rightMargin: Theme.spaceSm
-            spacing: Theme.spaceSm
+            anchors.leftMargin: Theme.px(16)
+            anchors.rightMargin: Theme.px(10)
+            spacing: Theme.px(10)
 
             Icon {
                 name: "search"
-                size: Theme.iconSizeMd
+                size: Theme.px(19)
                 anchors.verticalCenter: parent.verticalCenter
-                color: Theme.p.textSecondary
+                color: "#FFFFFF"
             }
 
             TextInput {
                 id: searchInput
                 anchors.verticalCenter: parent.verticalCenter
-                width: searchPill.width - Theme.px(130)
+                width: searchPill.width - Theme.px(150)
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeBody
-                color: Theme.p.textPrimary
+                font.pixelSize: Theme.px(15)
+                color: "#FFFFFF"
                 clip: true
                 activeFocusOnTab: true
                 Accessible.role: Accessible.EditableText
@@ -194,29 +212,29 @@ GlassPanel {
                     visible: !searchInput.text && !searchInput.activeFocus
                     text: qsTr("Search anything...")
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeBody
-                    color: Theme.p.textTertiary
+                    font.pixelSize: Theme.px(15)
+                    color: Qt.rgba(1, 1, 1, 0.75)
                 }
             }
         }
 
         Rectangle {
             anchors.right: parent.right
-            anchors.rightMargin: Theme.spaceSm
+            anchors.rightMargin: Theme.px(8)
             anchors.verticalCenter: parent.verticalCenter
-            width: hint.implicitWidth + 2 * Theme.spaceSm
-            height: Theme.px(24)
-            radius: Theme.radiusSm
-            color: Theme.p.surface
+            width: hint.implicitWidth + 2 * Theme.px(10)
+            height: Theme.px(28)
+            radius: Theme.px(8)
+            color: Qt.rgba(1, 1, 1, 0.22)
             border.width: 1
-            border.color: Theme.p.separator
+            border.color: Qt.rgba(1, 1, 1, 0.35)
             Text {
                 id: hint
                 anchors.centerIn: parent
                 text: qsTr("Ctrl + K")
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeCaption
-                color: Theme.p.textSecondary
+                font.pixelSize: Theme.px(12.5)
+                color: "#FFFFFF"
             }
         }
 
@@ -231,115 +249,110 @@ GlassPanel {
     // ---- Right: status, clock, user ------------------------------------------
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: Theme.spaceXl
+        anchors.rightMargin: Theme.px(22)
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -Theme.radiusLg / 2
-        spacing: Theme.spaceLg
+        spacing: Theme.px(21)
 
+        component StatusIcon: Item {
+            id: status
+            property string icon
+            property bool available: true
+            property string unavailableText: qsTr("Unavailable")
+            property real size: Theme.px(21)
+            signal activated()
+
+            width: Theme.px(26)
+            height: Theme.px(26)
+
+            Icon {
+                anchors.centerIn: parent
+                name: status.icon
+                size: status.size
+                color: "#FFFFFF"
+                opacity: status.available ? 1 : 0.45
+            }
+            MouseArea {
+                anchors.fill: parent
+                onClicked: {
+                    if (status.available)
+                        status.activated()
+                    else
+                        ShellState.showToast(status.unavailableText)
+                }
+            }
+        }
+
+        StatusIcon {
+            icon: Theme.isDark ? "moon" : "sun"
+            available: true
+            size: Theme.px(22)
+            onActivated: ShellState.toggleDarkMode()
+        }
+
+        StatusIcon {
+            icon: "wifi"
+            available: SystemInfo.networkAvailable
+            unavailableText: qsTr("Network management is not available on this system.")
+            onActivated: ShellState.openQuickSettings()
+        }
+
+        StatusIcon {
+            icon: "bluetooth"
+            available: SystemInfo.bluetoothAvailable
+            unavailableText: qsTr("Bluetooth is not available on this system.")
+            onActivated: ShellState.openQuickSettings()
+        }
+
+        StatusIcon {
+            icon: "sound"
+            available: SystemInfo.audioAvailable
+            unavailableText: qsTr("Audio control is not available on this system.")
+            onActivated: ShellState.openQuickSettings()
+        }
+
+        // Battery: shown only on systems that report one.
         Row {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spaceMd
+            visible: SystemInfo.hasBattery
+            spacing: Theme.px(7)
 
-            component StatusIcon: Item {
-                id: status
-                property string icon
-                property bool available: true
-                property string unavailableText: qsTr("Unavailable")
-                property real size: Theme.iconSizeMd
-                signal activated()
-
-                width: Theme.px(30)
-                height: Theme.px(30)
+            Item {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Theme.px(26)
+                height: Theme.px(26)
 
                 Icon {
                     anchors.centerIn: parent
-                    name: status.icon
-                    size: status.size
-                    color: status.available ? Theme.p.textPrimary : Theme.p.textDisabled
+                    name: "battery"
+                    size: Theme.px(26)
+                    color: "#FFFFFF"
                 }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        if (status.available)
-                            status.activated()
-                        else
-                            ShellState.showToast(status.unavailableText)
-                    }
+                // Fill proportional to the real charge level.
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: Theme.px(-1)
+                    x: Theme.px(4)
+                    width: (Theme.px(26) - Theme.px(9)) * (SystemInfo.batteryPercent / 100)
+                    height: Theme.px(9)
+                    radius: Theme.px(1.5)
+                    color: SystemInfo.batteryCharging ? Theme.p.success : "#FFFFFF"
                 }
             }
-
-            // Light / dark mode switch.
-            StatusIcon {
-                icon: Theme.isDark ? "moon" : "sun"
-                available: true
-                onActivated: ShellState.toggleDarkMode()
-            }
-
-            StatusIcon {
-                icon: "wifi"
-                available: SystemInfo.networkAvailable
-                unavailableText: qsTr("Network management is not available on this system.")
-                onActivated: ShellState.openQuickSettings()
-            }
-
-            StatusIcon {
-                icon: "bluetooth"
-                available: SystemInfo.bluetoothAvailable
-                unavailableText: qsTr("Bluetooth is not available on this system.")
-                onActivated: ShellState.openQuickSettings()
-            }
-
-            StatusIcon {
-                icon: "sound"
-                available: SystemInfo.audioAvailable
-                unavailableText: qsTr("Audio control is not available on this system.")
-                onActivated: ShellState.openQuickSettings()
-            }
-
-            // Battery: shown only on systems that report one.
-            Row {
+            Text {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: SystemInfo.hasBattery
-                spacing: Theme.spaceXs
-
-                Item {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Theme.iconSizeLg
-                    height: Theme.iconSizeLg
-
-                    Icon {
-                        anchors.centerIn: parent
-                        name: "battery"
-                        size: Theme.iconSizeLg
-                        color: Theme.p.textPrimary
-                    }
-                    // Fill proportional to the real charge level.
-                    Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        anchors.verticalCenterOffset: Theme.px(-0.5)
-                        x: Theme.px(5.5)
-                        width: (Theme.iconSizeLg - Theme.px(11)) * (SystemInfo.batteryPercent / 100)
-                        height: Theme.px(8)
-                        radius: Theme.px(1)
-                        color: SystemInfo.batteryCharging ? Theme.p.success : Theme.p.textPrimary
-                    }
-                }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: SystemInfo.batteryPercent + "%"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeCaption
-                    font.weight: Font.DemiBold
-                    color: Theme.p.textPrimary
-                }
+                text: SystemInfo.batteryPercent + "%"
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.px(14)
+                font.weight: Font.DemiBold
+                color: "#FFFFFF"
             }
         }
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: 1
-            height: Theme.px(24)
-            color: Theme.p.separator
+            height: Theme.px(30)
+            color: Qt.rgba(1, 1, 1, 0.30)
         }
 
         Column {
@@ -350,16 +363,16 @@ GlassPanel {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: SystemInfo.timeText
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeHeading
-                font.weight: Font.Bold
-                color: Theme.p.textPrimary
+                font.pixelSize: Theme.px(16)
+                font.weight: Font.DemiBold
+                color: "#FFFFFF"
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: SystemInfo.shortDateText
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeCaption
-                color: Theme.p.textSecondary
+                font.pixelSize: Theme.px(11.5)
+                color: Qt.rgba(1, 1, 1, 0.85)
             }
         }
 
@@ -367,14 +380,13 @@ GlassPanel {
         // initial of the real account name.
         Row {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spaceXs
+            spacing: Theme.px(4)
 
             Item {
                 anchors.verticalCenter: parent.verticalCenter
-                width: Theme.px(36)
+                width: Theme.px(42)
                 height: width
 
-                // Avatar picture from AccountsService, clipped to a circle.
                 Rectangle {
                     id: avatarClip
                     anchors.fill: parent
@@ -404,16 +416,16 @@ GlassPanel {
                     visible: avatarTile.visible
                     text: SystemInfo.userName.length ? SystemInfo.userName.charAt(0).toUpperCase() : "?"
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeHeading
+                    font.pixelSize: Theme.px(17)
                     font.weight: Font.Bold
-                    color: Theme.p.textOnAccent
+                    color: "#FFFFFF"
                 }
             }
             Icon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: "chevron-down"
-                size: Theme.iconSizeSm
-                color: Theme.p.textSecondary
+                size: Theme.px(13)
+                color: Qt.rgba(1, 1, 1, 0.85)
             }
         }
     }
