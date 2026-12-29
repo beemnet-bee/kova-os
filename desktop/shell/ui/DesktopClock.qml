@@ -118,6 +118,7 @@ Item {
             }
 
             Text {
+                id: tagline
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: divider.bottom
                 anchors.topMargin: Theme.px(14)
