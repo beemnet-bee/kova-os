@@ -169,7 +169,7 @@ jobs:
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
-              --type iso \
+              --type iso --rootfs rpm \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           mkdir -p dist
           cp /mnt/output/iso/*.iso dist/KovaOS-0.1.0-x86_64.iso
@@ -180,7 +180,7 @@ jobs:
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
-              --type qcow2 \
+              --type qcow2 --rootfs rpm \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           cp /mnt/output/qcow2/*.qcow2 dist/KovaOS-0.1.0-x86_64.qcow2
           cd dist && sha256sum KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.qcow2 \
