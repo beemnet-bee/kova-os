@@ -166,6 +166,7 @@ jobs:
       - name: Build the installer ISO
         run: |
           sudo podman run --privileged --rm \
+              -v /dev:/dev \
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
@@ -177,6 +178,7 @@ jobs:
       - name: Build the qcow2 disk image
         run: |
           sudo podman run --privileged --rm \
+              -v /dev:/dev \
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
