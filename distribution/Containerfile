@@ -4,15 +4,15 @@
 # KWin compositor (used unmodified as the session compositor) and SDDM as
 # the login manager. The result is an installable, atomic-updating OS image.
 #
-# Build:  docker build -t ghcr.io/beemnet-bee/kova-os:0.1.0 -f distribution/Containerfile rpms-dir/
-# with rpms-dir containing the RPM files produced by the CI packaging job.
+# Build from the repository root after downloading the RPM artifact into
+# dist/rpms/:  docker build -t ghcr.io/beemnet-bee/kova-os:0.1.0 -f distribution/Containerfile .
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: Kova OS contributors
 
 FROM registry.fedoraproject.org/fedora-bootc:latest
 
-COPY rpms/*.rpm /tmp/kova-rpms/
+COPY dist/rpms/*.rpm /tmp/kova-rpms/
 
 RUN dnf -y install \
         /tmp/kova-rpms/kova-desktop-*.rpm \
