@@ -4,6 +4,7 @@
 #include "systeminfo.h"
 
 #include <pwd.h>
+#include <unistd.h>
 
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
