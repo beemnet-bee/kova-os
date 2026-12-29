@@ -19,14 +19,24 @@ the end of every milestone. Nothing here is a finished operating system.
 
 ## Milestones 5–8 — distribution and release (current)
 
-The bootc image pipeline is in place (`.github/workflows/image.yml`): RPM
-packaging in a Fedora container, a bootc container image pushed to ghcr.io,
-an Anaconda installer ISO and qcow2 produced by bootc-image-builder, a QEMU
-boot smoke test, and a GitHub release with checksums and an SPDX SBOM.
-The RPM packages are `kova-desktop` (shell, session, SDDM entry) and
-`kova-apps` (the six applications with desktop entries, icons and the
-Welcome autostart file). The installer choice is bootc (atomic updates and
-rollback through `bootc upgrade` / `bootc rollback`).
+**Kova OS 0.1.0 is published**: the v0.1.0 tag run of
+`.github/workflows/image.yml` completed end-to-end — RPM packaging in a
+Fedora container (with the full test suite), a bootc container image pushed
+to ghcr.io/beemnet-bee/kova-os, the Anaconda installer ISO and qcow2 disk
+image produced by bootc-image-builder, ISO content verification, and the
+GitHub release with SHA256 checksums, an SPDX SBOM and release notes.
+
+- `kova-desktop` (shell, Kova session on KWin, SDDM entry) and `kova-apps`
+  (the six applications with desktop entries, icons and the Welcome
+  autostart file) are the two RPM packages layered onto the Fedora bootc
+  base.
+- The installer choice is bootc: atomic updates and rollback through
+  `bootc upgrade` / `bootc rollback`.
+- The ISO ships as two parts because GitHub release assets are limited to
+  2 GiB each; the release notes carry the reassembly instructions.
+- What real-hardware verification still covers: installing from the ISO on
+  a UEFI machine, Wi-Fi/Bluetooth/audio on real devices, and dual-boot
+  behaviour. Those tests need a machine with hardware, not CI.
 
 ## Milestone 1.2 — interface scale, typography and personalisation
 
