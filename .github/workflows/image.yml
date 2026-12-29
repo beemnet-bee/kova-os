@@ -149,6 +149,8 @@ jobs:
     needs: container
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     steps:
+      - uses: actions/checkout@v4
+
       - name: Move Docker data-root to the large volume
         run: |
           sudo mkdir -p /mnt/docker-data /mnt/output
