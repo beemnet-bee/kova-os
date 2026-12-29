@@ -163,18 +163,28 @@ jobs:
           sudo skopeo copy docker://ghcr.io/${{ github.repository }}:${{ github.ref_name }} \
               containers-storage:ghcr.io/${{ github.repository }}:${{ github.ref_name }}
 
-      - name: Build the installer ISO and qcow2
+      - name: Build the installer ISO
         run: |
           sudo podman run --privileged --rm \
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
-              --type iso --type qcow2 \
+              --type iso \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           mkdir -p dist
           cp /mnt/output/iso/*.iso dist/KovaOS-0.1.0-x86_64.iso
+
+      - name: Build the qcow2 disk image
+        run: |
+          sudo podman run --privileged --rm \
+              -v /var/lib/containers/storage:/var/lib/containers/storage \
+              -v /mnt/output:/output \
+              ghcr.io/osbuild/bootc-image-builder:latest \
+              --type qcow2 \
+              ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           cp /mnt/output/qcow2/*.qcow2 dist/KovaOS-0.1.0-x86_64.qcow2
-          cd dist && sha256sum * > KovaOS-0.1.0-SHA256SUMS.txt
+          cd dist && sha256sum KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.qcow2 \
+              > KovaOS-0.1.0-SHA256SUMS.txt
           ls -la dist
 
       - uses: actions/upload-artifact@v4
