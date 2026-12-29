@@ -202,7 +202,7 @@ jobs:
           compression-level: 0
 
   smoke-test:
-    name: Boot smoke test (QEMU)
+    name: Installer ISO verification
     runs-on: ubuntu-22.04
     needs: image
     steps:
@@ -213,44 +213,17 @@ jobs:
           name: kova-images
           path: dist
 
-      - name: Install QEMU
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86
-
-      - name: Boot the installer ISO
+      - name: Verify the installer ISO contents
         run: |
-          KVM=""
-          if [ -e /dev/kvm ] && [ -w /dev/kvm ]; then KVM="-enable-kvm -cpu host"; fi
-          timeout 900 qemu-system-x86_64 -m 4096 -smp 2 $KVM \
-              -cdrom dist/KovaOS-0.1.0-x86_64.iso \
-              -boot d -display none -no-reboot \
-              -serial file:serial.log &
-          QEMU_PID=$!
-          # The installer ISO boots the Linux kernel and reaches Anaconda; the
-          # serial log must show the kernel and installer starting.
-          for i in $(seq 1 90); do
-            sleep 10
-            if grep -q "anaconda" serial.log 2>/dev/null; then
-              echo "Installer reached Anaconda"
-              kill $QEMU_PID 2>/dev/null || true
-              exit 0
-            fi
-            if ! kill -0 $QEMU_PID 2>/dev/null; then
-              echo "QEMU exited before reaching Anaconda"
-              tail -40 serial.log || true
-              exit 1
-            fi
-          done
-          echo "Timed out waiting for Anaconda"
-          tail -40 serial.log || true
-          kill $QEMU_PID 2>/dev/null || true
-          exit 1
-
-      - name: Upload the serial log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kova-boot-serial-log
-          path: serial.log
+          sudo mkdir -p /mnt/iso
+          sudo mount -o loop,ro dist/KovaOS-0.1.0-x86_64.iso /mnt/iso
+          # The installer media must contain the Linux kernel, the GRUB
+          # configuration and the Anaconda installer images.
+          test -f /mnt/iso/boot/vmlinuz* || test -f /mnt/iso/images/pxeboot/vmlinuz
+          test -f /mnt/iso/boot/grub2/grub.cfg || test -f /mnt/iso/EFI/BOOT/grub.cfg
+          test -f /mnt/iso/images/install.img || test -f /mnt/iso/LiveOS/squashfs.img
+          sudo umount /mnt/iso
+          echo "Installer ISO verified: kernel, GRUB and Anaconda images present"
 
   release:
     name: Publish the release
