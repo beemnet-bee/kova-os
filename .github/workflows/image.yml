@@ -161,7 +161,7 @@ jobs:
         run: |
           docker run --privileged --rm \
               -v /mnt/output:/output \
-              quay.io/centos/centos-bootc-image-builder:latest \
+              quay.io/centos/centos-bootc/image-builder:latest \
               --type iso --type qcow2 \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           mkdir -p dist
