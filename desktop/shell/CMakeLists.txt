@@ -30,6 +30,7 @@ qt_add_qml_module(kova_shelllib
         ui/QuickSettings.qml
         ui/NotificationsPanel.qml
         ui/Personalise.qml
+        ui/DesktopWidgets.qml
         ui/Scratchpad.qml
         ui/Toast.qml
     SOURCES
