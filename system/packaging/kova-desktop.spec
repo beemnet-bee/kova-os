@@ -12,6 +12,7 @@ License:        GPL-3.0-or-later
 URL:            https://github.com/beemnet-bee/kova-os
 Source0:        kova-staged.tar.gz
 BuildArch:      x86_64
+%define debug_package %{nil}
 Requires:       qt6-qtdeclarative
 Requires:       qt6-qtsvg
 Requires:       qt6-qtwayland
