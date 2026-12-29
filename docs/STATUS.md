@@ -98,10 +98,10 @@ toolchain (Qt 6.8.3, CMake 3.31, Ninja, GCC 14):
 - `./scripts/screenshot.sh` — renders desktop, launcher, all apps, search,
   quick settings and notifications; inspected for layout.
 
-Not verified here:
-
-- The GitHub Actions workflow has not been run on GitHub (no repository
-  credentials in the development environment).
+Verified on GitHub Actions (ubuntu-24.04): formatting, a warnings-as-errors
+build against the bootstrapped Qt 6.8.3, the full test suite and the
+headless screenshot rendering all pass (workflow runs for commits
+f539c2c and later).
 - Rendering with the OpenGL scene graph or under a Wayland compositor: the
   container has no GPU or display server. Screenshots use the software
   renderer.
