@@ -5,11 +5,11 @@
 
 #include "appmodel.h"
 
+#include <QCollator>
 #include <QDir>
 #include <QFile>
 #include <QSignalSpy>
 #include <QStandardPaths>
-#include <QCollator>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -54,9 +54,8 @@ private Q_SLOTS:
         // the expectation holds on every machine.
         QCollator collator(QLocale::system());
         QStringList sorted = names;
-        std::sort(sorted.begin(), sorted.end(), [&](const QString& a, const QString& b) {
-            return collator.compare(a, b) < 0;
-        });
+        std::sort(sorted.begin(), sorted.end(),
+                  [&](const QString& a, const QString& b) { return collator.compare(a, b) < 0; });
         QCOMPARE(names, sorted);
     }
 
