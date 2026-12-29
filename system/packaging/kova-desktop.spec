@@ -29,8 +29,11 @@ with the shell as its client) and the SDDM session entry.
 %setup -c
 
 %install
-mkdir -p %{buildroot}/usr
-cp -a usr/. %{buildroot}/usr/
+mkdir -p %{buildroot}/usr/bin %{buildroot}/usr/share/wayland-sessions
+install -m 755 usr/bin/kova-shell %{buildroot}/usr/bin/kova-shell
+install -m 755 usr/bin/kova-session %{buildroot}/usr/bin/kova-session
+install -m 644 usr/share/wayland-sessions/kova.desktop \
+    %{buildroot}/usr/share/wayland-sessions/kova.desktop
 
 %files
 /usr/bin/kova-shell

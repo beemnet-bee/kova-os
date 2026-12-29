@@ -25,8 +25,19 @@ Welcome autostart file.
 %setup -c
 
 %install
-mkdir -p %{buildroot}/usr
-cp -a usr/. %{buildroot}/usr/
+mkdir -p %{buildroot}/usr/bin \
+    %{buildroot}/usr/share/applications \
+    %{buildroot}/usr/share/icons/hicolor/scalable/apps \
+    %{buildroot}/etc/xdg/autostart
+for app in settings files terminal systemmonitor store welcome; do
+    install -m 755 usr/bin/kova-$app %{buildroot}/usr/bin/kova-$app
+    install -m 644 usr/share/applications/org.kovaos.$app.desktop \
+        %{buildroot}/usr/share/applications/org.kovaos.$app.desktop
+    install -m 644 usr/share/icons/hicolor/scalable/apps/org.kovaos.$app.svg \
+        %{buildroot}/usr/share/icons/hicolor/scalable/apps/org.kovaos.$app.svg
+done
+install -m 644 etc/xdg/autostart/org.kovaos.welcome.desktop \
+    %{buildroot}/etc/xdg/autostart/org.kovaos.welcome.desktop
 
 %files
 /usr/bin/kova-settings
