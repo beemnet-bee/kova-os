@@ -1,0 +1,78 @@
+# Kova OS - continuous integration.
+#
+# Runs on every push and pull request:
+#   format   - C++ sources must be formatted with clang-format
+#   build    - configure and build the "ci" preset (warnings are errors)
+#   test     - the unit and component test suite (CTest)
+#   screens  - headless renders of the shell, uploaded as an artifact
+#
+# The Qt 6.8 toolchain is installed in user space with the same bootstrap
+# script that developers use, so CI and local builds share one toolchain.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Kova OS contributors
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Formatting
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+      - name: Check formatting
+        run: ./scripts/format.sh --check
+
+  build:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    env:
+      KOVA_TOOLCHAIN_DIR: ${{ github.workspace }}/.tooling
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libglx0 libopengl0 libxkbcommon-x11-0 \
+              libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+              libxcb-render-util0 libxcb-xkb1 libxcb-util1
+
+      - name: Cache toolchain
+        uses: actions/cache@v4
+        with:
+          path: .tooling
+          key: kova-toolchain-${{ runner.os }}-${{ hashFiles('scripts/bootstrap-toolchain.sh') }}
+
+      - name: Bootstrap toolchain
+        run: ./scripts/bootstrap-toolchain.sh
+
+      - name: Configure and build (warnings are errors)
+        run: ./scripts/build.sh ci
+
+      - name: Test
+        run: ./scripts/test.sh ci
+
+      - name: Render screenshots
+        run: ./scripts/screenshot.sh ci
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: kova-shell-screenshots
+          path: build/screenshots/*.png
+          if-no-files-found: error
