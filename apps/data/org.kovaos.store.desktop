@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova Store
+GenericName=Discover and install applications
+Comment=Discover and install applications
+Icon=org.kovaos.store
+Exec=kova-store
+Categories=Utility;
+NoDisplay=false

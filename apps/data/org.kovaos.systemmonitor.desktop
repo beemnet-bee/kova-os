@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova System Monitor
+GenericName=Monitor system resources
+Comment=Monitor system resources
+Icon=org.kovaos.systemmonitor
+Exec=kova-systemmonitor
+Categories=Utility;
+NoDisplay=false

@@ -64,6 +64,12 @@ Window {
     ShellRegistration {
     }
 
+    // Touching the service singletons creates them at start-up, so the shell
+    // owns the notification service and the D-Bus clients are ready.
+    readonly property bool _servicesStarted: (NotificationDaemon.ownsService
+        || NetworkClient.available || BluetoothClient.available
+        || MprisWatcher.hasPlayer) || true
+
     Wallpaper {
         anchors.fill: parent
     }
@@ -92,8 +98,8 @@ Window {
 
     StartMenu {
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: Theme.px(112)
+        anchors.bottom: dock.top
+        anchors.bottomMargin: Theme.px(14)
     }
 
     QuickSettings {
@@ -125,6 +131,27 @@ Window {
     Scratchpad {
         id: scratchpad
         anchors.horizontalCenter: parent.horizontalCenter
+    }
+
+    Connections {
+        target: NotificationDaemon
+        function onIncoming(appName, summary, body, variant) {
+            ShellState.addNotification(appName, summary, body, false, "", variant)
+        }
+        function onNotificationClosed(id, reason) {
+            // The panel removes its own copy when the user dismisses it; the
+            // application-side close is handled by the daemon itself.
+            Q_UNUSED(id)
+            Q_UNUSED(reason)
+        }
+    }
+
+    DesktopWidgets {
+        anchors.right: parent.right
+        anchors.bottom: dock.top
+        anchors.rightMargin: Theme.px(44)
+        anchors.bottomMargin: Theme.px(24)
+        z: 1
     }
 
     Personalise {

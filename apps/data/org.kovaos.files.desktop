@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova Files
+GenericName=Browse your files
+Comment=Browse your files
+Icon=org.kovaos.files
+Exec=kova-files
+Categories=Utility;
+NoDisplay=false

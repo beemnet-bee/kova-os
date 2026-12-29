@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova Settings
+GenericName=Configure Kova OS
+Comment=Configure Kova OS
+Icon=org.kovaos.settings
+Exec=kova-settings
+Categories=Utility;
+NoDisplay=false

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova Welcome
+GenericName=Set up Kova OS
+Comment=Set up Kova OS
+Icon=org.kovaos.welcome
+Exec=kova-welcome
+Categories=Utility;
+NoDisplay=true

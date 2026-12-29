@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova Terminal
+GenericName=Command line
+Comment=Command line
+Icon=org.kovaos.terminal
+Exec=kova-terminal
+Categories=System;TerminalEmulator;
+NoDisplay=false

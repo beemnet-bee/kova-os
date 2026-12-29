@@ -7,6 +7,7 @@
 
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QDBusInterface>
 #include <QDBusReply>
 #include <QDir>
 #include <QFile>
@@ -151,6 +152,40 @@ void SystemInfo::enableDemoMode(const QString& fixtureDirectory) {
         setPowerSupplyRoot(fixtureDirectory + QStringLiteral("/power-supply"));
     Q_EMIT batteryChanged();
     Q_EMIT capabilitiesChanged();
+}
+
+void SystemInfo::setBrightness(double level) {
+    // logind adjusts backlight devices with polkit, which a desktop session
+    // is authorised for. The written value is re-read from the kernel.
+    QDBusConnection system = QDBusConnection::systemBus();
+    if (!system.isConnected())
+        return;
+    QDBusInterface login(QStringLiteral("org.freedesktop.login1"), QStringLiteral("/org/freedesktop/login1"),
+                         QStringLiteral("org.freedesktop.login1.Manager"), system, this);
+    const QDBusReply<QList<QVariantMap>> sessions =
+        login.callWithArgumentList(QDBus::Block, QStringLiteral("ListSessions"), QList<QVariant>());
+    // Find our own session (same uid) and set the backlight brightness.
+    for (const QVariantMap& session : sessions.value()) {
+        if (session.value(QStringLiteral("uid")).toUInt() != geteuid())
+            continue;
+        const QDir backlights(QStringLiteral("/sys/class/backlight"));
+        for (const QString& device : backlights.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+            QFile maximum(backlights.filePath(device) + QStringLiteral("/max_brightness"));
+            if (!maximum.open(QIODevice::ReadOnly))
+                continue;
+            const int limit = QString::fromLatin1(maximum.readLine()).trimmed().toInt();
+            if (limit <= 0)
+                continue;
+            QDBusInterface sessionIface(QStringLiteral("org.freedesktop.login1"),
+                                        session.value(QStringLiteral("session")).toString(),
+                                        QStringLiteral("org.freedesktop.login1.Session"), system, this);
+            sessionIface.asyncCallWithArgumentList(
+                QStringLiteral("SetBrightness"),
+                {QStringLiteral("backlight"), device, qRound(qBound(0.0, level, 1.0) * limit)});
+            QTimer::singleShot(300, this, &SystemInfo::refreshBrightness);
+            return;
+        }
+    }
 }
 
 void SystemInfo::refreshBattery() {

@@ -76,6 +76,13 @@ public:
     void setThemePack(const QString& pack);
     QString scratchpadText() const { return m_scratchpadText; }
     void setScratchpadText(const QString& text);
+    bool widgetClock() const { return m_widgetClock; }
+    void setWidgetClock(bool enabled);
+    bool widgetNotes() const { return m_widgetNotes; }
+    void setWidgetNotes(bool enabled);
+    bool widgetSystem() const { return m_widgetSystem; }
+    void setWidgetSystem(bool enabled);
+    void saveWidgetFlags();
     void setDockPinned(const QStringList& ids);
     QString launcherShortcut() const { return m_launcherShortcut; }
     void setLauncherShortcut(const QString& sequence);
@@ -94,6 +101,7 @@ Q_SIGNALS:
     void densityChanged();
     void themePackChanged();
     void scratchpadTextChanged();
+    void widgetsChanged();
     void launcherShortcutChanged();
 
 private:
@@ -110,6 +118,9 @@ private:
     double m_density;
     QString m_themePack;
     QString m_scratchpadText;
+    bool m_widgetClock = false;
+    bool m_widgetNotes = false;
+    bool m_widgetSystem = false;
     QString m_launcherShortcut;
 };
 

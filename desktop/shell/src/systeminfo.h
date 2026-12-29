@@ -99,6 +99,8 @@ public:
     //! sample services as available so layouts can be compared. Never used
     //! by the default run.
     Q_INVOKABLE void enableDemoMode(const QString& fixtureDirectory);
+    //! Sets the backlight through logind's SetBrightness (real sessions).
+    Q_INVOKABLE void setBrightness(double level);
 
 private:
     void scheduleClock();

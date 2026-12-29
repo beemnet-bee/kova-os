@@ -39,6 +39,12 @@ qt_add_qml_module(kova_shelllib
         src/systeminfo.h src/systeminfo.cpp
         src/timeformatter.h src/timeformatter.cpp
         src/wallpaperprovider.h src/wallpaperprovider.cpp
+        src/notificationdaemon.h src/notificationdaemon.cpp
+        src/systemdataprovider.h src/systemdataprovider.cpp
+        src/networkclient.h src/networkclient.cpp
+        src/bluetoothclient.h src/bluetoothclient.cpp
+        src/mpriswatcher.h src/mpriswatcher.cpp
+        src/shellsession.h src/shellsession.cpp
         src/shellsettings.h src/shellsettings.cpp
         src/shellsetup.h src/shellsetup.cpp
 )

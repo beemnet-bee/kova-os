@@ -26,6 +26,9 @@ ShellSettings::ShellSettings(QObject* parent) : QObject(parent) {
     m_density = settings.value(QStringLiteral("density"), 0.85).toDouble();
     m_themePack = settings.value(QStringLiteral("themePack"), QStringLiteral("day")).toString();
     m_scratchpadText = settings.value(QStringLiteral("scratchpadText")).toString();
+    m_widgetClock = settings.value(QStringLiteral("widgetClock"), false).toBool();
+    m_widgetNotes = settings.value(QStringLiteral("widgetNotes"), false).toBool();
+    m_widgetSystem = settings.value(QStringLiteral("widgetSystem"), false).toBool();
     const bool demo = qEnvironmentVariableIsSet("KOVA_SHELL_FIXTURES");
     m_launcherPinned =
         settings
@@ -123,6 +126,39 @@ void ShellSettings::setThemePack(const QString& pack) {
     settings.setValue(QStringLiteral("themePack"), pack);
     settings.endGroup();
     Q_EMIT themePackChanged();
+}
+
+void ShellSettings::setWidgetClock(bool enabled) {
+    if (enabled == m_widgetClock)
+        return;
+    m_widgetClock = enabled;
+    saveWidgetFlags();
+    Q_EMIT widgetsChanged();
+}
+
+void ShellSettings::setWidgetNotes(bool enabled) {
+    if (enabled == m_widgetNotes)
+        return;
+    m_widgetNotes = enabled;
+    saveWidgetFlags();
+    Q_EMIT widgetsChanged();
+}
+
+void ShellSettings::setWidgetSystem(bool enabled) {
+    if (enabled == m_widgetSystem)
+        return;
+    m_widgetSystem = enabled;
+    saveWidgetFlags();
+    Q_EMIT widgetsChanged();
+}
+
+void ShellSettings::saveWidgetFlags() {
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("widgetClock"), m_widgetClock);
+    settings.setValue(QStringLiteral("widgetNotes"), m_widgetNotes);
+    settings.setValue(QStringLiteral("widgetSystem"), m_widgetSystem);
+    settings.endGroup();
 }
 
 void ShellSettings::setScratchpadText(const QString& text) {

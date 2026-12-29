@@ -38,6 +38,7 @@ if(KOVA_BUILD_TESTS)
 endif()
 
 add_subdirectory(desktop)
+add_subdirectory(apps)
 
 if(KOVA_BUILD_TESTS)
     add_subdirectory(tests)

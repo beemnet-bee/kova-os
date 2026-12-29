@@ -12,8 +12,8 @@ Item {
     id: root
 
     readonly property real barHeight: Theme.px(52)
-    readonly property color segmentTint: Qt.rgba(1, 1, 1, 0.16)
-    readonly property color segmentBorder: Qt.rgba(1, 1, 1, 0.30)
+    readonly property color segmentTint: Qt.rgba(1, 1, 1, 0.22)
+    readonly property color segmentBorder: Qt.rgba(1, 1, 1, 0.38)
 
     anchors.top: parent.top
     anchors.left: parent.left
@@ -23,16 +23,6 @@ Item {
     /*! Puts keyboard focus in the search field. */
     function focusSearch() {
         searchInput.forceActiveFocus()
-    }
-
-    // Soft scrim fading towards the bottom, over the wallpaper.
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(0.02, 0.05, 0.13, 0.38) }
-            GradientStop { position: 0.55; color: Qt.rgba(0.02, 0.05, 0.13, 0.20) }
-            GradientStop { position: 1; color: Qt.rgba(0.02, 0.05, 0.13, 0.08) }
-        }
     }
 
     component Segment: Rectangle {

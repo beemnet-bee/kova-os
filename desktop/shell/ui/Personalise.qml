@@ -179,6 +179,46 @@ GlassPanel {
             }
         }
 
+        // ---- Desktop widgets -----------------------------------------------------
+        SectionLabel { text: qsTr("DESKTOP WIDGETS") }
+        Row {
+            spacing: Theme.px(10)
+            width: parent.width
+
+            Repeater {
+                model: [
+                    { key: "widgetClock", label: qsTr("Clock") },
+                    { key: "widgetNotes", label: qsTr("Notes") },
+                    { key: "widgetSystem", label: qsTr("System") }
+                ]
+
+                delegate: Rectangle {
+                    id: widgetChoice
+                    required property var modelData
+                    readonly property bool selected: ShellSettings[modelData.key]
+                    width: (parent.width - 2 * Theme.px(10)) / 3
+                    height: Theme.px(36)
+                    radius: Theme.radiusMd
+                    color: selected ? Theme.p.accentSoft : Theme.p.surfaceAlt
+                    border.width: selected ? 2 : 1
+                    border.color: selected ? Theme.p.accent : Theme.p.separator
+                    Text {
+                        anchors.centerIn: parent
+                        text: widgetChoice.modelData.label
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.px(13.5)
+                        font.weight: widgetChoice.selected ? Font.Bold : Font.Medium
+                        color: widgetChoice.selected ? Theme.p.accent : Theme.p.textPrimary
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: ShellSettings[widgetChoice.modelData.key] =
+                            !ShellSettings[widgetChoice.modelData.key]
+                    }
+                }
+            }
+        }
+
         // ---- Interface density ---------------------------------------------------
         SectionLabel { text: qsTr("INTERFACE SCALE") }
         Row {
