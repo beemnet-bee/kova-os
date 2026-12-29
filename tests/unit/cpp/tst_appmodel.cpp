@@ -9,6 +9,7 @@
 #include <QFile>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QCollator>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -49,9 +50,12 @@ private Q_SLOTS:
         QStringList names;
         for (int row = 0; row < model.count(); ++row)
             names << model.at(row).value(QStringLiteral("name")).toString();
+        // The model orders with the locale's collator; mirror that here so
+        // the expectation holds on every machine.
+        QCollator collator(QLocale::system());
         QStringList sorted = names;
-        std::sort(sorted.begin(), sorted.end(), [](const QString& a, const QString& b) {
-            return QString::compare(a, b, Qt::CaseInsensitive) < 0;
+        std::sort(sorted.begin(), sorted.end(), [&](const QString& a, const QString& b) {
+            return collator.compare(a, b) < 0;
         });
         QCOMPARE(names, sorted);
     }
