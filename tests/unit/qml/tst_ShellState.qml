@@ -74,6 +74,29 @@ TestCase {
         compare(ShellState.toastVisible, false)
     }
 
+    function test_scratchpadToggles() {
+        ShellState.scratchpadOpen = false
+        ShellState.toggleScratchpad()
+        compare(ShellState.scratchpadOpen, true)
+        ShellState.toggleScratchpad()
+        compare(ShellState.scratchpadOpen, false)
+        ShellState.closePanels()
+        compare(ShellState.scratchpadOpen, false)
+    }
+
+    function test_themePackApplicationSwitchesMode() {
+        const original = ShellSettings.themePack
+        const originalMode = ShellSettings.themeMode
+        ShellState.applyThemePack("night")
+        compare(ShellSettings.themePack, "night")
+        compare(ShellSettings.themeMode, "dark")
+        ShellState.applyThemePack("day")
+        compare(ShellSettings.themePack, "day")
+        compare(ShellSettings.themeMode, "light")
+        ShellState.applyThemePack(original)
+        ShellSettings.themeMode = originalMode
+    }
+
     function test_categoriesAreDeclared() {
         const names = Object.keys(ShellState.categoryNames)
         verify(names.indexOf("Development") >= 0)

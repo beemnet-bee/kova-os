@@ -15,6 +15,13 @@ GlassPanel {
 
     readonly property real panelWidth: Theme.px(370)
 
+    readonly property bool shown: ShellState.notificationsOpen
+    opacity: shown ? 1 : 0
+    scale: shown ? 1 : 0.94
+    visible: opacity > 0.01
+    Behavior on opacity { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingDecelerate } }
+    Behavior on scale { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingDecelerate } }
+
     width: panelWidth
     height: layout.implicitHeight + 2 * Theme.px(22)
     radius: Theme.px(22)

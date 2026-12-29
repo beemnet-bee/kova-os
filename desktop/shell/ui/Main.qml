@@ -28,6 +28,9 @@ Window {
     Binding { target: Theme; property: "mode"; value: ShellSettings.themeMode }
     Binding { target: Theme; property: "reducedTransparency"; value: ShellSettings.reducedTransparency }
     Binding { target: Theme; property: "reducedMotion"; value: ShellSettings.reducedMotion }
+    Binding { target: Theme; property: "fontFamily"; value: ShellSettings.fontFamily }
+    Binding { target: Theme; property: "density"; value: ShellSettings.density }
+    Binding { target: Theme; property: "pack"; value: ShellSettings.themePack }
     Binding { target: SystemInfo; property: "hourMode"; value: ShellSettings.hourMode }
     Binding { target: SystemInfo; property: "showSeconds"; value: ShellSettings.showSeconds }
 
@@ -68,8 +71,8 @@ Window {
     DesktopIcons {
         anchors.left: parent.left
         anchors.top: parent.top
-        anchors.leftMargin: Theme.px(60)
-        anchors.topMargin: Theme.px(100)
+        anchors.leftMargin: Theme.px(44)
+        anchors.topMargin: Theme.px(84)
     }
 
     DesktopClock {
@@ -88,7 +91,6 @@ Window {
     }
 
     StartMenu {
-        visible: ShellState.launcherOpen
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: Theme.px(112)
@@ -96,7 +98,6 @@ Window {
 
     QuickSettings {
         id: quickSettingsPanel
-        visible: ShellState.quickSettingsOpen
         anchors.right: parent.right
         anchors.top: topBar.bottom
         anchors.rightMargin: Theme.px(11)
@@ -105,7 +106,6 @@ Window {
 
     NotificationsPanel {
         id: notificationsPanel
-        visible: ShellState.notificationsOpen
         anchors.right: parent.right
         anchors.top: topBar.bottom
         anchors.rightMargin: Theme.px(11)
@@ -120,6 +120,20 @@ Window {
         value: Theme.px(41) + quickSettingsPanel.height + Theme.px(69)
         when: notificationsPanel.visible && ShellState.quickSettingsOpen
         restoreMode: Binding.RestoreBindingOrValue
+    }
+
+    Scratchpad {
+        id: scratchpad
+        anchors.horizontalCenter: parent.horizontalCenter
+    }
+
+    Personalise {
+        id: personalisePanel
+        visible: ShellState.personalisationOpen
+        anchors.right: parent.right
+        anchors.top: topBar.bottom
+        anchors.rightMargin: Theme.px(11)
+        anchors.topMargin: Theme.px(41)
     }
 
     Dock {
@@ -150,8 +164,16 @@ Window {
         }
     }
     Shortcut {
+        sequence: "Ctrl+`"
+        context: Qt.ApplicationShortcut
+        onActivated: ShellState.toggleScratchpad()
+    }
+    Shortcut {
         sequence: "Escape"
         context: Qt.ApplicationShortcut
-        onActivated: ShellState.closePanels()
+        onActivated: {
+            ShellState.closePanels()
+            ShellState.scratchpadOpen = false
+        }
     }
 }

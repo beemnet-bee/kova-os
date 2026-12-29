@@ -26,19 +26,24 @@ QtObject {
 
     // ---- Scaling ---------------------------------------------------------
     // The layout is designed at 1920x1080 and scales proportionally, with a
-    // lower bound so that small windows remain legible.
+    // lower bound so that small windows remain legible. `density` is the
+    // user's interface scale preference (Compact/Standard/Large in
+    // Personalisation); the compact default keeps more of the desktop
+    // visible.
     property real scale: 1
+    property real density: 0.85
     function fitScale(width, height) {
         scale = Math.max(0.75, Math.min(width / 1920, height / 1080))
     }
     function px(value) {
-        return Math.round(value * scale)
+        return Math.round(value * scale * density)
     }
 
     // ---- Typography ------------------------------------------------------
-    // Inter is bundled with the design system under the SIL Open Font
-    // License; the platform fallback applies when it is unavailable.
-    readonly property string fontFamily: "Inter"
+    // Space Grotesk is the default; Quicksand and Cascadia Mono are bundled
+    // as well and can be selected in Personalisation. All three are
+    // licensed under the SIL Open Font License.
+    property string fontFamily: "Space Grotesk"
     readonly property real fontSizeDisplay: px(96)
     readonly property real fontSizeTitle: px(20)
     readonly property real fontSizeHeading: px(16)
@@ -80,20 +85,47 @@ QtObject {
     readonly property int shadowBlur: px(24)
     readonly property int shadowOffset: px(6)
 
+    // ---- Theme packs -----------------------------------------------------
+    // A pack switches accent colours, wallpaper and colour mode together,
+    // like the theme switcher in Omarchy. Selection and persistence live in
+    // ShellSettings; ShellState.applyThemePack applies one.
+    property string pack: "day"  //!< active theme pack id (bound from ShellSettings)
+    readonly property var packs: ({
+        "day":    { label: "Day",    mode: "light", accent: "#2F7CF6", violet: "#7C5CFC",
+                    wallpaper: "qrc:/kova/wallpapers/kova-default-light.svg",
+                    blurVariant: "light" },
+        "night":  { label: "Night",  mode: "dark",  accent: "#4C8DFF", violet: "#9B7DFF",
+                    wallpaper: "qrc:/kova/wallpapers/kova-default-dark.svg",
+                    blurVariant: "dark" },
+        "nord":   { label: "Nord",   mode: "dark",  accent: "#5E81AC", violet: "#81A1C1",
+                    wallpaper: "qrc:/kova/wallpapers/kova-nord.svg",
+                    blurVariant: "nord" },
+        "rose":   { label: "Rose",   mode: "light", accent: "#C2598C", violet: "#8E4E9C",
+                    wallpaper: "qrc:/kova/wallpapers/kova-rose.svg",
+                    blurVariant: "rose" },
+        "violet": { label: "Violet", mode: "dark",  accent: "#8B6BE8", violet: "#B57BEB",
+                    wallpaper: "qrc:/kova/wallpapers/kova-violet.svg",
+                    blurVariant: "violet" },
+        "forest": { label: "Forest", mode: "light", accent: "#2E7D5B", violet: "#55906F",
+                    wallpaper: "qrc:/kova/wallpapers/kova-forest.svg",
+                    blurVariant: "forest" }
+    })
+    readonly property var activePack: packs[pack] || packs["day"]
+
     // ---- Branding --------------------------------------------------------
     readonly property url logoSymbol: "qrc:/kova/logo/kova-symbol.svg"
     readonly property url logoMarkLight: "qrc:/kova/logo/kova-mark-light.svg"
     readonly property url logoMarkDark: "qrc:/kova/logo/kova-mark-dark.svg"
-    readonly property url wallpaper: isDark
-        ? "qrc:/kova/wallpapers/kova-default-dark.svg"
-        : "qrc:/kova/wallpapers/kova-default-light.svg"
+    readonly property url wallpaper: activePack.wallpaper
     // Pre-blurred copy of the wallpaper, rendered by the shell's image
     // provider and used by GlassPanel for the frosted-glass effect.
     readonly property string wallpaperBlurSource: "image://kova-wallpaper/"
-        + (isDark ? "dark" : "light") + "/blurred"
+        + activePack.blurVariant + "/blurred"
 
     // ---- Palettes --------------------------------------------------------
     readonly property QtObject light: QtObject {
+        readonly property color accent: root.activePack.accent
+        readonly property color accentViolet: root.activePack.violet
         readonly property color windowBackground: "#F3F5FA"
         readonly property color surface: "#FFFFFF"
         readonly property color surfaceAlt: "#F1F3F8"
@@ -106,8 +138,6 @@ QtObject {
         readonly property color textTertiary: "#8A93A6"
         readonly property color textDisabled: "#A9B0BF"
         readonly property color textOnAccent: "#FFFFFF"
-        readonly property color accent: "#2F7CF6"
-        readonly property color accentViolet: "#7C5CFC"
         readonly property color accentSoft: Qt.rgba(0.18, 0.49, 0.96, 0.12)
         readonly property color success: "#2FBF71"
         readonly property color warning: "#F5A524"
@@ -123,6 +153,8 @@ QtObject {
     }
 
     readonly property QtObject dark: QtObject {
+        readonly property color accent: root.activePack.accent
+        readonly property color accentViolet: root.activePack.violet
         readonly property color windowBackground: "#0F121A"
         readonly property color surface: "#171B26"
         readonly property color surfaceAlt: "#1E2330"
@@ -135,8 +167,6 @@ QtObject {
         readonly property color textTertiary: "#7B8397"
         readonly property color textDisabled: "#5A6172"
         readonly property color textOnAccent: "#FFFFFF"
-        readonly property color accent: "#4C8DFF"
-        readonly property color accentViolet: "#9B7DFF"
         readonly property color accentSoft: Qt.rgba(0.30, 0.55, 1.00, 0.18)
         readonly property color success: "#3DD68C"
         readonly property color warning: "#FFB84D"

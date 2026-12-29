@@ -20,6 +20,12 @@ ShellSettings::ShellSettings(QObject* parent) : QObject(parent) {
     m_showSeconds = settings.value(QStringLiteral("showSeconds"), false).toBool();
     m_reducedTransparency = settings.value(QStringLiteral("reducedTransparency"), false).toBool();
     m_reducedMotion = settings.value(QStringLiteral("reducedMotion"), false).toBool();
+    m_fontFamily = validFontFamily(
+        settings.value(QStringLiteral("fontFamily"), QStringLiteral("Space Grotesk")).toString());
+    m_clockStyle = settings.value(QStringLiteral("clockStyle"), QStringLiteral("classic")).toString();
+    m_density = settings.value(QStringLiteral("density"), 0.85).toDouble();
+    m_themePack = settings.value(QStringLiteral("themePack"), QStringLiteral("day")).toString();
+    m_scratchpadText = settings.value(QStringLiteral("scratchpadText")).toString();
     const bool demo = qEnvironmentVariableIsSet("KOVA_SHELL_FIXTURES");
     m_launcherPinned =
         settings
@@ -62,6 +68,72 @@ QStringList ShellSettings::demoDockPinned() {
     return {QStringLiteral("org.example.Browser"), QStringLiteral("org.example.Files"),
             QStringLiteral("org.example.Terminal"), QStringLiteral("org.example.Settings"),
             QStringLiteral("org.example.Store")};
+}
+
+QString ShellSettings::validFontFamily(const QString& family) {
+    const QStringList known = {QStringLiteral("Space Grotesk"), QStringLiteral("Quicksand"),
+                               QStringLiteral("Cascadia Mono")};
+    return known.contains(family) ? family : QStringLiteral("Space Grotesk");
+}
+
+void ShellSettings::setFontFamily(const QString& family) {
+    const QString valid = validFontFamily(family);
+    if (valid == m_fontFamily)
+        return;
+    m_fontFamily = valid;
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("fontFamily"), valid);
+    settings.endGroup();
+    Q_EMIT fontFamilyChanged();
+}
+
+void ShellSettings::setClockStyle(const QString& style) {
+    const QStringList known = {QStringLiteral("classic"), QStringLiteral("minimal"),
+                               QStringLiteral("analog")};
+    const QString valid = known.contains(style) ? style : QStringLiteral("classic");
+    if (valid == m_clockStyle)
+        return;
+    m_clockStyle = valid;
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("clockStyle"), valid);
+    settings.endGroup();
+    Q_EMIT clockStyleChanged();
+}
+
+void ShellSettings::setDensity(double density) {
+    const double clamped = qBound(0.70, density, 1.15);
+    if (qFuzzyCompare(clamped, m_density))
+        return;
+    m_density = clamped;
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("density"), m_density);
+    settings.endGroup();
+    Q_EMIT densityChanged();
+}
+
+void ShellSettings::setThemePack(const QString& pack) {
+    if (pack == m_themePack)
+        return;
+    m_themePack = pack;
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("themePack"), pack);
+    settings.endGroup();
+    Q_EMIT themePackChanged();
+}
+
+void ShellSettings::setScratchpadText(const QString& text) {
+    if (text == m_scratchpadText)
+        return;
+    m_scratchpadText = text;
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("shell"));
+    settings.setValue(QStringLiteral("scratchpadText"), text);
+    settings.endGroup();
+    Q_EMIT scratchpadTextChanged();
 }
 
 void ShellSettings::setFavorites(const QStringList& ids) {

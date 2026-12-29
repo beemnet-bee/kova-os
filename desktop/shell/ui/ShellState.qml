@@ -88,10 +88,16 @@ QtObject {
         quickSettingsOpen = true
         notificationsOpen = true
     }
+    property bool personalisationOpen: false
+    function togglePersonalisation() {
+        personalisationOpen = !personalisationOpen
+    }
+
     function closePanels() {
         launcherOpen = false
         quickSettingsOpen = false
         notificationsOpen = false
+        personalisationOpen = false
         searchText = ""
         showcaseMode = false
     }
@@ -103,7 +109,25 @@ QtObject {
         launcherFocusRequests++
     }
 
+    // ---- Scratchpad ----------------------------------------------------------
+    //! Toggleable top dropdown (like Omarchy's scratchpad), Ctrl+` by
+    //! default. It holds quick notes now and hosts the Kova Terminal when
+    //! that application exists.
+    property bool scratchpadOpen: false
+    function toggleScratchpad() {
+        scratchpadOpen = !scratchpadOpen
+    }
+
     // ---- Appearance ----------------------------------------------------------
+    //! Applies a theme pack: accent colours, wallpaper and colour mode
+    //! together (the Omarchy-style theme switcher).
+    function applyThemePack(pack) {
+        ShellSettings.themePack = pack
+        const info = Theme.packs[pack]
+        if (info && info.mode)
+            ShellSettings.themeMode = info.mode
+    }
+
     //! Switches between light and dark, taking the system scheme into account
     //! when the preference is "system".
     function toggleDarkMode() {

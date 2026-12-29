@@ -27,6 +27,12 @@ class ShellSettings : public QObject {
         QStringList launcherPinned READ launcherPinned WRITE setLauncherPinned NOTIFY launcherPinnedChanged)
     Q_PROPERTY(QStringList dockPinned READ dockPinned WRITE setDockPinned NOTIFY dockPinnedChanged)
     Q_PROPERTY(QStringList favorites READ favorites WRITE setFavorites NOTIFY favoritesChanged)
+    Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
+    Q_PROPERTY(QString clockStyle READ clockStyle WRITE setClockStyle NOTIFY clockStyleChanged)
+    Q_PROPERTY(double density READ density WRITE setDensity NOTIFY densityChanged)
+    Q_PROPERTY(QString themePack READ themePack WRITE setThemePack NOTIFY themePackChanged)
+    Q_PROPERTY(
+        QString scratchpadText READ scratchpadText WRITE setScratchpadText NOTIFY scratchpadTextChanged)
     Q_PROPERTY(QString launcherShortcut READ launcherShortcut WRITE setLauncherShortcut NOTIFY
                    launcherShortcutChanged)
 
@@ -58,6 +64,18 @@ public:
     QStringList dockPinned() const { return m_dockPinned; }
     QStringList favorites() const { return m_favorites; }
     void setFavorites(const QStringList& ids);
+    QString fontFamily() const { return m_fontFamily; }
+    void setFontFamily(const QString& family);
+    //! Maps an unknown typeface to the default (Space Grotesk).
+    static QString validFontFamily(const QString& family);
+    QString clockStyle() const { return m_clockStyle; }
+    void setClockStyle(const QString& style);
+    double density() const { return m_density; }
+    void setDensity(double density);
+    QString themePack() const { return m_themePack; }
+    void setThemePack(const QString& pack);
+    QString scratchpadText() const { return m_scratchpadText; }
+    void setScratchpadText(const QString& text);
     void setDockPinned(const QStringList& ids);
     QString launcherShortcut() const { return m_launcherShortcut; }
     void setLauncherShortcut(const QString& sequence);
@@ -71,6 +89,11 @@ Q_SIGNALS:
     void launcherPinnedChanged();
     void dockPinnedChanged();
     void favoritesChanged();
+    void fontFamilyChanged();
+    void clockStyleChanged();
+    void densityChanged();
+    void themePackChanged();
+    void scratchpadTextChanged();
     void launcherShortcutChanged();
 
 private:
@@ -82,6 +105,11 @@ private:
     QStringList m_launcherPinned;
     QStringList m_dockPinned;
     QStringList m_favorites;
+    QString m_fontFamily;
+    QString m_clockStyle;
+    double m_density;
+    QString m_themePack;
+    QString m_scratchpadText;
     QString m_launcherShortcut;
 };
 

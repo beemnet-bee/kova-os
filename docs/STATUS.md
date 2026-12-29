@@ -17,7 +17,27 @@ the end of every milestone. Nothing here is a finished operating system.
 | 7     | Production engineering: signed updates, rollback, recovery, SBOM, audits | not started |
 | 8     | Release: ISO, VM image, documentation, public beta      | not started |
 
-## Milestone 1.1 — design fidelity (current)
+## Milestone 1.2 — interface scale, typography and personalisation (current)
+
+- **Interface density**: every token scales through a density preference
+  (Compact 0.78 / Standard 0.85 / Large 1.0, default Standard) — the whole
+  desktop is smaller, including the dock and the desktop shortcuts, which
+  were also redesigned with smaller tiles and glyphs.
+- **Typefaces**: the UI uses Space Grotesk, switchable to Quicksand or
+  Cascadia Mono in Personalisation (all SIL OFL, bundled).
+- **Theme packs**: Day, Night, Nord, Rose, Violet and Forest switch accent
+  colours, wallpaper and colour mode together (Omarchy-style theme
+  switching), from the Personalisation panel behind the quick settings gear.
+- **Desktop clock designs**: Classic, Minimal and Analog are selectable.
+- **Partitioned top bar**: three floating frosted segments (identity and
+  sections, search, status).
+- **Scratchpad**: Ctrl+` toggles a dropdown panel with persistent quick
+  notes (Omarchy-style); it will host the terminal application when it
+  exists.
+- **Animations**: panels fade and scale in and out; the launcher content and
+  the wallpaper cross-fade when personalisation changes apply.
+
+## Milestone 1.1 — design fidelity
 
 The shell now follows the product design sheet closely: gradient top bar with
 blue active section pill and search field, frosted launcher with a five-column

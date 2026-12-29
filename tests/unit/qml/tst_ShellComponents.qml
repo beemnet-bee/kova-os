@@ -22,8 +22,31 @@ Item {
             verify(clock !== null)
             const time = findChild(clock, "clockTime")
             verify(time !== null)
-            compare(time.text, SystemInfo.timeText)
+            compare(time.text, SystemInfo.timeMainText)
             verify(time.text.length > 0)
+        }
+
+        function test_clockDesignsSwitch() {
+            const original = ShellSettings.clockStyle
+            for (const style of ["classic", "minimal", "analog"]) {
+                ShellSettings.clockStyle = style
+                const clock = createTemporaryObject(
+                    Qt.createComponent("qrc:/qt/qml/Kova/Shell/ui/DesktopClock.qml"), this)
+                verify(clock !== null)
+                const time = findChild(clock, "clockTime")
+                verify(time !== null, style + " keeps a clockTime text")
+                verify(time.text.length > 0)
+            }
+            ShellSettings.clockStyle = original
+        }
+
+        function test_fontFamilyFallsBackOnUnknownValues() {
+            const original = ShellSettings.fontFamily
+            ShellSettings.fontFamily = "Comic Sans"
+            compare(ShellSettings.fontFamily, "Space Grotesk")
+            ShellSettings.fontFamily = "Quicksand"
+            compare(ShellSettings.fontFamily, "Quicksand")
+            ShellSettings.fontFamily = original
         }
 
         function test_darkModeTileSwitchesTheTheme() {
@@ -33,6 +56,9 @@ Item {
             verify(window !== null)
             const panel = window.contentItem.children[0]
             verify(panel !== null)
+            // The panel animates in: open it and wait for the fade.
+            ShellState.quickSettingsOpen = true
+            tryCompare(panel, "opacity", 1)
             const tile = findChild(panel, "darkModeTile")
             verify(tile !== null)
             waitForRendering(window.contentItem)

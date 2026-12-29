@@ -14,7 +14,7 @@ import Kova.Shell
 GlassPanel {
     id: root
 
-    readonly property real dockHeight: Theme.px(74)
+    readonly property real dockHeight: Theme.px(58)
     readonly property string browserId: AppModel.defaultHandler("x-scheme-handler/http")
 
     // Pinned ids in the user's order, limited to installed applications.
@@ -30,17 +30,17 @@ GlassPanel {
         return ids
     }
 
-    width: row.implicitWidth + 2 * Theme.px(24)
+    width: row.implicitWidth + 2 * Theme.px(18)
     height: dockHeight
-    radius: Theme.px(22)
+    radius: Theme.px(18)
     strong: true
 
     Row {
         id: row
         anchors.left: parent.left
-        anchors.leftMargin: Theme.px(24)
+        anchors.leftMargin: Theme.px(18)
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Theme.px(20)
+        spacing: Theme.px(13)
 
         component DockItem: Item {
             id: item
@@ -50,7 +50,7 @@ GlassPanel {
             property bool active: false
             signal activated()
 
-            width: Theme.px(52)
+            width: Theme.px(40)
             height: width
             scale: itemMouse.containsMouse ? 1.12 : 1
             Behavior on scale { NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easingStandard } }
@@ -68,13 +68,13 @@ GlassPanel {
                 visible: item.source.toString() === "" && item.badgeText === ""
                 anchors.centerIn: parent
                 name: item.glyph
-                size: Theme.px(30)
+                size: Theme.px(24)
                 color: Theme.p.textPrimary
             }
             Rectangle {
                 visible: item.source.toString() === "" && item.badgeText !== ""
                 anchors.fill: parent
-                radius: Theme.px(16)
+                radius: Theme.px(12)
                 color: Theme.p.tileInactive
                 border.width: 1
                 border.color: Theme.p.tileInactiveBorder
@@ -84,7 +84,7 @@ GlassPanel {
                 anchors.centerIn: parent
                 text: item.badgeText
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.px(24)
+                font.pixelSize: Theme.px(19)
                 font.weight: Font.Bold
                 color: Theme.p.textPrimary
             }
@@ -124,7 +124,7 @@ GlassPanel {
 
         Rectangle {
             width: 1
-            height: Theme.px(32)
+            height: Theme.px(26)
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.p.separator
         }

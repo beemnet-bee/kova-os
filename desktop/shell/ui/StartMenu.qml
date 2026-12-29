@@ -18,7 +18,7 @@ GlassPanel {
     id: root
 
     readonly property real menuWidth: Theme.px(884)
-    readonly property real menuHeight: Theme.px(595)
+    readonly property real menuHeight: Theme.px(560)
     readonly property real sidebarWidth: Theme.px(248)
 
     property bool powerMenuOpen: false
@@ -27,6 +27,13 @@ GlassPanel {
     readonly property alias currentAppIndex: grid.currentIndex
     //! Number of grid columns, for keyboard navigation tests.
     readonly property int gridColumns: Math.max(1, Math.floor(grid.width / grid.cellWidth))
+
+    readonly property bool shown: ShellState.launcherOpen
+    opacity: shown ? 1 : 0
+    scale: shown ? 1 : 0.95
+    visible: opacity > 0.01
+    Behavior on opacity { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingDecelerate } }
+    Behavior on scale { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingDecelerate } }
 
     width: menuWidth
     height: menuHeight
@@ -135,8 +142,8 @@ GlassPanel {
             ShellState.showToast(AppModel.lastError)
     }
 
-    onVisibleChanged: {
-        if (visible)
+    onShownChanged: {
+        if (shown)
             grid.forceActiveFocus()
         else
             powerMenuOpen = false
@@ -516,8 +523,8 @@ GlassPanel {
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.margins: Theme.px(24)
-                spacing: Theme.px(16)
+                anchors.margins: Theme.px(18)
+                spacing: Theme.px(10)
 
                 Row {
                     width: parent.width
@@ -549,7 +556,7 @@ GlassPanel {
                 Grid {
                     columns: 2
                     columnSpacing: Theme.px(64)
-                    rowSpacing: Theme.px(18)
+                    rowSpacing: Theme.px(14)
                     Repeater {
                         model: root.recommendedApps
                         delegate: Item {
@@ -606,12 +613,12 @@ GlassPanel {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: recent.visible ? recent.top : parent.bottom
-                anchors.bottomMargin: recent.visible ? Theme.px(18) : Theme.px(24)
+                anchors.bottomMargin: recent.visible ? Theme.px(10) : Theme.px(14)
                 anchors.leftMargin: Theme.px(24)
                 anchors.rightMargin: Theme.px(24)
                 clip: true
                 cellWidth: width / 5
-                cellHeight: Theme.px(140)
+                cellHeight: Theme.px(124)
                 currentIndex: 0
                 model: root.visibleApps
                 onCountChanged: currentIndex = Math.min(currentIndex, Math.max(0, count - 1))
@@ -628,7 +635,7 @@ GlassPanel {
                         id: tileBox
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.top: parent.top
-                        anchors.topMargin: Theme.px(6)
+                        anchors.topMargin: Theme.px(4)
                         width: Theme.px(74)
                         height: Theme.px(74)
                         radius: Theme.px(19)
@@ -662,7 +669,7 @@ GlassPanel {
                     }
                     Text {
                         anchors.top: tileBox.bottom
-                        anchors.topMargin: Theme.px(9)
+                        anchors.topMargin: Theme.px(7)
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter

@@ -14,7 +14,7 @@ import Kova.Shell
 Column {
     id: root
 
-    spacing: Theme.px(48)
+    spacing: Theme.px(34)
 
     component DesktopShortcut: Item {
         id: shortcut
@@ -25,22 +25,22 @@ Column {
         property string action
         readonly property bool hovered: tileMouse.containsMouse
 
-        width: Theme.px(92)
-        height: Theme.px(64) + Theme.px(24)
+        width: Theme.px(66)
+        height: Theme.px(46) + Theme.px(22)
 
         // Light frosted tile, as in the design; an iconSource tile (such as
         // the store logo or a colorful application icon) replaces it.
         Rectangle {
             id: tile
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Theme.px(64)
-            height: Theme.px(64)
-            radius: Theme.px(18)
+            width: Theme.px(46)
+            height: Theme.px(46)
+            radius: Theme.px(13)
             color: iconSource.toString() !== "" ? "transparent"
                 : (hovered ? Qt.rgba(1, 1, 1, 0.92) : Qt.rgba(1, 1, 1, 0.80))
             border.width: iconSource.toString() !== "" ? 0 : 1
             border.color: Qt.rgba(1, 1, 1, 0.75)
-            scale: hovered ? 1.05 : 1
+            scale: hovered ? 1.08 : 1
             Behavior on scale { NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easingStandard } }
 
             Image {
@@ -56,21 +56,21 @@ Column {
                 visible: shortcut.iconSource.toString() === ""
                 anchors.centerIn: parent
                 name: shortcut.glyph
-                size: Theme.px(30)
+                size: Theme.px(22)
                 color: shortcut.glyphColor
             }
         }
 
         Text {
             anchors.top: tile.bottom
-            anchors.topMargin: Theme.px(7)
+            anchors.topMargin: Theme.px(5)
             anchors.horizontalCenter: parent.horizontalCenter
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: shortcut.label
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.px(13.5)
+            font.pixelSize: Theme.px(11.5)
             font.weight: Font.DemiBold
             style: Text.Outline
             styleColor: Theme.p.desktopLabelShadow

@@ -4,6 +4,7 @@
 #include "wallpaperprovider.h"
 
 #include <QFile>
+#include <QFileInfo>
 #include <QPainter>
 #include <QSvgRenderer>
 
@@ -105,8 +106,13 @@ QImage WallpaperProvider::requestImage(const QString& id, QSize* size, const QSi
     }
     const QString variant = parts.at(0);
     const bool blurred = parts.at(1) == QLatin1String("blurred");
-    const QString resource =
+    // "light" and "dark" name the default wallpapers; every other variant is
+    // a theme pack wallpaper (kova-nord.svg, kova-rose.svg, ...).
+    const QString defaultResource =
         QStringLiteral(":/kova/wallpapers/kova-default-") + variant + QStringLiteral(".svg");
+    const QString resource = QFileInfo::exists(defaultResource) ? defaultResource
+                                                                : QStringLiteral(":/kova/wallpapers/kova-") +
+                                                                      variant + QStringLiteral(".svg");
 
     QSize target = requestedSize.isValid() && !requestedSize.isEmpty() ? requestedSize : QSize(1920, 1080);
     const QString key = id + QStringLiteral("@%1x%2").arg(target.width()).arg(target.height());

@@ -29,6 +29,8 @@ qt_add_qml_module(kova_shelllib
         ui/Dock.qml
         ui/QuickSettings.qml
         ui/NotificationsPanel.qml
+        ui/Personalise.qml
+        ui/Scratchpad.qml
         ui/Toast.qml
     SOURCES
         src/desktopentry.h src/desktopentry.cpp

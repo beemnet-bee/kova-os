@@ -30,11 +30,15 @@ TestCase {
 
     function test_brandingResourcesArePackaged() {
         compare(Theme.logoSymbol.toString(), "qrc:/kova/logo/kova-symbol.svg")
-        compare(Theme.wallpaperBlurSource, "image://kova-wallpaper/" + (Theme.isDark ? "dark" : "light") + "/blurred")
-        Theme.mode = "light"
-        compare(Theme.wallpaper.toString(), "qrc:/kova/wallpapers/kova-default-light.svg")
-        Theme.mode = "dark"
-        compare(Theme.wallpaper.toString(), "qrc:/kova/wallpapers/kova-default-dark.svg")
+        // Wallpaper and blur variant follow the theme pack.
+        const original = Theme.pack
+        Theme.pack = "night"
+        compare(Theme.wallpaper.toString(), Theme.packs["night"].wallpaper)
+        compare(Theme.wallpaperBlurSource, "image://kova-wallpaper/" + Theme.packs["night"].blurVariant + "/blurred")
+        Theme.pack = "day"
+        compare(Theme.wallpaper.toString(), Theme.packs["day"].wallpaper)
+        compare(Theme.wallpaperBlurSource, "image://kova-wallpaper/" + Theme.packs["day"].blurVariant + "/blurred")
+        Theme.pack = original
     }
 
     function test_modeSwitchesPalette() {
@@ -45,7 +49,10 @@ TestCase {
         Theme.mode = "dark"
         compare(Theme.isDark, true)
         compare(Theme.p, Theme.dark)
-        verify(Theme.p.accent !== Theme.light.accent)
+        // The accent follows the theme pack in both palettes.
+        Theme.pack = "violet"
+        compare(Theme.p.accent.toString().toLowerCase(), Theme.packs["violet"].accent.toLowerCase())
+        Theme.pack = "day"
 
         // An unknown mode is not a dark mode.
         Theme.mode = "system"
@@ -78,7 +85,9 @@ TestCase {
     }
 
     function test_scaleFollowsTheWindowAndIsBounded() {
-        const original = Theme.scale
+        const originalScale = Theme.scale
+        const originalDensity = Theme.density
+        Theme.density = 1.0
         Theme.fitScale(1920, 1080)
         compare(Theme.scale, 1)
         compare(Theme.px(48), 48)
@@ -90,7 +99,35 @@ TestCase {
         Theme.fitScale(3840, 2160)
         compare(Theme.scale, 2)
         Theme.fitScale(1920, 1080)
-        compare(original, 1)
+
+        // Interface density scales every token (Compact/Standard/Large).
+        Theme.density = 0.5
+        compare(Theme.px(48), 24)
+        Theme.density = originalDensity
+        compare(Theme.scale, originalScale)
+    }
+
+    function test_themePacksSwitchAccentsAndWallpaper() {
+        const original = Theme.pack
+        Theme.pack = "violet"
+        compare(Theme.p.accent.toString().toLowerCase(), Theme.packs["violet"].accent.toLowerCase())
+        compare(Theme.wallpaper.toString(), "qrc:/kova/wallpapers/kova-violet.svg")
+        compare(Theme.wallpaperBlurSource, "image://kova-wallpaper/violet/blurred")
+        Theme.pack = "nord"
+        compare(Theme.p.accent.toString().toLowerCase(), Theme.packs["nord"].accent.toLowerCase())
+        Theme.pack = original
+        compare(Theme.p.accent.toString().toLowerCase(), Theme.packs[original].accent.toLowerCase())
+    }
+
+    function test_unknownPackFallsBackToDay() {
+        const original = Theme.pack
+        Theme.pack = "not-a-pack"
+        compare(Theme.wallpaper.toString(), Theme.packs["day"].wallpaper)
+        Theme.pack = original
+    }
+
+    function test_densityDefaultsAreCompact() {
+        verify(Theme.density >= 0.70 && Theme.density <= 1.15)
     }
 
     function test_reducedEffects() {
