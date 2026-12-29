@@ -1,0 +1,271 @@
+# Kova OS - image build and release pipeline.
+#
+# Job 1 (rpm):          compile the desktop and applications in a Fedora
+#                       container, run the tests, build the RPM packages.
+# Job 2 (container):    build and push the bootc container image to ghcr.io
+#                       and generate the SBOM.
+# Job 3 (image):        produce the installer ISO and the qcow2 disk image
+#                       with bootc-image-builder (workflow_dispatch/tags only).
+# Job 4 (smoke-test):   boot the ISO in QEMU and verify it starts.
+# Job 5 (release):      publish ISO, qcow2, checksums, SBOM and release notes
+#                       as a GitHub Release.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Kova OS contributors
+
+name: Image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rpm:
+    name: Packages (Fedora RPM)
+    runs-on: ubuntu-latest
+    container:
+      image: registry.fedoraproject.org/fedora:latest
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          dnf install -y cmake ninja-build gcc-c++ git rpm-build \
+              qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel \
+              qt6-qtshadertools-devel mesa-libGL-devel libglvnd-devel \
+              libxkbcommon-devel libxkbcommon-x11-devel \
+              libxcb-devel xcb-util-cursor-devel xcb-util-wm-devel \
+              xcb-util-image-devel xcb-util-keysyms-devel xcb-util-renderutil-devel \
+              xcb-util-devel fontconfig-devel
+
+      - name: Configure and build (warnings are errors)
+        run: |
+          cmake -S . -B build -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_COMPILE_WARNING_AS_ERROR=ON \
+              -DKOVA_BUILD_TESTS=ON
+          cmake --build build --parallel
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Stage the installation tree
+        run: |
+          cmake --install build --prefix /usr --destdir staging
+          mkdir -p staging/usr/share/wayland-sessions staging/usr/bin
+          cp distribution/session/kova.desktop staging/usr/share/wayland-sessions/kova.desktop
+          cp distribution/session/kova-session staging/usr/bin/kova-session
+          chmod 755 staging/usr/bin/kova-session
+          mkdir -p staging/usr/share/icons/hicolor/scalable/apps staging/etc/xdg/autostart
+          for app in settings files terminal systemmonitor store welcome; do
+            cp "apps/data/icon-$app.svg" \
+               "staging/usr/share/icons/hicolor/scalable/apps/org.kovaos.$app.svg"
+          done
+          cp "apps/data/org.kovaos.welcome.desktop" \
+             "staging/etc/xdg/autostart/org.kovaos.welcome.desktop"
+          tar czf /tmp/kova-staged.tar.gz -C staging .
+
+      - name: Build RPM packages
+        run: |
+          mkdir -p rpms/SOURCES rpms/RPMS
+          cp /tmp/kova-staged.tar.gz rpms/SOURCES/
+          rpmbuild -bb --define "_topdir $PWD/rpms" system/packaging/kova-desktop.spec
+          rpmbuild -bb --define "_topdir $PWD/rpms" system/packaging/kova-apps.spec
+          mkdir -p dist/rpms
+          find rpms/RPMS -name '*.rpm' -exec cp {} dist/rpms/ \;
+          ls dist/rpms
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kova-rpms
+          path: dist/rpms/*.rpm
+          if-no-files-found: error
+
+  container:
+    name: Bootc container image
+    runs-on: ubuntu-latest
+    needs: rpm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kova-rpms
+          path: dist/rpms
+
+      - name: Move Docker data-root to the large volume
+        run: |
+          sudo mkdir -p /mnt/docker-data
+          echo '{"data-root": "/mnt/docker-data"}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+
+      - name: Build the container image
+        run: |
+          docker build -f distribution/Containerfile \
+              -t ghcr.io/${{ github.repository }}:${{ github.ref_name }} \
+              -t ghcr.io/${{ github.repository }}:latest .
+
+      - name: Log in to ghcr.io
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Push the container image
+        run: |
+          docker push ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          docker push ghcr.io/${{ github.repository }}:latest
+
+      - name: Generate the SBOM
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
+            | sh -s -- -b /usr/local/bin
+          syft registry:ghcr.io/${{ github.repository }}:${{ github.ref_name }} \
+              -o spdx-json > KovaOS-SBOM.spdx.json
+          ls -la KovaOS-SBOM.spdx.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kova-sbom
+          path: KovaOS-SBOM.spdx.json
+          if-no-files-found: error
+
+  image:
+    name: Installer ISO and disk image
+    runs-on: ubuntu-latest
+    needs: container
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Move Docker data-root to the large volume
+        run: |
+          sudo mkdir -p /mnt/docker-data /mnt/output
+          echo '{"data-root": "/mnt/docker-data"}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+
+      - name: Build the installer ISO and qcow2
+        run: |
+          docker run --privileged --rm \
+              -v /mnt/output:/output \
+              quay.io/centos/centos-bootc-image-builder:latest \
+              --type iso --type qcow2 \
+              ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          mkdir -p dist
+          cp /mnt/output/iso/*.iso dist/KovaOS-0.1.0-x86_64.iso
+          cp /mnt/output/qcow2/*.qcow2 dist/KovaOS-0.1.0-x86_64.qcow2
+          cd dist && sha256sum * > KovaOS-0.1.0-SHA256SUMS.txt
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kova-images
+          path: |
+            dist/KovaOS-0.1.0-x86_64.iso
+            dist/KovaOS-0.1.0-x86_64.qcow2
+            dist/KovaOS-0.1.0-SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+
+  smoke-test:
+    name: Boot smoke test (QEMU)
+    runs-on: ubuntu-latest
+    needs: image
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kova-images
+          path: dist
+
+      - name: Install QEMU
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86
+
+      - name: Boot the installer ISO
+        run: |
+          KVM=""
+          if [ -e /dev/kvm ] && [ -w /dev/kvm ]; then KVM="-enable-kvm -cpu host"; fi
+          timeout 900 qemu-system-x86_64 -m 4096 -smp 2 $KVM \
+              -cdrom dist/KovaOS-0.1.0-x86_64.iso \
+              -boot d -display none -no-reboot \
+              -serial file:serial.log &
+          QEMU_PID=$!
+          # The installer ISO boots the Linux kernel and reaches Anaconda; the
+          # serial log must show the kernel and installer starting.
+          for i in $(seq 1 90); do
+            sleep 10
+            if grep -q "anaconda" serial.log 2>/dev/null; then
+              echo "Installer reached Anaconda"
+              kill $QEMU_PID 2>/dev/null || true
+              exit 0
+            fi
+            if ! kill -0 $QEMU_PID 2>/dev/null; then
+              echo "QEMU exited before reaching Anaconda"
+              tail -40 serial.log || true
+              exit 1
+            fi
+          done
+          echo "Timed out waiting for Anaconda"
+          tail -40 serial.log || true
+          kill $QEMU_PID 2>/dev/null || true
+          exit 1
+
+      - name: Upload the serial log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kova-boot-serial-log
+          path: serial.log
+
+  release:
+    name: Publish the release
+    runs-on: ubuntu-latest
+    needs: [image, smoke-test]
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kova-images
+          path: dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kova-sbom
+          path: dist
+
+      - name: Rename and checksum
+        run: |
+          cp distribution/ReleaseNotes-0.1.0.md dist/KovaOS-0.1.0-ReleaseNotes.md
+          cd dist && sha256sum KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.qcow2 \
+              > KovaOS-0.1.0-SHA256SUMS.txt
+          ls -la
+
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Kova OS 0.1.0
+          body_path: dist/KovaOS-0.1.0-ReleaseNotes.md
+          draft: false
+          prerelease: true
+          files: |
+            dist/KovaOS-0.1.0-x86_64.iso
+            dist/KovaOS-0.1.0-x86_64.qcow2
+            dist/KovaOS-0.1.0-SHA256SUMS.txt
+            dist/KovaOS-0.1.0-SBOM.spdx.json
+            dist/KovaOS-0.1.0-ReleaseNotes.md

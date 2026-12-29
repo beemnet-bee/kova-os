@@ -1,0 +1,29 @@
+# Kova OS bootc image.
+#
+# Builds on the Fedora bootc base: layered with the Kova RPM packages, the
+# KWin compositor (used unmodified as the session compositor) and SDDM as
+# the login manager. The result is an installable, atomic-updating OS image.
+#
+# Build:  docker build -t ghcr.io/beemnet-bee/kova-os:0.1.0 -f distribution/Containerfile rpms-dir/
+# with rpms-dir containing the RPM files produced by the CI packaging job.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Kova OS contributors
+
+FROM registry.fedoraproject.org/fedora-bootc:latest
+
+COPY rpms/*.rpm /tmp/kova-rpms/
+
+RUN dnf -y install \
+        /tmp/kova-rpms/kova-desktop-*.rpm \
+        /tmp/kova-rpms/kova-apps-*.rpm \
+        kwin \
+        sddm \
+    && systemctl enable sddm \
+    && dnf clean all \
+    && rm -rf /tmp/kova-rpms
+
+# Session and login defaults.
+COPY distribution/session/kova.desktop /usr/share/wayland-sessions/kova.desktop
+COPY distribution/session/kova-session /usr/bin/kova-session
+RUN chmod 755 /usr/bin/kova-session

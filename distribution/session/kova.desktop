@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kova OS
+Comment=The Kova desktop session
+Exec=kova-session kova-shell
+TryExec=kova-shell
+Type=Application
+DesktopNames=KOVA
+Keywords=desktop;session

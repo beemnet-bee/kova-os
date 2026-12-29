@@ -1,14 +1,18 @@
 # Distribution engineering
 
-This area will define the Kova OS images, installer and recovery
-configuration (phases 5–7):
+The Kova OS images are built with the bootc image architecture:
 
-- Containerfiles for Fedora bootc images in four variants: development,
-  test, release candidate and stable.
-- Kickstart or installer configuration (Anaconda/Calamares decision is made
-  after validating compatibility with the image format).
-- Boot configuration, initial setup, recovery and rollback facilities.
+1. **RPM packages** are built from the staged installation tree in CI
+   (`system/packaging/*.spec`).
+2. **Container image** (`distribution/Containerfile`) layers the RPMs, KWin
+   and SDDM onto the Fedora bootc base and is pushed to ghcr.io.
+3. **Installer ISO and qcow2** are produced from the container image with
+   `bootc-image-builder` in CI (`.github/workflows/image.yml`), together with
+   checksums, an SBOM and release notes.
 
-No image has been built. Builds require a Fedora environment with root or a
-CI runner with container tooling, and the image configuration must be
-validated before any ISO is produced. See `docs/DECISIONS.md`.
+The pipeline is verified by a QEMU boot smoke test that boots the installer
+ISO and waits for Anaconda.
+
+Updates are atomic: the whole image is replaced by `bootc upgrade`, and the
+previous image remains bootable for rollback. See `docs/INSTALL.md` and
+`docs/RELEASE.md`.

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Kova OS session launcher.
+#
+# Starts the KWin Wayland compositor as the session compositor and runs the
+# given clients (the Kova shell) inside it. KWin is used unmodified; the
+# shell talks to it over standard Wayland protocols.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Kova OS contributors
+
+set -euo pipefail
+
+CLIENTS="${*:-kova-shell}"
+exec kwin_wayland --xwayland -- $CLIENTS
