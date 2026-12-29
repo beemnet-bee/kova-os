@@ -170,7 +170,9 @@ jobs:
               --type iso --rootfs ext4 \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
           mkdir -p dist
-          cp /mnt/output/iso/*.iso dist/KovaOS-0.1.0-x86_64.iso
+          ISO_PATH=$(find /mnt/output -name '*.iso' -type f | head -1)
+          [ -n "$ISO_PATH" ] || { echo "no ISO produced"; find /mnt/output -maxdepth 3 | head -30; exit 1; }
+          cp "$ISO_PATH" dist/KovaOS-0.1.0-x86_64.iso
 
       - name: Build the qcow2 disk image
         run: |
@@ -180,7 +182,9 @@ jobs:
               ghcr.io/osbuild/bootc-image-builder:latest \
               --type qcow2 --rootfs ext4 \
               ghcr.io/${{ github.repository }}:${{ github.ref_name }}
-          cp /mnt/output/qcow2/*.qcow2 dist/KovaOS-0.1.0-x86_64.qcow2
+          QCOW2_PATH=$(find /mnt/output -name '*.qcow2' -type f | head -1)
+          [ -n "$QCOW2_PATH" ] || { echo "no qcow2 produced"; find /mnt/output -maxdepth 3 | head -30; exit 1; }
+          cp "$QCOW2_PATH" dist/KovaOS-0.1.0-x86_64.qcow2
           cd dist && sha256sum KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.qcow2 \
               > KovaOS-0.1.0-SHA256SUMS.txt
           ls -la dist
