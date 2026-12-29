@@ -35,4 +35,3 @@ cp -a usr/. %{buildroot}/usr/
 /usr/bin/kova-shell
 /usr/bin/kova-session
 /usr/share/wayland-sessions/kova.desktop
-%dir /usr/share/kova
