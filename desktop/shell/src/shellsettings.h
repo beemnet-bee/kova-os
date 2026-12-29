@@ -1,0 +1,80 @@
+// Kova OS - persistent shell settings.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Kova OS contributors
+
+#pragma once
+
+#include <QObject>
+#include <QQmlEngine>
+#include <QStringList>
+
+namespace Kova {
+
+//! User preferences of the shell, stored with QSettings so that the Kova
+//! Settings application (and any other tool) can read and write the same keys.
+class ShellSettings : public QObject {
+    Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+    Q_PROPERTY(QString themeMode READ themeMode WRITE setThemeMode NOTIFY themeModeChanged)
+    Q_PROPERTY(int hourMode READ hourMode WRITE setHourMode NOTIFY hourModeChanged)
+    Q_PROPERTY(bool showSeconds READ showSeconds WRITE setShowSeconds NOTIFY showSecondsChanged)
+    Q_PROPERTY(bool reducedTransparency READ reducedTransparency WRITE setReducedTransparency NOTIFY
+                   reducedTransparencyChanged)
+    Q_PROPERTY(bool reducedMotion READ reducedMotion WRITE setReducedMotion NOTIFY reducedMotionChanged)
+    Q_PROPERTY(
+        QStringList launcherPinned READ launcherPinned WRITE setLauncherPinned NOTIFY launcherPinnedChanged)
+    Q_PROPERTY(QStringList dockPinned READ dockPinned WRITE setDockPinned NOTIFY dockPinnedChanged)
+    Q_PROPERTY(QString launcherShortcut READ launcherShortcut WRITE setLauncherShortcut NOTIFY
+                   launcherShortcutChanged)
+
+public:
+    explicit ShellSettings(QObject* parent = nullptr);
+
+    static QObject* create(QQmlEngine* engine, QJSEngine* scriptEngine);
+
+    //! Application ids shown in the launcher when installed.
+    static QStringList defaultLauncherPinned();
+    //! Application ids shown in the dock when installed.
+    static QStringList defaultDockPinned();
+
+    QString themeMode() const { return m_themeMode; }
+    void setThemeMode(const QString& mode);
+    int hourMode() const { return m_hourMode; }
+    void setHourMode(int mode);
+    bool showSeconds() const { return m_showSeconds; }
+    void setShowSeconds(bool show);
+    bool reducedTransparency() const { return m_reducedTransparency; }
+    void setReducedTransparency(bool reduced);
+    bool reducedMotion() const { return m_reducedMotion; }
+    void setReducedMotion(bool reduced);
+    QStringList launcherPinned() const { return m_launcherPinned; }
+    void setLauncherPinned(const QStringList& ids);
+    QStringList dockPinned() const { return m_dockPinned; }
+    void setDockPinned(const QStringList& ids);
+    QString launcherShortcut() const { return m_launcherShortcut; }
+    void setLauncherShortcut(const QString& sequence);
+
+Q_SIGNALS:
+    void themeModeChanged();
+    void hourModeChanged();
+    void showSecondsChanged();
+    void reducedTransparencyChanged();
+    void reducedMotionChanged();
+    void launcherPinnedChanged();
+    void dockPinnedChanged();
+    void launcherShortcutChanged();
+
+private:
+    QString m_themeMode;
+    int m_hourMode = 0;
+    bool m_showSeconds = false;
+    bool m_reducedTransparency = false;
+    bool m_reducedMotion = false;
+    QStringList m_launcherPinned;
+    QStringList m_dockPinned;
+    QString m_launcherShortcut;
+};
+
+}  // namespace Kova
