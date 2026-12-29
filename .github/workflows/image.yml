@@ -142,6 +142,7 @@ jobs:
           name: kova-sbom
           path: KovaOS-SBOM.spdx.json
           if-no-files-found: error
+          retention-days: 90
 
   image:
     name: Installer ISO and disk image
@@ -270,3 +271,6 @@ jobs:
             dist/KovaOS-0.1.0-SHA256SUMS.txt
             dist/KovaOS-0.1.0-SBOM.spdx.json
             dist/KovaOS-0.1.0-ReleaseNotes.md
+            # The SBOM artifact lands at the workspace root when downloaded;
+            # both locations are covered by the two patterns below.
+            KovaOS-SBOM.spdx.json
