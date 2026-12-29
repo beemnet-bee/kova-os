@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=Schedule events
+Exec=calendar
+Categories=Office;Calendar;
+NoDisplay=false

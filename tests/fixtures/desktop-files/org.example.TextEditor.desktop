@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+GenericName=Editor
+Comment=Edit plain text files
+Icon=accessories-text-editor
+Exec=texteditor %U
+Categories=Utility;TextEditor;

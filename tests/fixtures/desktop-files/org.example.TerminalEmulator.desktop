@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Command line (requires a terminal; the shell must refuse it)
+Exec=bash
+Terminal=true
+Categories=System;TerminalEmulator;

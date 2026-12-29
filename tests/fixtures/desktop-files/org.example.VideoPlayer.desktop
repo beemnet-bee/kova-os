@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Videos
+Comment=Watch videos
+Icon=video-player
+Exec=video-player %U
+Categories=AudioVideo;Video;Player;

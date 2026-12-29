@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Photos
+Comment=View and organize photos
+Icon=photos
+Exec=photos %U
+Categories=Graphics;Photography;

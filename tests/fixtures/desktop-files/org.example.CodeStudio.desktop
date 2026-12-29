@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Code Studio
+Comment=Write and build software
+Icon=code-studio
+Exec=code-studio %F
+Categories=Development;IDE;

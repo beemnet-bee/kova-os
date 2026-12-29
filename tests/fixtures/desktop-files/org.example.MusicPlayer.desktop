@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Comment=Listen to music
+Icon=music-player
+Exec=music-player
+Categories=AudioVideo;Audio;Player;Music;

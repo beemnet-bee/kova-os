@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Should Not Appear
+Exec=hidden
+NoDisplay=true
