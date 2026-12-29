@@ -1,0 +1,27 @@
+# Build output
+/build/
+/out/
+/.cache/
+compile_commands.json
+
+# User-space toolchains are never part of the source tree
+/.tooling/
+*.log
+
+# Editors and IDEs
+.vscode/
+.idea/
+.clangd/
+*.swp
+*~
+
+# CMake user-specific overrides
+CMakeUserPresets.json
+
+# Sandbox-only mounts (conversation uploads and downloads)
+/upload
+/download/
+
+# Operating system noise
+.DS_Store
+Thumbs.db
