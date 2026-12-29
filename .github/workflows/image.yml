@@ -243,11 +243,16 @@ jobs:
           name: kova-sbom
           path: dist
 
-      - name: Rename and checksum
+      - name: Rename, checksum and split the ISO
         run: |
           cp distribution/ReleaseNotes-0.1.0.md dist/KovaOS-0.1.0-ReleaseNotes.md
-          cd dist && sha256sum KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.qcow2 \
-              > KovaOS-0.1.0-SHA256SUMS.txt
+          # GitHub release assets are limited to 2 GiB each; the ISO is larger,
+          # so it ships as two parts (cat them together to restore it).
+          cd dist
+          split -b 1900m -d KovaOS-0.1.0-x86_64.iso KovaOS-0.1.0-x86_64.iso.part-
+          sha256sum KovaOS-0.1.0-x86_64.iso.part-00 KovaOS-0.1.0-x86_64.iso.part-01 \
+              KovaOS-0.1.0-x86_64.qcow2 > KovaOS-0.1.0-SHA256SUMS.txt
+          rm KovaOS-0.1.0-x86_64.iso
           ls -la
 
       - name: Create the GitHub release
@@ -259,7 +264,8 @@ jobs:
           draft: false
           prerelease: true
           files: |
-            dist/KovaOS-0.1.0-x86_64.iso
+            dist/KovaOS-0.1.0-x86_64.iso.part-00
+            dist/KovaOS-0.1.0-x86_64.iso.part-01
             dist/KovaOS-0.1.0-x86_64.qcow2
             dist/KovaOS-0.1.0-SHA256SUMS.txt
             dist/KovaOS-0.1.0-SBOM.spdx.json

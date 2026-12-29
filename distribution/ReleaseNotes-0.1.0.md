@@ -31,8 +31,17 @@ VM or on a test machine, not on a production computer.
 
 ## Installation
 
-1. Write `KovaOS-0.1.0-x86_64.iso` to a USB drive (or attach it to a VM).
-2. Boot it; the installer (Anaconda) guides the disk setup and user creation.
-3. Reboot, log in through SDDM, choose **Kova OS** as the session.
+1. Reassemble the ISO (GitHub limits each download to 2 GiB):
 
-Verify the download with `KovaOS-0.1.0-SHA256SUMS.txt`.
+   ```sh
+   cat KovaOS-0.1.0-x86_64.iso.part-00 KovaOS-0.1.0-x86_64.iso.part-01 \
+       > KovaOS-0.1.0-x86_64.iso
+   sha256sum -c KovaOS-0.1.0-SHA256SUMS.txt
+   ```
+
+2. Write `KovaOS-0.1.0-x86_64.iso` to a USB drive (or attach it to a VM).
+3. Boot it; the installer (Anaconda) guides the disk setup and user creation.
+4. Reboot, log in through SDDM, choose **Kova OS** as the session.
+
+The `qcow2` image is a ready-to-run virtual machine disk (attach it to QEMU
+or GNOME Boxes directly).
