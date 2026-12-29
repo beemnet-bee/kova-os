@@ -157,10 +157,16 @@ jobs:
           echo '{"data-root": "/mnt/docker-data"}' | sudo tee /etc/docker/daemon.json
           sudo systemctl restart docker
 
+      - name: Pull the source image into podman storage
+        run: |
+          sudo apt-get update && sudo apt-get install -y podman skopeo
+          sudo skopeo copy docker://ghcr.io/${{ github.repository }}:${{ github.ref_name }} \
+              containers-storage:ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+
       - name: Build the installer ISO and qcow2
         run: |
-          sudo apt-get update && sudo apt-get install -y podman
           sudo podman run --privileged --rm \
+              -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v /mnt/output:/output \
               ghcr.io/osbuild/bootc-image-builder:latest \
               --type iso --type qcow2 \
