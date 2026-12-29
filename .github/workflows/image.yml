@@ -65,7 +65,7 @@ jobs:
 
       - name: Stage the installation tree
         run: |
-          cmake --install build --prefix /usr --destdir staging
+          DESTDIR="$PWD/staging" cmake --install build --prefix /usr
           mkdir -p staging/usr/share/wayland-sessions staging/usr/bin
           cp distribution/session/kova.desktop staging/usr/share/wayland-sessions/kova.desktop
           cp distribution/session/kova-session staging/usr/bin/kova-session
