@@ -16,14 +16,19 @@ let state = Object.assign({
     {app:"System Update", sum:"New update is available!", kind:"blue", time:"2m ago"},
     {app:"Backup Complete", sum:"Your files are safely backed up.", kind:"green", time:"10m ago"},
   ],
-}, JSON.parse(localStorage.getItem("kova-demo") || "{}"));
+}, JSON.parse(store.get("kova-demo") || "{}"));
 const openPanels = {launcher:false, quick:false, notif:false, personal:false, scratch:false, power:false, keybinds:false};
 let appsOpen = {};
 let activeApp = null;
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-function save(){ localStorage.setItem("kova-demo", JSON.stringify(state)); }
+const memStore = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return memStore[k] !== undefined ? memStore[k] : null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k] = v; } },
+};
+function save(){ store.set("kova-demo", JSON.stringify(state)); }
 
 const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><defs><linearGradient id="kt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="0.55" stop-color="#7C5CFC"/><stop offset="1" stop-color="#B45CF7"/></linearGradient><linearGradient id="kr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.25"/></linearGradient></defs><g transform="rotate(-18 64 64)"><path d="M8 78 A 58 30 0 0 1 120 50" stroke="url(#kr)" stroke-width="5" stroke-linecap="round"/></g><rect x="16" y="22" width="96" height="92" rx="30" fill="url(#kt)"/><rect x="17.5" y="23.5" width="93" height="89" rx="28.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/><g stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M48 44V86"/><path d="M79 47 62 65l17 18"/></g><g transform="rotate(-18 64 64)"><path d="M10 84 A 58 30 0 0 0 122 58" stroke="url(#kr)" stroke-width="5.5" stroke-linecap="round"/></g></svg>';
 const LOGO_URI = "data:image/svg+xml," + encodeURIComponent(LOGO_SVG);
@@ -472,7 +477,7 @@ mo.observe($("#win-settings"), {attributes:true});
 const mo2 = new MutationObserver(() => { if($("#win-files").classList.contains("open")) renderFiles(); });
 mo2.observe($("#win-files"), {attributes:true});
 
-function boot(){
+function enterDesktop(){
   const logoURI = "data:image/svg+xml," + encodeURIComponent(LOGO_SVG);
   $("#herologo").src = logoURI;
   $$(".klogo").forEach(img => img.src = logoURI);
@@ -488,8 +493,8 @@ function boot(){
   document.documentElement.style.setProperty("--accentSoft", hexSoft(PACKS[state.pack].accent));
   applyFont(); applyScale(); applyClock(); applyMode(); applyWidgets();
   renderDock(); renderLauncher(); renderNotifs(); renderFiles(); renderKeybinds();
-  $("#scratchta").value = localStorage.getItem("kova-scratch") || "";
-  $("#scratchta").addEventListener("input", e => localStorage.setItem("kova-scratch", e.target.value));
+  $("#scratchta").value = store.get("kova-scratch") || "";
+  $("#scratchta").addEventListener("input", e => store.set("kova-scratch", e.target.value));
   $("#bright").style.setProperty("--v", state.brightness + "%");
   $("#brightness").style.opacity = (100 - state.brightness) / 100 * 0.55;
   $("#bval").textContent = state.brightness + "%";
@@ -497,4 +502,27 @@ function boot(){
   openApp("welcome");
   tick();
 }
-boot();
+
+// The Try button must work even if start-up hits an unexpected error:
+// attach it first, show any failure on screen instead of failing silently.
+function initPage(){
+  try {
+    enterDesktop();
+  } catch(err){
+    const landing = document.getElementById("landing");
+    if(landing) landing.remove();
+    document.body.style.overflow = "auto";
+    document.body.insertAdjacentHTML("afterbegin",
+      '<div style="padding:24px;font-family:sans-serif;color:#b00"><b>Kova OS demo failed to start:</b> '
+      + String(err && err.message || err)
+      + '</div>');
+  }
+}
+if(document.readyState === "loading")
+  document.addEventListener("DOMContentLoaded", initPage);
+else
+  initPage();
+document.getElementById("trybtn").addEventListener("click", () => {
+  const landing = document.getElementById("landing");
+  if(landing){ landing.classList.add("gone"); setTimeout(()=>landing.remove(), 700); }
+});
