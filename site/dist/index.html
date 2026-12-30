@@ -8,18 +8,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Cascadia Mono via Fontsource CDN; falls back to any system monospace. */
-@font-face {
-  font-family: "Cascadia Mono";
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/cascadia-mono@latest/latin-400-normal.woff2") format("woff2");
-  font-weight: 400; font-display: swap;
+@font-face{
+  font-family:"Cascadia Mono";
+  src:url("https://cdn.jsdelivr.net/fontsource/fonts/cascadia-mono@latest/latin-400-normal.woff2") format("woff2");
+  font-weight:400;font-display:swap;
 }
-@font-face {
-  font-family: "Cascadia Mono";
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/cascadia-mono@latest/latin-700-normal.woff2") format("woff2");
-  font-weight: 700; font-display: swap;
+@font-face{
+  font-family:"Cascadia Mono";
+  src:url("https://cdn.jsdelivr.net/fontsource/fonts/cascadia-mono@latest/latin-700-normal.woff2") format("woff2");
+  font-weight:700;font-display:swap;
 }
-
 :root{
   --accent:#2F7CF6; --violet:#7C5CFC;
   --wp1:#7FAEEF; --wp2:#AFC9F4; --wp3:#E3ECFA; --wp4:#F6F8FD;
@@ -66,23 +64,12 @@ body[data-pack="forest"]{ --accent:#2E7D5B; --violet:#55906F;
   --wp1:#5E8F7C; --wp2:#8FBBA6; --wp3:#C6DFCE; --wp4:#EAF3E8;
   --ridge1:#84AE93; --ridge2:#639475; --ridge3:#3F6F55; --ridge4:#1E3D2C;
   --lake1:#9DC3AC; --lake2:#E4F1E6; --tree:#12291B; }
-body[data-mode="dark"][data-pack="night"]{ --wp1:#0B1026; --wp2:#1A2450; --wp3:#33406F; --wp4:#4B5789; }
-body[data-mode="light"][data-pack="day"]{ --wp1:#6E9BE4; --wp2:#A9C3EE; --wp3:#E0DCF2; --wp4:#F4E3E8;
-  --tree:#1B2740; }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{
-  font-family:var(--font); color:var(--text);
-  background:var(--wp2); user-select:none;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:var(--font);color:var(--text);background:var(--wp2);user-select:none;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
-input{font-family:inherit}
 svg{display:block}
 .ico{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-
-/* ---------- wallpaper ---------- */
 #wall{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--wp1) 0%,var(--wp2) 42%,var(--wp3) 72%,var(--wp4) 100%);transition:background 1s}
 #wall svg{position:absolute;inset:0;width:100%;height:100%}
 #planet{position:absolute;top:-32%;left:50%;transform:translateX(-50%);width:76vw;height:76vw;border-radius:50%;
@@ -90,52 +77,45 @@ svg{display:block}
   opacity:.75;pointer-events:none}
 body[data-mode="dark"] #planet{opacity:.4}
 #brightness{position:fixed;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
-
-/* ---------- desktop ---------- */
-#desktop{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column}
-.shortcut{position:absolute;left:2.6vmin;display:flex;flex-direction:column;align-items:center;width:calc(84px*var(--s));cursor:default}
-.shortcut .tile{width:calc(46px*var(--s));height:calc(46px*var(--s));border-radius:calc(13px*var(--s));
+#desktop{position:fixed;inset:0;z-index:2}
+.shortcut{position:absolute;left:2.4vmin;width:calc(76px*var(--s));display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.shortcut .tile{width:calc(44px*var(--s));height:calc(44px*var(--s));border-radius:calc(13px*var(--s));
   background:var(--tileIn);border:1px solid var(--tileInB);display:flex;align-items:center;justify-content:center;
   transition:transform var(--dur) var(--ease),background var(--dur)}
 .shortcut:hover .tile{transform:scale(1.08);background:var(--surface)}
-.shortcut .lbl{margin-top:calc(5px*var(--s));font-size:calc(11.5px*var(--s));font-weight:600;color:#fff;
-  text-shadow:0 1px 3px rgba(0,0,0,.5);text-align:center}
-
-/* ---------- big clock ---------- */
-#bigclock{position:absolute;left:50%;transform:translateX(-50%);top:8.5vmin;text-align:center;color:#fff;
-  text-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
-#bigclock .time{font-size:calc(100px*var(--s)*var(--s)/0.85/0.85);font-weight:300;line-height:1;display:inline-block}
-#bigclock.classic .time{font-size:calc(96px*var(--s))}
-#bigclock .suffix{font-size:calc(38px*var(--s));font-weight:500;margin-left:12px;display:inline-block}
-#bigclock .date{font-size:calc(24px*var(--s));margin-top:6px;font-weight:400}
-#bigclock .divider{display:flex;align-items:center;gap:14px;margin:16px auto 0;width:calc(390px*var(--s))}
+.shortcut .lbl{margin-top:calc(4px*var(--s));font-size:calc(11px*var(--s));font-weight:600;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);text-align:center;white-space:nowrap}
+#bigclock{position:absolute;left:50%;transform:translateX(-50%);top:7.5vmin;text-align:center;color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none;width:max-content}
+#bigclock .trow{display:flex;align-items:baseline;justify-content:center}
+#bigclock .time{font-size:calc(92px*var(--s));font-weight:300;line-height:1}
+#bigclock .suffix{font-size:calc(36px*var(--s));font-weight:500;margin-left:12px}
+#bigclock .date{font-size:calc(23px*var(--s));margin-top:8px;font-weight:400}
+#bigclock .divider{display:flex;align-items:center;gap:14px;margin:16px auto 0;width:calc(360px*var(--s))}
 #bigclock .divider hr{flex:1;border:none;border-top:1px solid rgba(255,255,255,.75)}
-#bigclock .tag{font-size:calc(16px*var(--s));letter-spacing:2.5px;margin-top:13px;opacity:.95}
-#bigclock .analog{width:calc(210px*var(--s));height:calc(210px*var(--s));border-radius:50%;margin:0 auto;
-  background:var(--glassStrong);border:1px solid var(--glassBorder);box-shadow:0 10px 30px var(--shadow);position:relative}
-#bigclock .analog .tick{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.9}
+#bigclock .tag{font-size:calc(15.5px*var(--s));letter-spacing:2.5px;margin-top:13px;opacity:.95}
+#bigclock .analog{width:calc(200px*var(--s));height:calc(200px*var(--s));border-radius:50%;margin:0 auto;
+  background:var(--glassStrong);border:1px solid var(--glassBorder);box-shadow:0 10px 30px var(--shadow);
+  position:relative;margin-bottom:calc(10px*var(--s))}
+#bigclock .analog .tick{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.9}
 #bigclock .analog .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;background:#fff}
 #bigclock .analog .sec{background:var(--accent);width:2px}
 #bigclock .analog .cap{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
-#bigclock.minimal .time{font-size:calc(54px*var(--s));font-weight:500}
+#bigclock.minimal .time{font-size:calc(52px*var(--s));font-weight:500}
 #bigclock.minimal .date{font-size:calc(15px*var(--s));opacity:.95}
-
-/* ---------- glass ---------- */
 .glass{background:var(--glass);border:1px solid var(--glassBorder);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   box-shadow:0 8px 28px var(--shadow);border-radius:16px;position:relative}
 .glass::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:var(--glassHi);border-radius:1px}
 .glass.strong{background:var(--glassStrong)}
-
-/* ---------- top bar ---------- */
 #topbar{height:calc(52px*var(--s));display:flex;align-items:center;justify-content:space-between;
   padding:0 calc(10px*var(--s));gap:calc(8px*var(--s));position:relative;z-index:40}
 .segment{background:var(--seg);border:1px solid var(--segB);border-radius:99px;height:calc(42px*var(--s));
   display:flex;align-items:center;transition:background var(--dur)}
 #segL{padding:0 calc(10px*var(--s))}
 #segL .brand{display:flex;align-items:center;gap:calc(8px*var(--s));padding:0 calc(6px*var(--s))}
-#segL .brand img{width:calc(28px*var(--s));height:calc(28px*var(--s))}
+#segL .brand img{width:calc(30px*var(--s));height:calc(30px*var(--s))}
 #segL .brand span{font-size:calc(14.5px*var(--s));font-weight:700;color:#fff}
-.vsep{width:1px;height:calc(20px*var(--s));background:rgba(255,255,255,.3);margin:0 calc(4px*var(--s))}
+.vsep{width:1px;height:calc(20px*var(--s));background:rgba(255,255,255,.3);margin:0 calc(4px*var(--s));flex-shrink:0}
 .nav{display:flex;gap:calc(4px*var(--s));padding:0 calc(4px*var(--s))}
 .navpill{display:flex;align-items:center;gap:calc(7px*var(--s));height:calc(32px*var(--s));
   padding:0 calc(13px*var(--s));border-radius:99px;font-size:calc(13px*var(--s));font-weight:500;color:#fff;
@@ -143,14 +123,15 @@ body[data-mode="dark"] #planet{opacity:.4}
 .navpill svg{width:calc(16px*var(--s));height:calc(16px*var(--s))}
 .navpill:hover{background:rgba(255,255,255,.16)}
 .navpill.active{background:var(--accent)}
-#segC{width:calc(330px*var(--s));position:relative}
+#segC{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:calc(330px*var(--s));height:calc(40px*var(--s));z-index:41}
 #segC input{width:100%;height:100%;background:transparent;border:none;outline:none;color:#fff;
   font-size:calc(13.5px*var(--s));padding:0 calc(46px*var(--s)) 0 calc(40px*var(--s))}
 #segC input::placeholder{color:rgba(255,255,255,.75)}
-#segC .mag{position:absolute;left:calc(14px*var(--s));top:50%;transform:translateY(-50%);width:calc(17px*var(--s));height:calc(17px*var(--s));color:#fff}
+#segC .mag{position:absolute;left:calc(14px*var(--s));top:50%;transform:translateY(-50%);width:calc(17px*var(--s));height:calc(17px*var(--s));color:#fff;pointer-events:none}
 #segC .kbd{position:absolute;right:calc(7px*var(--s));top:50%;transform:translateY(-50%);
   background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:7px;
-  font-size:calc(11.5px*var(--s));color:#fff;padding:2px calc(8px*var(--s))}
+  font-size:calc(11.5px*var(--s));color:#fff;padding:2px calc(8px*var(--s));pointer-events:none}
 #segR{padding:0 calc(12px*var(--s));gap:calc(12px*var(--s))}
 #segR .sico{width:calc(24px*var(--s));height:calc(24px*var(--s));display:flex;align-items:center;justify-content:center;
   color:#fff;border-radius:8px;cursor:pointer;opacity:.9}
@@ -165,37 +146,33 @@ body[data-mode="dark"] #planet{opacity:.4}
 .avatar{width:calc(30px*var(--s));height:calc(30px*var(--s));border-radius:50%;
   background:linear-gradient(135deg,var(--accent),var(--violet));display:flex;align-items:center;justify-content:center;
   color:#fff;font-weight:700;font-size:calc(13.5px*var(--s))}
-
-/* ---------- dock ---------- */
+#wspill{display:flex;align-items:center;gap:calc(6px*var(--s));padding:0 calc(12px*var(--s));color:#fff;
+  font-size:calc(12.5px*var(--s));font-weight:600;cursor:pointer}
 #dock{position:absolute;bottom:calc(10px*var(--s));left:50%;transform:translateX(-50%);z-index:40;
-  height:calc(58px*var(--s));display:flex;align-items:center;gap:calc(13px*var(--s));
-  padding:0 calc(18px*var(--s));border-radius:calc(18px*var(--s))}
-.ditem{width:calc(40px*var(--s));height:calc(40px*var(--s));border-radius:calc(12px*var(--s));
+  height:calc(56px*var(--s));display:flex;align-items:center;gap:calc(12px*var(--s));
+  padding:0 calc(16px*var(--s));border-radius:calc(18px*var(--s))}
+.ditem{width:calc(38px*var(--s));height:calc(38px*var(--s));border-radius:calc(12px*var(--s));
   display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
   transition:transform var(--dur) var(--ease)}
 .ditem:hover{transform:scale(1.14)}
-.ditem svg{width:calc(40px*var(--s));height:calc(40px*var(--s))}
-.ditem .glyph{width:calc(24px*var(--s));height:calc(24px*var(--s));color:var(--text)}
-.ditem .badge{width:calc(40px*var(--s));height:calc(40px*var(--s));border-radius:calc(12px*var(--s));
-  background:var(--tileIn);border:1px solid var(--tileInB);display:flex;align-items:center;justify-content:center;
-  font-size:calc(19px*var(--s));font-weight:700;color:var(--text)}
-.dsep{width:1px;height:calc(26px*var(--s));background:var(--sep)}
+.ditem svg.appic{width:calc(38px*var(--s));height:calc(38px*var(--s))}
+.ditem .glyph{width:calc(22px*var(--s));height:calc(22px*var(--s));color:var(--text)}
 .ditem.active::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:50%;background:var(--accent)}
-
-/* ---------- panels ---------- */
-.panel{position:absolute;z-index:60;opacity:0;pointer-events:none;transform:scale(.94) translateY(8px);
-  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
-.panel.open{opacity:1;pointer-events:auto;transform:scale(1) translateY(0)}
+.dsep{width:1px;height:calc(24px*var(--s));background:var(--sep)}
+.panel{position:absolute;z-index:60;opacity:0;visibility:hidden;pointer-events:none;
+  transform:scale(.94) translateY(8px);
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+.panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1) translateY(0)}
 .panel .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(14px*var(--s))}
 .panel .phead .t{font-size:calc(17px*var(--s));font-weight:700;color:var(--text)}
-.lbl{font-size:calc(11px*var(--s));font-weight:600;letter-spacing:1.2px;color:var(--text3);margin:calc(12px*var(--s)) 0 calc(8px*var(--s))}
-
-#launcher{left:50%;transform-origin:center bottom;bottom:calc(78px*var(--s));transform:translateX(-50%) scale(.96);
-  width:calc(640px*var(--s));border-radius:calc(24px*var(--s));padding:calc(20px*var(--s));display:flex;gap:0}
+.lbl{font-size:calc(11px*var(--s));font-weight:600;letter-spacing:1.2px;color:var(--text3);
+  margin:calc(12px*var(--s)) 0 calc(8px*var(--s))}
+#launcher{left:50%;bottom:calc(76px*var(--s));transform:translateX(-50%) scale(.96);transform-origin:center bottom;
+  width:calc(640px*var(--s));border-radius:calc(24px*var(--s));padding:calc(20px*var(--s));display:flex}
 #launcher.open{transform:translateX(-50%) scale(1)}
-#launcher .sidebar{width:calc(200px*var(--s));border-right:1px solid var(--sep);padding-right:calc(14px*var(--s));
-  display:flex;flex-direction:column}
+#launcher .sidebar{width:calc(196px*var(--s));border-right:1px solid var(--sep);padding-right:calc(14px*var(--s));
+  display:flex;flex-direction:column;flex-shrink:0}
 .userchip{display:flex;align-items:center;gap:calc(11px*var(--s));padding:0 calc(6px*var(--s)) calc(12px*var(--s))}
 .userchip .av{width:calc(40px*var(--s));height:calc(40px*var(--s));border-radius:50%;
   background:linear-gradient(135deg,var(--accent),var(--violet));display:flex;align-items:center;justify-content:center;
@@ -203,160 +180,175 @@ body[data-mode="dark"] #planet{opacity:.4}
 .userchip .n{font-size:calc(14px*var(--s));font-weight:600;color:var(--text)}
 .userchip .s{font-size:calc(11px*var(--s));color:var(--text2);display:flex;align-items:center;gap:5px;margin-top:2px}
 .userchip .dot{width:8px;height:8px;border-radius:50%;background:#2FBF71}
-.navitem{display:flex;align-items:center;gap:calc(11px*var(--s));height:calc(38px*var(--s));
-  padding:0 calc(12px*var(--s));border-radius:99px;font-size:calc(13.5px*var(--s));font-weight:500;color:var(--text);
+.navitem{display:flex;align-items:center;gap:calc(11px*var(--s));height:calc(36px*var(--s));
+  padding:0 calc(12px*var(--s));border-radius:99px;font-size:calc(13px*var(--s));font-weight:500;color:var(--text);
   cursor:pointer;transition:background var(--dur)}
 .navitem:hover{background:var(--surfaceAlt)}
 .navitem.active{background:var(--accentSoft);color:var(--accent);font-weight:600}
-.navitem svg{width:calc(17px*var(--s));height:calc(17px*var(--s))}
+.navitem svg{width:calc(16px*var(--s));height:calc(16px*var(--s))}
 #launcher .content{flex:1;padding-left:calc(16px*var(--s));display:flex;flex-direction:column;min-width:0}
 .contenthead{display:flex;align-items:center;justify-content:space-between}
-.contenthead .t{font-size:calc(17px*var(--s));font-weight:700;color:var(--text)}
-.link{font-size:calc(13px*var(--s));color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.contenthead .t{font-size:calc(16px*var(--s));font-weight:700;color:var(--text)}
+.link{font-size:calc(12.5px*var(--s));color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px}
 .link:hover{color:var(--accent)}
-.appgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(6px*var(--s));margin-top:calc(12px*var(--s))}
-.apptile{display:flex;flex-direction:column;align-items:center;padding:calc(8px*var(--s)) 0;cursor:pointer;
+.appgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(4px*var(--s));margin-top:calc(10px*var(--s))}
+.apptile{display:flex;flex-direction:column;align-items:center;padding:calc(7px*var(--s)) 0;cursor:pointer;
   border-radius:calc(14px*var(--s));transition:background var(--dur)}
 .apptile:hover{background:var(--accentSoft)}
-.apptile .ic{width:calc(58px*var(--s));height:calc(58px*var(--s));border-radius:calc(17px*var(--s));
+.apptile .ic{width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:calc(16px*var(--s));
   background:var(--tileIn);border:1px solid var(--tileInB);display:flex;align-items:center;justify-content:center;
-  transition:transform var(--dur) var(--ease);overflow:hidden}
+  transition:transform var(--dur) var(--ease)}
 .apptile:hover .ic{transform:scale(1.06)}
-.apptile svg{width:calc(44px*var(--s));height:calc(44px*var(--s))}
-.apptile .l{font-size:calc(12.5px*var(--s));color:var(--text);margin-top:calc(8px*var(--s))}
-.recrow{display:flex;align-items:center;gap:calc(12px*var(--s));cursor:pointer;padding:calc(7px*var(--s));
+.apptile svg{width:calc(42px*var(--s));height:calc(42px*var(--s))}
+.apptile .l{font-size:calc(12px*var(--s));color:var(--text);margin-top:calc(7px*var(--s))}
+.recrow{display:flex;align-items:center;gap:calc(11px*var(--s));cursor:pointer;padding:calc(6px*var(--s));
   border-radius:calc(12px*var(--s))}
 .recrow:hover{background:var(--accentSoft)}
-.recrow svg{width:calc(36px*var(--s));height:calc(36px*var(--s))}
-.recrow .n{font-size:calc(13.5px*var(--s));font-weight:600;color:var(--text)}
-.recrow .c{font-size:calc(12px*var(--s));color:var(--text2)}
-.poweritem{display:flex;align-items:center;gap:calc(12px*var(--s));height:calc(38px*var(--s));
-  padding:0 calc(12px*var(--s));border-radius:calc(12px*var(--s));font-size:calc(13.5px*var(--s));
+.recrow svg{width:calc(32px*var(--s));height:calc(32px*var(--s))}
+.recrow .n{font-size:calc(13px*var(--s));font-weight:600;color:var(--text)}
+.recrow .c{font-size:calc(11.5px*var(--s));color:var(--text2)}
+.poweritem{display:flex;align-items:center;gap:calc(11px*var(--s));height:calc(36px*var(--s));
+  padding:0 calc(12px*var(--s));border-radius:calc(12px*var(--s));font-size:calc(13px*var(--s));
   font-weight:600;color:var(--text);cursor:pointer}
 .poweritem:hover{background:var(--surfaceAlt)}
-.poweritem svg{width:calc(17px*var(--s));height:calc(17px*var(--s))}
-
-#quick{right:calc(11px*var(--s));top:calc(62px*var(--s));width:calc(320px*var(--s));
-  border-radius:calc(22px*var(--s));padding:calc(20px*var(--s))}
-.qrow{display:flex;gap:calc(12px*var(--s));margin-bottom:calc(18px*var(--s))}
-.qtoggle{width:calc(56px*var(--s));height:calc(56px*var(--s));border-radius:calc(16px*var(--s));
+.poweritem svg{width:calc(16px*var(--s));height:calc(16px*var(--s))}
+#quick{right:calc(11px*var(--s));top:calc(62px*var(--s));width:calc(310px*var(--s));
+  border-radius:calc(22px*var(--s));padding:calc(18px*var(--s))}
+.qrow{display:flex;gap:calc(11px*var(--s));margin-bottom:calc(16px*var(--s))}
+.qtoggle{width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:calc(16px*var(--s));
   background:var(--tileIn);border:1px solid var(--tileInB);display:flex;align-items:center;justify-content:center;
   cursor:pointer;transition:all var(--dur)}
-.qtoggle svg{width:calc(25px*var(--s));height:calc(25px*var(--s));color:var(--text)}
+.qtoggle svg{width:calc(24px*var(--s));height:calc(24px*var(--s));color:var(--text)}
 .qtoggle.on{background:var(--accent)}
 .qtoggle.on svg{color:#fff}
-.qtoggle:hover:not(.on){background:var(--surfaceAlt)}
+.qtoggle:hover:not(.on):not(.unavail){background:var(--surfaceAlt)}
 .qtoggle.unavail{opacity:.45;cursor:not-allowed}
-.qslider{display:flex;align-items:center;gap:calc(12px*var(--s));margin-bottom:calc(16px*var(--s))}
-.qslider svg{width:calc(18px*var(--s));height:calc(18px*var(--s));color:var(--text);flex-shrink:0}
+.qslider{display:flex;align-items:center;gap:calc(12px*var(--s));margin-bottom:calc(15px*var(--s))}
+.qslider svg{width:calc(17px*var(--s));height:calc(17px*var(--s));color:var(--text);flex-shrink:0}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:calc(6px*var(--s));border-radius:99px;
   background:linear-gradient(90deg,var(--accent) var(--v,50%),var(--sep) var(--v,50%));outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(18px*var(--s));height:calc(18px*var(--s));
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(17px*var(--s));height:calc(17px*var(--s));
   border-radius:50%;background:var(--surface);border:2px solid var(--accent);box-shadow:0 1px 4px var(--shadow)}
 input[type=range].off{opacity:.4;cursor:not-allowed}
-.qval{width:calc(42px*var(--s));text-align:right;font-size:calc(13px*var(--s));font-weight:600;color:var(--text)}
-.qsmall{display:flex;gap:calc(12px*var(--s))}
-.qsmall .tile{flex:1;height:calc(76px*var(--s));border-radius:calc(16px*var(--s));background:var(--tileIn);
+.qval{width:calc(40px*var(--s));text-align:right;font-size:calc(12.5px*var(--s));font-weight:600;color:var(--text)}
+.qsmall{display:flex;gap:calc(11px*var(--s))}
+.qsmall .tile{flex:1;height:calc(72px*var(--s));border-radius:calc(16px*var(--s));background:var(--tileIn);
   border:1px solid var(--tileInB);display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:calc(7px*var(--s));cursor:pointer;transition:all var(--dur);font-size:calc(12px*var(--s));color:var(--text)}
+  gap:calc(6px*var(--s));cursor:pointer;transition:all var(--dur);font-size:calc(11.5px*var(--s));color:var(--text);text-align:center}
 .qsmall .tile:hover:not(.unavail){background:var(--surfaceAlt)}
-.qsmall .tile svg{width:calc(20px*var(--s));height:calc(20px*var(--s))}
+.qsmall .tile svg{width:calc(19px*var(--s));height:calc(19px*var(--s))}
 .qsmall .tile.unavail{opacity:.45;cursor:not-allowed}
 .mediacard{width:100%;border-radius:calc(16px*var(--s));background:var(--tileIn);border:1px solid var(--tileInB);
-  padding:calc(13px*var(--s));display:flex;align-items:center;gap:calc(12px*var(--s));margin-top:calc(18px*var(--s))}
-.mediacard .thumb{width:calc(56px*var(--s));height:calc(56px*var(--s));border-radius:calc(12px*var(--s));
+  padding:calc(12px*var(--s));display:flex;align-items:center;gap:calc(12px*var(--s));margin-top:calc(16px*var(--s))}
+.mediacard .thumb{width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:calc(12px*var(--s));
   background:linear-gradient(160deg,#101A3C,#2A3C74 55%,#4A5F9E);flex-shrink:0;position:relative;overflow:hidden}
 .mediacard .thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;
   background:linear-gradient(180deg,transparent,#0C1430 78%);border-radius:0 0 12px 12px}
 .mediacard .meta{flex:1;min-width:0}
-.mediacard .t{font-size:calc(14.5px*var(--s));font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mediacard .a{font-size:calc(12.5px*var(--s));color:var(--text2);margin-top:2px}
-.mediacard .bar{height:calc(4px*var(--s));border-radius:99px;background:rgba(255,255,255,.4);margin-top:calc(10px*var(--s));overflow:hidden}
+.mediacard .t{font-size:calc(14px*var(--s));font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mediacard .a{font-size:calc(12px*var(--s));color:var(--text2);margin-top:2px}
+.mediacard .bar{height:calc(4px*var(--s));border-radius:99px;background:rgba(255,255,255,.4);margin-top:calc(9px*var(--s));overflow:hidden}
 .mediacard .bar i{display:block;height:100%;width:55%;background:var(--accent);border-radius:99px}
-
 #notif{right:calc(11px*var(--s));top:calc(62px*var(--s));width:calc(320px*var(--s));
   border-radius:calc(22px*var(--s));padding:calc(20px*var(--s))}
-.nrow{display:flex;gap:calc(13px*var(--s); margin-bottom:calc(20px*var(--s)))}
-.nrow{display:flex;gap:calc(13px*var(--s));margin-bottom:calc(20px*var(--s))}
-.nrow .ic{width:calc(38px*var(--s));height:calc(38px*var(--s));border-radius:50%;flex-shrink:0;
+.nrow{display:flex;gap:calc(13px*var(--s));margin-bottom:calc(18px*var(--s))}
+.nrow .ic{width:calc(36px*var(--s));height:calc(36px*var(--s));border-radius:50%;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;color:#fff}
-.nrow .ic svg{width:calc(17px*var(--s));height:calc(17px*var(--s))}
+.nrow .ic svg{width:calc(16px*var(--s));height:calc(16px*var(--s))}
 .nrow .ic.blue{background:linear-gradient(135deg,#4C8DFF,#2F5FE0)}
 .nrow .ic.green{background:linear-gradient(135deg,#3DD68C,#1FA468)}
-.nrow .t{font-size:calc(14px*var(--s));font-weight:600;color:var(--text)}
+.nrow .t{font-size:calc(13.5px*var(--s));font-weight:600;color:var(--text)}
 .nrow .b{font-size:calc(12.5px*var(--s));color:var(--text2);margin-top:2px}
-.nrow .time{margin-left:auto;font-size:calc(12px*var(--s));color:var(--text2)}
-.empty{display:flex;flex-direction:column;align-items:center;gap:calc(8px*var(--s));padding:calc(20px*var(--s)) 0;
-  color:var(--text2);font-size:calc(13px*var(--s))}
-.empty svg{width:calc(30px*var(--s));height:calc(30px*var(--s));color:var(--text3)}
-
+.nrow .time{margin-left:auto;font-size:calc(11.5px*var(--s));color:var(--text2);flex-shrink:0}
+.empty{display:flex;flex-direction:column;align-items:center;gap:calc(8px*var(--s));padding:calc(18px*var(--s)) 0;
+  color:var(--text2);font-size:calc(12.5px*var(--s))}
+.empty svg{width:calc(28px*var(--s));height:calc(28px*var(--s));color:var(--text3)}
 #personal{right:calc(11px*var(--s));top:calc(62px*var(--s));width:calc(340px*var(--s));
-  border-radius:calc(22px*var(--s));padding:calc(20px*var(--s));max-height:calc(88vh*var(--s) / var(--s));overflow-y:auto}
+  border-radius:calc(22px*var(--s));padding:calc(20px*var(--s));max-height:82vh;overflow-y:auto}
 .packgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(10px*var(--s))}
 .packtile{border-radius:calc(14px*var(--s));background:var(--surfaceAlt);border:1px solid var(--sep);
   padding:calc(10px*var(--s));display:flex;flex-direction:column;align-items:center;gap:calc(7px*var(--s));
   cursor:pointer;transition:all var(--dur);font-size:calc(12px*var(--s));color:var(--text)}
-.packtile:hover{background:var(--surfaceAlt)}
 .packtile.selected{border-color:var(--accent);background:var(--accentSoft);color:var(--accent);font-weight:600}
 .packtile .sw{width:calc(44px*var(--s));height:calc(20px*var(--s));border-radius:99px;
   background:linear-gradient(135deg,var(--pk1),var(--pk2))}
 .choice{display:flex;gap:calc(10px*var(--s))}
-.choice button{flex:1;height:calc(36px*var(--s));border-radius:calc(12px*var(--s));background:var(--surfaceAlt);
-  border:1px solid var(--sep);font-size:calc(13px*var(--s));color:var(--text);cursor:pointer;transition:all var(--dur)}
+.choice button{flex:1;height:calc(34px*var(--s));border-radius:calc(12px*var(--s));background:var(--surfaceAlt);
+  border:1px solid var(--sep);font-size:calc(12.5px*var(--s));color:var(--text);cursor:pointer;transition:all var(--dur)}
 .choice button:hover{background:var(--accentSoft)}
 .choice button.selected{background:var(--accentSoft);border:2px solid var(--accent);color:var(--accent);font-weight:600}
-
-#scratch{left:50%;transform:translateX(-50%);top:calc(62px*var(--s));width:calc(600px*var(--s));
+#scratch{left:50%;transform:translateX(-50%) scale(.96);top:calc(62px*var(--s));width:calc(600px*var(--s));
   height:calc(300px*var(--s));border-radius:calc(18px*var(--s));padding:calc(16px*var(--s));
   display:flex;flex-direction:column;gap:calc(10px*var(--s))}
+#scratch.open{transform:translateX(-50%) scale(1)}
 #scratch .head{display:flex;align-items:center;gap:calc(9px*var(--s));color:var(--text)}
+#scratch .head svg{width:calc(15px*var(--s));height:calc(15px*var(--s))}
 #scratch .head .t{font-size:calc(14px*var(--s));font-weight:700}
 #scratch .head .k{font-size:calc(11px*var(--s));color:var(--text3);margin-left:auto}
 #scratch textarea{flex:1;border-radius:calc(12px*var(--s));background:var(--surfaceAlt);border:1px solid var(--sep);
   color:var(--text);font-family:var(--font);font-size:calc(13px*var(--s));padding:calc(10px*var(--s));
   resize:none;outline:none;user-select:text}
 #scratch textarea:focus{border-color:var(--accent)}
-
-/* ---------- app windows ---------- */
-.appwin{position:absolute;z-index:70;inset:calc(70px*var(--s)) calc(60px*var(--s)) calc(90px*var(--s));
+#power{left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);width:calc(300px*var(--s));
+  border-radius:calc(22px*var(--s));padding:calc(18px*var(--s));z-index:120}
+#power.open{transform:translate(-50%,-50%) scale(1)}
+#power .t{font-size:calc(16px*var(--s));font-weight:700;color:var(--text);margin-bottom:calc(12px*var(--s));text-align:center}
+#keybinds{left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);width:calc(440px*var(--s));
+  border-radius:calc(22px*var(--s));padding:calc(20px*var(--s));z-index:120;max-height:82vh;overflow:auto}
+#keybinds.open{transform:translate(-50%,-50%) scale(1)}
+.kbrow{display:flex;align-items:center;justify-content:space-between;padding:calc(7px*var(--s)) 0;
+  font-size:calc(13px*var(--s));color:var(--text);border-bottom:1px solid var(--sep)}
+.kbrow:last-child{border-bottom:none}
+.kbrow .k{font-family:"Cascadia Mono",ui-monospace,monospace;font-size:calc(11.5px*var(--s));
+  background:var(--surfaceAlt);border:1px solid var(--sep);border-radius:6px;padding:3px 8px;color:var(--text2)}
+#lock{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(16px*var(--s));background:rgba(8,10,18,.55);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility var(--dur)}
+#lock.open{opacity:1;visibility:visible}
+#lock .time{font-size:calc(96px*var(--s));font-weight:300;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+#lock .date{font-size:calc(20px*var(--s));color:#fff;opacity:.9}
+#lock .hint{font-size:calc(13px*var(--s));color:#fff;opacity:.75;margin-top:calc(10px*var(--s))}
+#lock .btn{margin-top:calc(12px*var(--s));padding:calc(10px*var(--s)) calc(26px*var(--s));border-radius:14px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:calc(14px*var(--s));cursor:pointer}
+.appwin{position:absolute;z-index:70;inset:calc(66px*var(--s)) calc(56px*var(--s)) calc(84px*var(--s));
   border-radius:calc(18px*var(--s));overflow:hidden;display:flex;flex-direction:column;
-  opacity:0;pointer-events:none;transform:scale(.96);transition:all var(--dur) var(--ease)}
-.appwin.open{opacity:1;pointer-events:auto;transform:scale(1)}
-.appwin .winbar{height:calc(40px*var(--s));display:flex;align-items:center;gap:calc(10px*var(--s));
-  padding:0 calc(14px*var(--s));background:var(--glassStrong);border-bottom:1px solid var(--sep);flex-shrink:0}
+  background:var(--glassStrong);border:1px solid var(--glassBorder);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);box-shadow:0 18px 48px var(--shadow);
+  opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+.appwin.open{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+.appwin .winbar{height:calc(38px*var(--s));display:flex;align-items:center;gap:calc(10px*var(--s));
+  padding:0 calc(14px*var(--s));border-bottom:1px solid var(--sep);flex-shrink:0;background:var(--glassStrong)}
 .appwin .winbar img{width:calc(18px*var(--s));height:calc(18px*var(--s))}
-.appwin .winbar .t{font-size:calc(13.5px*var(--s));font-weight:600;color:var(--text);flex:1}
+.appwin .winbar .t{font-size:calc(13px*var(--s));font-weight:600;color:var(--text);flex:1}
 .appwin .winbar .x{width:calc(24px*var(--s));height:calc(24px*var(--s));border-radius:8px;display:flex;
   align-items:center;justify-content:center;cursor:pointer;color:var(--text2)}
 .appwin .winbar .x:hover{background:var(--surfaceAlt);color:var(--text)}
 .appwin .body{flex:1;overflow:auto;user-select:text}
-
-/* terminal */
-.termbody{background:#12151E;height:100%;overflow-y:auto;padding:calc(12px*var(--s));font-family:"Cascadia Mono",ui-monospace,monospace;font-size:calc(13px*var(--s));color:#D9DEE8}
+.termbody{background:#12151E;height:100%;overflow-y:auto;padding:calc(12px*var(--s));
+  font-family:"Cascadia Mono",ui-monospace,monospace;font-size:calc(13px*var(--s));color:#D9DEE8;user-select:text}
 .termbody .line{white-space:pre-wrap;word-break:break-all}
 .termbody .cmd{color:#8FC7FF}
-.termbody .sys{color:#7B8397}
 .termin{display:flex;gap:8px;padding:calc(10px*var(--s));border-top:1px solid rgba(255,255,255,.12);background:#12151E}
-.termin span{font-family:"Cascadia Mono",monospace;color:#8FC7FF;font-size:calc(13px*var(--s))}
-.termin input{flex:1;background:none;border:none;outline:none;color:#D9DEE8;font-family:"Cascadia Mono",monospace;font-size:calc(13px*var(--s));user-select:text}
-
-/* settings app */
-.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(16px*var(--s));padding:calc(20px*var(--s))}
-.setcard{background:var(--surfaceAlt);border-radius:calc(14px*var(--s));padding:calc(16px*var(--s))}
-.setcard h3{font-size:calc(14px*var(--s));font-weight:700;color:var(--text);margin-bottom:calc(10px*var(--s))}
-
-/* monitor */
-.monbody{padding:calc(20px*var(--s));display:flex;flex-direction:column;gap:calc(18px*var(--s))}
+.termin span{font-family:"Cascadia Mono",ui-monospace,monospace;color:#8FC7FF;font-size:calc(13px*var(--s))}
+.termin input{flex:1;background:none;border:none;outline:none;color:#D9DEE8;
+  font-family:"Cascadia Mono",ui-monospace,monospace;font-size:calc(13px*var(--s));user-select:text}
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(14px*var(--s));padding:calc(18px*var(--s))}
+.setcard{background:var(--surfaceAlt);border-radius:calc(14px*var(--s));padding:calc(15px*var(--s))}
+.setcard h3{font-size:calc(13.5px*var(--s));font-weight:700;color:var(--text);margin-bottom:calc(10px*var(--s))}
+.setcard .packgrid{width:100%}
+.setcard .choice{flex-direction:column}
+.setcard .choice button{text-align:left;padding:0 calc(12px*var(--s))}
+.monbody{padding:calc(20px*var(--s));display:flex;flex-direction:column;gap:calc(16px*var(--s))}
 .monbar .lbl{display:flex;justify-content:space-between;margin-bottom:calc(6px*var(--s));font-size:calc(13px*var(--s));color:var(--text)}
 .monbar .lbl .v{font-weight:600}
 .monbar .track{height:calc(9px*var(--s));border-radius:99px;background:var(--sep);overflow:hidden}
 .monbar .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--violet));transition:width .6s var(--ease)}
-.proc{display:flex;gap:calc(16px*var(--s));font-family:"Cascadia Mono",monospace;font-size:calc(12.5px*var(--s));color:var(--text);padding:calc(4px*var(--s)) 0;border-bottom:1px solid var(--sep)}
-.proc .n{width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* files */
+.proc{display:flex;gap:calc(16px*var(--s));font-family:"Cascadia Mono",ui-monospace,monospace;
+  font-size:calc(12.5px*var(--s));color:var(--text);padding:calc(4px*var(--s)) 0;border-bottom:1px solid var(--sep)}
 .filesbody{display:flex;height:100%}
-.filesside{width:calc(180px*var(--s));background:var(--surfaceAlt);padding:calc(14px*var(--s));border-right:1px solid var(--sep)}
+.filesside{width:calc(170px*var(--s));background:var(--surfaceAlt);padding:calc(14px*var(--s));
+  border-right:1px solid var(--sep)}
 .filesitem{display:flex;align-items:center;gap:calc(10px*var(--s));padding:calc(8px*var(--s)) calc(10px*var(--s));
   border-radius:calc(10px*var(--s));font-size:calc(13px*var(--s));color:var(--text);cursor:pointer}
 .filesitem:hover,.filesitem.active{background:var(--accentSoft)}
@@ -367,18 +359,18 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
 .filesrow:hover{background:var(--accentSoft)}
 .filesrow svg{width:calc(18px*var(--s));height:calc(18px*var(--s));color:var(--accent)}
 .filesrow .size{margin-left:auto;font-size:calc(11.5px*var(--s));color:var(--text3)}
-
-/* toast */
-#toast{position:absolute;bottom:calc(90px*var(--s));left:50%;transform:translateX(-50%);z-index:90;
+#toast{position:absolute;bottom:calc(84px*var(--s));left:50%;transform:translateX(-50%);z-index:200;
   padding:calc(10px*var(--s)) calc(22px*var(--s));border-radius:99px;font-size:calc(13px*var(--s));color:var(--text);
-  opacity:0;pointer-events:none;transition:opacity var(--dur)}
-#toast.show{opacity:1}
-
-/* ---------- landing chrome ---------- */
-#landing{position:fixed;inset:0;z-index:200;background:#0B1026;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity var(--dur)}
+#toast.show{opacity:1;visibility:visible}
+#wsflash{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:150;
+  font-size:calc(56px*var(--s));font-weight:300;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .5s}
+#wsflash.show{opacity:1}
+#landing{position:fixed;inset:0;z-index:300;background:#0B1026;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:26px;text-align:center;color:#E8EEF9;transition:opacity .6s;padding:20px}
 #landing.gone{opacity:0;pointer-events:none}
-#landing img{width:84px;height:84px;filter:drop-shadow(0 8px 24px rgba(76,141,255,.5))}
+#landing img{width:96px;height:96px;filter:drop-shadow(0 8px 24px rgba(76,141,255,.5))}
 #landing h1{font-size:52px;font-weight:700;letter-spacing:1px}
 #landing .tag{font-size:17px;opacity:.8}
 #landing .btns{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;justify-content:center}
@@ -394,40 +386,34 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
   #segC{display:none}
   .navpill span{display:none}
   .navpill{padding:0 calc(10px*var(--s))}
+  #wspill{display:none}
 }
 </style>
 </head>
 <body data-pack="day" data-mode="light">
-
 <div id="wall">
   <div id="planet"></div>
   <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice">
-    <path id="r1" fill="var(--ridge1)" opacity="1" d="M0,650 L90,600 L180,640 L300,540 L420,620 L560,500 L700,610 L840,560 L980,640 L1120,520 L1260,600 L1400,540 L1540,620 L1680,570 L1800,630 L1920,580 L1920,1080 L0,1080 Z"/>
-    <path id="r2" fill="var(--ridge2)" d="M0,760 L140,690 L260,740 L400,650 L540,730 L660,680 L800,750 L940,700 L1100,760 L1240,690 L1380,740 L1520,680 L1660,740 L1800,700 L1920,740 L1920,1080 L0,1080 Z"/>
-    <path id="r3" fill="var(--ridge3)" d="M0,880 L200,820 L360,870 L520,800 L700,860 L860,810 L1020,870 L1180,820 L1340,870 L1500,810 L1660,860 L1820,820 L1920,860 L1920,1080 L0,1080 Z"/>
-    <rect id="lake" x="0" y="960" width="1920" height="120" fill="url(#lakeg)"/>
-    <path id="r4" fill="var(--ridge4)" d="M0,1000 L300,960 L600,990 L900,950 L1200,985 L1500,950 L1800,985 L1920,970 L1920,1080 L0,1080 Z"/>
-    <path id="tree" fill="var(--tree)" transform="translate(150,1010)" d="M-7,-40 L7,-40 L9,8 L-9,8 Z M0,-250 L62,-120 L-62,-120 Z M0,-200 L80,-58 L-80,-58 Z M0,-140 L98,-5 L-98,-5 Z"/>
-    <defs>
-      <linearGradient id="lakeg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="var(--lake1)"/><stop offset="1" stop-color="var(--lake2)"/>
-      </linearGradient>
-    </defs>
+    <defs><linearGradient id="lakeg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--lake1)"/><stop offset="1" stop-color="var(--lake2)"/>
+    </linearGradient></defs>
+    <path fill="var(--ridge1)" d="M0,650 L90,600 L180,640 L300,540 L420,620 L560,500 L700,610 L840,560 L980,640 L1120,520 L1260,600 L1400,540 L1540,620 L1680,570 L1800,630 L1920,580 L1920,1080 L0,1080 Z"/>
+    <path fill="var(--ridge2)" d="M0,760 L140,690 L260,740 L400,650 L540,730 L660,680 L800,750 L940,700 L1100,760 L1240,690 L1380,740 L1520,680 L1660,740 L1800,700 L1920,740 L1920,1080 L0,1080 Z"/>
+    <path fill="var(--ridge3)" d="M0,880 L200,820 L360,870 L520,800 L700,860 L860,810 L1020,870 L1180,820 L1340,870 L1500,810 L1660,860 L1820,820 L1920,860 L1920,1080 L0,1080 Z"/>
+    <rect x="0" y="960" width="1920" height="120" fill="url(#lakeg)"/>
+    <path fill="var(--ridge4)" d="M0,1000 L300,960 L600,990 L900,950 L1200,985 L1500,950 L1800,985 L1920,970 L1920,1080 L0,1080 Z"/>
+    <path fill="var(--tree)" transform="translate(150,1010)" d="M-7,-40 L7,-40 L9,8 L-9,8 Z M0,-250 L62,-120 L-62,-120 Z M0,-200 L80,-58 L-80,-58 Z M0,-140 L98,-5 L-98,-5 Z"/>
   </svg>
 </div>
 <div id="brightness"></div>
-
 <div id="desktop">
-  <!-- desktop shortcuts -->
-  <div class="shortcut" style="top:9vmin" data-app="files"><div class="tile" id="sc1"></div><div class="lbl">This PC</div></div>
-  <div class="shortcut" style="top:calc(9vmin + 108px)" data-app="files"><div class="tile" id="sc2"></div><div class="lbl">Home</div></div>
-  <div class="shortcut" style="top:calc(9vmin + 216px)" data-toast="The Recycle Bin opens with the installed Files app."><div class="tile" id="sc3"></div><div class="lbl">Recycle Bin</div></div>
-  <div class="shortcut" style="top:calc(9vmin + 324px)" data-app="store"><div class="tile" id="sc4"></div><div class="lbl">Kova Store</div></div>
-  <div class="shortcut" style="top:calc(9vmin + 432px)" data-toast="The demo Browser is not part of this simulation."><div class="tile" id="sc5"></div><div class="lbl">Browser</div></div>
-
-  <!-- big clock -->
+  <div class="shortcut" style="top:8vmin" data-app="monitor"><div class="tile" id="sc1"></div><div class="lbl">This PC</div></div>
+  <div class="shortcut" style="top:calc(8vmin + 84px)" data-app="files"><div class="tile" id="sc2"></div><div class="lbl">Home</div></div>
+  <div class="shortcut" style="top:calc(8vmin + 168px)" data-toast="The Recycle Bin opens with the installed Files app."><div class="tile" id="sc3"></div><div class="lbl">Recycle Bin</div></div>
+  <div class="shortcut" style="top:calc(8vmin + 252px)" data-app="store"><div class="tile" id="sc4"></div><div class="lbl">Kova Store</div></div>
+  <div class="shortcut" style="top:calc(8vmin + 336px)" data-toast="The demo Browser is not part of this simulation."><div class="tile" id="sc5"></div><div class="lbl">Browser</div></div>
   <div id="bigclock" class="classic">
-    <div class="row"><span class="time" id="ckTime">10:24</span><span class="suffix" id="ckSuffix">AM</span></div>
+    <div class="trow"><span class="time" id="ckTime">10:24</span><span class="suffix" id="ckSuffix">AM</span></div>
     <div class="date" id="ckDate">Saturday, June 14, 2026</div>
     <div class="divider" id="ckDivider"><hr><span>✦</span><hr></div>
     <div class="tag">Dream&nbsp;&nbsp;•&nbsp;&nbsp;Create&nbsp;&nbsp;•&nbsp;&nbsp;Explore</div>
@@ -438,18 +424,16 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <div class="cap"></div>
     </div>
   </div>
-
-  <!-- top bar -->
   <div id="topbar">
     <div class="segment" id="segL">
-      <div class="brand"><img id="logoimg" alt="Kova"><span>Kova OS</span></div>
+      <div class="brand"><img alt="Kova" class="klogo"><span>Kova OS</span></div>
       <div class="vsep"></div>
       <div class="nav">
-        <button class="navpill active" data-nav="home"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Home</span></button>
-        <button class="navpill" data-nav="apps" onclick="togglePanel('launcher')"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Apps</span></button>
-        <button class="navpill" data-nav="system" onclick="togglePanel('quick')"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>System</span></button>
-        <button class="navpill" data-nav="media" onclick="togglePanel('notif')"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5 16 12l-6 3.5z" fill="currentColor" stroke="none"/></svg><span>Media</span></button>
-        <button class="navpill" data-toast="The Tools section is not available yet."><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 4.3a4.6 4.6 0 0 0-5.8 5.9L4 15.1a2.1 2.1 0 0 0 3 3l4.9-4.9a4.6 4.6 0 0 0 5.9-5.8l-2.9 2.9-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
+        <button class="navpill active"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Home</span></button>
+        <button class="navpill" onclick="togglePanel('launcher')"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Apps</span></button>
+        <button class="navpill" onclick="togglePanel('quick')"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>System</span></button>
+        <button class="navpill" onclick="togglePanel('notif')"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5 16 12l-6 3.5z" fill="currentColor" stroke="none"/></svg><span>Media</span></button>
+        <button class="navpill" onclick="togglePanel('keybinds')"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 4.3a4.6 4.6 0 0 0-5.8 5.9L4 15.1a2.1 2.1 0 0 0 3 3l4.9-4.9a4.6 4.6 0 0 0 5.9-5.8l-2.9 2.9-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
       </div>
     </div>
     <div class="segment" id="segC">
@@ -458,7 +442,9 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <span class="kbd">Ctrl + K</span>
     </div>
     <div class="segment" id="segR">
-      <div class="sico" id="themebtn" title="Toggle theme"><svg class="ico" viewBox="0 0 24 24" id="themico"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></div>
+      <div id="wspill" title="Workspaces: Super+1..9">WS <span id="wsnum">1</span></div>
+      <div class="vsep"></div>
+      <div class="sico" id="themebtn" title="Toggle theme (Super+T)"><svg class="ico" viewBox="0 0 24 24" id="themico"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></div>
       <div class="sico dim" title="Wi-Fi — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 9.5C8.3 5.1 15.7 5.1 20.5 9.5"/><path d="M6.8 13C9.9 10.4 14.1 10.4 17.2 13"/><path d="M10 16.4c1.2-.9 2.8-.9 4 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor" stroke="none"/></svg></div>
       <div class="sico dim" title="Bluetooth — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7.5 17 16.5 12 21V3l5 4.5-10 9"/></svg></div>
       <div class="sico dim" title="Sound — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5l5-4v13l-5-4H4z"/><path d="M15.5 9.3c1.6 1.3 1.6 4.1 0 5.4"/></svg></div>
@@ -468,36 +454,31 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <div class="avatar">K</div>
     </div>
   </div>
-
-  <!-- dock -->
-  <div class="glass" id="dock" style="position:absolute"></div>
-
-  <!-- panels -->
-  <div class="glass strong" id="launcher" style="display:none">
+  <div class="glass" id="dock"></div>
+  <div class="glass strong panel" id="launcher">
     <div class="sidebar">
-      <div class="userchip"><div class="av">K</div><div><div class="n">Kova User</div><div class="s"><span class="dot"></span>Online (demo)</div></div></div>
+      <div class="userchip"><div class="av">K</div><div><div class="n">Kova User</div><div class="s"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#2FBF71;display:inline-block"></span>Online (demo)</div></div></div>
       <div class="navitem active" data-view="home"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</div>
       <div class="navitem" data-view="favorites"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.5 5.7.6-4.3 4 1.2 5.9L12 16.6 6.9 19.5l1.2-5.9-4.3-4 5.7-.6z"/></svg>Favorites</div>
       <div class="navitem" data-view="all"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>All Apps</div>
       <div style="flex:1"></div>
       <div class="poweritem" onclick="openApp('terminal')"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15.5H17"/></svg>Terminal</div>
-      <div class="poweritem" data-toast="Lock, logout and restart arrive with the session milestone."><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 5.8a8 8 0 1 0 10 0"/></svg>Power Menu</div>
+      <div class="poweritem" onclick="togglePanel('power')"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 5.8a8 8 0 1 0 10 0"/></svg>Power Menu</div>
     </div>
     <div class="content">
       <div class="contenthead"><div class="t" id="launchT">Pinned Apps</div><div class="link" id="allAppsLink">All Apps <svg class="ico" style="width:13px;height:13px;display:inline" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div></div>
       <div class="appgrid" id="appgrid"></div>
-      <div class="contenthead" style="margin-top:calc(16px*var(--s))"><div class="t" style="font-size:calc(15px*var(--s))">Recommended</div></div>
+      <div class="contenthead" style="margin-top:calc(14px*var(--s))"><div class="t" style="font-size:calc(14px*var(--s))">Recommended</div></div>
       <div id="reclist" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
     </div>
   </div>
-
-  <div class="glass strong" id="quick" style="display:none">
+  <div class="glass strong panel" id="quick">
     <div class="phead"><div class="t">Quick Settings</div><div class="sico" onclick="togglePanel('personal')" style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg></div></div>
     <div class="qrow">
-      <div class="qtoggle on" data-t="wifi" title="Wi-Fi (demo)"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 9.5C8.3 5.1 15.7 5.1 20.5 9.5"/><path d="M6.8 13C9.9 10.4 14.1 10.4 17.2 13"/><path d="M10 16.4c1.2-.9 2.8-.9 4 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+      <div class="qtoggle on" id="wifit" title="Wi-Fi (demo)"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 9.5C8.3 5.1 15.7 5.1 20.5 9.5"/><path d="M6.8 13C9.9 10.4 14.1 10.4 17.2 13"/><path d="M10 16.4c1.2-.9 2.8-.9 4 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor" stroke="none"/></svg></div>
       <div class="qtoggle" data-toast="Bluetooth is simulated without a real adapter."><svg class="ico" viewBox="0 0 24 24"><path d="M7 7.5 17 16.5 12 21V3l5 4.5-10 9"/></svg></div>
       <div class="qtoggle" data-toast="Sound is simulated without a real audio server."><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5l5-4v13l-5-4H4z"/><path d="M15.5 9.3c1.6 1.3 1.6 4.1 0 5.4"/><path d="M18.2 7.2c2.6 2.5 2.6 7.1 0 9.6"/></svg></div>
-      <div class="qtoggle on" id="darktoggle" title="Dark mode"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div>
+      <div class="qtoggle" id="darktoggle" title="Dark mode"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div>
     </div>
     <div class="qslider"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><input type="range" id="bright" min="20" max="100" value="100"><div class="qval" id="bval">100%</div></div>
     <div class="qslider"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5l5-4v13l-5-4H4z"/><path d="M15.5 9.3c1.6 1.3 1.6 4.1 0 5.4"/></svg><input type="range" class="off" id="vol" min="0" max="100" value="40"><div class="qval">—</div></div>
@@ -512,13 +493,11 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
         <div class="bar"><i></i></div></div>
     </div>
   </div>
-
-  <div class="glass strong" id="notif" style="display:none">
+  <div class="glass strong panel" id="notif">
     <div class="phead"><div class="t">Notifications</div><div class="link" onclick="clearNotifs()">Clear All</div></div>
     <div id="notiflist"></div>
   </div>
-
-  <div class="glass strong" id="personal" style="display:none">
+  <div class="glass strong panel" id="personal">
     <div class="phead"><div class="t">Personalise</div></div>
     <div class="lbl">THEME</div>
     <div class="packgrid" id="packgrid"></div>
@@ -546,607 +525,101 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <button data-w="system" id="wsys">System</button>
     </div>
   </div>
-
-  <div class="glass strong" id="scratch" style="display:none">
-    <div class="head"><svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M6.5 3.5h7L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V8H18"/></svg><span class="t">Scratchpad</span><span class="k">Ctrl+` to toggle</span></div>
+  <div class="glass strong panel" id="scratch">
+    <div class="head"><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 3.5h7L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V8H18"/></svg><span class="t">Scratchpad</span><span class="k">Ctrl+` to toggle</span></div>
     <textarea id="scratchta" placeholder="Quick notes live here. They are saved in this browser."></textarea>
   </div>
-
-  <!-- app windows -->
+  <div class="glass strong panel" id="power">
+    <div class="t">Power Menu</div>
+    <div class="poweritem" onclick="closeAll();lockScreen()"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock</div>
+    <div class="poweritem" data-toast="Logout arrives with the session milestone."><svg class="ico" viewBox="0 0 24 24"><path d="M9 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/><path d="M15 8l4 4-4 4M9 12h10"/></svg>Log Out</div>
+    <div class="poweritem" data-toast="Restart arrives with the session milestone."><svg class="ico" viewBox="0 0 24 24"><path d="M5.5 7.5A8 8 0 1 1 4.5 14"/><path d="M5.5 3v4.5H10"/></svg>Restart</div>
+    <div class="poweritem" data-toast="Shutdown arrives with the session milestone."><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 5.8a8 8 0 1 0 10 0"/></svg>Power Off</div>
+    <div class="poweritem" onclick="closeAll()"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Cancel</div>
+  </div>
+  <div class="glass strong panel" id="keybinds">
+    <div class="phead"><div class="t">Keybinds</div><div class="link" onclick="closeAll()">Close</div></div>
+    <div id="kblist"></div>
+  </div>
+  <div id="lock">
+    <div class="time" id="lockTime">10:24 AM</div>
+    <div class="date" id="lockDate">Saturday, June 14, 2026</div>
+    <div class="hint">Authentication arrives with the session milestone — this is a demo lock.</div>
+    <button class="btn" onclick="unlock()">Unlock</button>
+  </div>
   <div class="appwin" id="win-terminal">
-    <div class="winbar"><img alt=""><div class="t">Kova Terminal</div><div class="x" onclick="closeApp('terminal')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Kova Terminal</div><div class="x" onclick="closeApp('terminal')">✕</div></div>
     <div class="termbody" id="termout"></div>
     <div class="termin"><span>$</span><input id="terminput" autocomplete="off" spellcheck="false"></div>
   </div>
-
   <div class="appwin" id="win-settings">
-    <div class="winbar"><img alt=""><div class="t">Kova Settings</div><div class="x" onclick="closeApp('settings')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Kova Settings</div><div class="x" onclick="closeApp('settings')">✕</div></div>
     <div class="body"><div class="setgrid">
       <div class="setcard"><h3>Theme</h3><div class="packgrid" id="packgrid2" style="width:100%"></div></div>
       <div class="setcard"><h3>Typeface</h3><div class="choice" id="fontchoice2" style="flex-direction:column"><button data-f="Space Grotesk">Space Grotesk</button><button data-f="Quicksand">Quicksand</button><button data-f="Cascadia Mono">Cascadia Mono</button></div></div>
       <div class="setcard"><h3>Colour mode</h3><div class="choice" id="modechoice"><button data-m="light">Light</button><button data-m="dark">Dark</button><button data-m="system">System</button></div></div>
-      <div class="setcard"><h3>About Kova OS</h3><div style="font-size:13px;color:var(--text2);line-height:1.7">Version 0.1.0 (browser simulation)<br>Hostname: try-kova<br>Session: Kova shell (web demo)<br><br>Kova OS is an independent project, based on Fedora Linux, and is not affiliated with the Fedora Project, Red Hat or the Qt Company.</div></div>
+      <div class="setcard"><h3>About Kova OS</h3><div style="font-size:13px;color:var(--text2);line-height:1.7">Version 0.1.0 (browser simulation)<br>Hostname: try-kova<br><br>Kova OS is an independent project, based on Fedora Linux, and is not affiliated with the Fedora Project, Red Hat or the Qt Company.</div></div>
     </div></div>
   </div>
-
   <div class="appwin" id="win-monitor">
-    <div class="winbar"><img alt=""><div class="t">Kova System Monitor</div><div class="x" onclick="closeApp('monitor')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Kova System Monitor</div><div class="x" onclick="closeApp('monitor')">✕</div></div>
     <div class="body"><div class="monbody">
       <div class="monbar"><div class="lbl"><span>Processor</span><span class="v" id="mcpu">0%</span></div><div class="track"><i id="mcpub" style="width:0%"></i></div></div>
       <div class="monbar"><div class="lbl"><span>Memory</span><span class="v" id="mmem">0%</span></div><div class="track"><i id="mmemb" style="width:0%"></i></div></div>
       <div class="monbar"><div class="lbl"><span>Disk (root)</span><span class="v" id="mdisk">0%</span></div><div class="track"><i id="mdiskb" style="width:0%"></i></div></div>
-      <div style="font-family:'Cascadia Mono',monospace;font-size:12px;color:var(--text2)" id="mprocs"></div>
+      <div id="mprocs"></div>
     </div></div>
   </div>
-
   <div class="appwin" id="win-files">
-    <div class="winbar"><img alt=""><div class="t">Kova Files</div><div class="x" onclick="closeApp('files')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Kova Files</div><div class="x" onclick="closeApp('files')">✕</div></div>
     <div class="body"><div class="filesbody">
       <div class="filesside">
         <div class="filesitem active"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</div>
         <div class="filesitem"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Documents</div>
         <div class="filesitem"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15.5H17"/></svg>Downloads</div>
-        <div class="filesitem"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l3.5 3.5L16 13l4 4"/></svg>Pictures</div>
       </div>
       <div class="fileslist" id="fileslist"></div>
     </div></div>
   </div>
-
   <div class="appwin" id="win-store">
-    <div class="winbar"><img alt=""><div class="t">Kova Store</div><div class="x" onclick="closeApp('store')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Kova Store</div><div class="x" onclick="closeApp('store')">✕</div></div>
     <div class="body"><div class="setgrid" style="grid-template-columns:1fr">
       <div class="setcard"><h3>Discover applications</h3><div style="font-size:13px;color:var(--text2);line-height:1.7">The real Store installs Flatpak applications. In this browser simulation, the catalogue is static — install Kova OS to get the real thing.</div></div>
       <div class="setcard"><h3>Featured</h3>
-        <div class="recrow"><span class="av" style="width:34px;height:34px;border-radius:9px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M4.5 12h4l3-7 4 12 3-7h4"/></svg>Code Studio</span><div><div class="n">Code Studio</div><div class="c">Write better code</div></div></div>
-        <div class="recrow"><span class="av" style="width:34px;height:34px;border-radius:9px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l3.5 3.5L16 13l4 4"/></svg>Photos Pro</span><div><div class="n">Photos Pro</div><div class="c">Edit your photos</div></div></div>
-        <div class="recrow"><span class="av" style="width:34px;height:34px;border-radius:9px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>Calendar</span><div><div class="n">Calendar</div><div class="c">Schedule events</div></div></div>
+        <div class="recrow" style="padding:8px"><div><div class="n">Code Studio</div><div class="c">Write better code</div></div></div>
+        <div class="recrow" style="padding:8px"><div><div class="n">Photos Pro</div><div class="c">Edit your photos</div></div></div>
+        <div class="recrow" style="padding:8px"><div><div class="n">Calendar</div><div class="c">Schedule events</div></div></div>
       </div>
     </div></div>
   </div>
-
   <div class="appwin" id="win-welcome">
-    <div class="winbar"><img alt=""><div class="t">Welcome to Kova OS</div><div class="x" onclick="closeApp('welcome')">✕</div></div>
+    <div class="winbar"><img alt="Kova" class="klogo"><div class="t">Welcome to Kova OS</div><div class="x" onclick="closeApp('welcome')">✕</div></div>
     <div class="body"><div style="padding:28px 34px;max-width:640px">
       <h2 style="font-size:24px;color:var(--text)">Hello. Welcome to Kova OS.</h2>
-      <p style="margin-top:14px;font-size:14px;color:var(--text2);line-height:1.7">This guide sets your look, checks your network and shows you around. Everything it changes can be changed again later in Kova Settings.</p>
-      <p style="margin-top:10px;font-size:14px;color:var(--text2);line-height:1.7">Try the launcher (the grid button in the dock or <b>Ctrl+Space</b>), search with <b>Ctrl+K</b>, open <b>Quick Settings</b> from the top bar and toggle the theme with the sun button.</p>
+      <p style="margin-top:14px;font-size:14px;color:var(--text2);line-height:1.7">This short guide sets your look, checks your network and shows you around. Everything it changes can be changed again later in Kova Settings.</p>
+      <p style="margin-top:10px;font-size:14px;color:var(--text2);line-height:1.7">Try the launcher (<b>Super+Space</b> or the grid button in the dock), search with <b>Ctrl+K</b>, open <b>Quick Settings</b> from the top bar and press <b>Super+/</b> for all keybinds.</p>
     </div></div>
   </div>
-
   <div class="glass" id="toast"><span id="toasttext"></span></div>
+  <div id="wsflash">1</div>
 </div>
-
+<div id="lock">
+  <div class="time" id="lockTime">10:24 AM</div>
+  <div class="date" id="lockDate">Saturday, June 14, 2026</div>
+  <div class="hint">Authentication arrives with the session milestone — this is a demo lock.</div>
+  <button class="btn" onclick="unlock()">Unlock</button>
+</div>
 <div id="landing">
-  <img alt="Kova" id="herologo">
+  <img alt="Kova OS" id="herologo">
   <h1>Kova OS</h1>
   <div class="tag">A new desktop experience. Built on Linux.</div>
   <div class="btns">
     <button class="btn primary" id="trybtn">▶&nbsp; Try Kova OS in your browser</button>
     <a class="btn" href="https://github.com/beemnet-bee/kova-os/releases/tag/v0.1.0" target="_blank" rel="noopener">Download the ISO</a>
   </div>
-  <div class="hint">This is an interactive simulation of the Kova desktop running in your browser — nothing to download or install. The theme packs, typefaces, launcher, quick settings and the terminal all work. The real system boots from the install ISO below.</div>
+  <div class="hint">This is an interactive simulation of the Kova desktop running in your browser — nothing to download or install. Theme packs, typefaces, the launcher, quick settings, workspaces and a working demo terminal are all live. The real system boots from the install ISO below.</div>
 </div>
 <div id="trybadge">Browser simulation of Kova OS — <a href="https://github.com/beemnet-bee/kova-os" target="_blank" rel="noopener">Kova OS on GitHub</a></div>
-
-<script>
-/* ================= state ================= */
-const PACKS = {
-  day:   {label:"Day",    mode:"light", accent:"#2F7CF6", violet:"#7C5CFC"},
-  night: {label:"Night",  mode:"dark",  accent:"#4C8DFF", violet:"#9B7DFF"},
-  nord:  {label:"Nord",   mode:"dark",  accent:"#5E81AC", violet:"#81A1C1"},
-  rose:  {label:"Rose",   mode:"light", accent:"#C2598C", violet:"#8E4E9C"},
-  violet:{label:"Violet", mode:"dark",  accent:"#8B6BE8", violet:"#B57BEB"},
-  forest:{label:"Forest", mode:"light", accent:"#2E7D5B", violet:"#55906F"},
-};
-const state = Object.assign({
-  pack:"day", mode:"light", font:"Space Grotesk", clock:"classic", scale:0.85,
-  wifi:true, dark:false, brightness:100,
-  widgets:{clock:false, system:false},
-  view:"home", search:"", notifs:[
-    {app:"System Update", sum:"New update is available!", kind:"blue", time:"2m ago"},
-    {app:"Backup Complete", sum:"Your files are safely backed up.", kind:"green", time:"10m ago"},
-  ],
-}, JSON.parse(localStorage.getItem("kova-demo") || "{}"));
-const open = {launcher:false, quick:false, notif:false, personal:false, scratch:false};
-const appsOpen = {};
-
-function save(){ localStorage.setItem("kova-demo", JSON.stringify(state)); }
-
-/* ================= icons ================= */
-const APPSVG = {
-  browser:'<rect width="56" height="56" rx="17" fill="url(#agb)"/><circle cx="28" cy="28" r="13.5" stroke="#fff" stroke-width="3.6"/><path d="M15 28h26M28 15c-4.6 4.2-4.6 26 0 30M28 15c4.6 4.2 4.6 26 0 30" stroke="#fff" stroke-width="3.2"/><path d="M17 23.5c7.5-2.8 15 4.6 22.5 1.9" stroke="#8FE3B4" stroke-width="3.6"/><defs><linearGradient id="agb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6F1"/><stop offset="1" stop-color="#2563C9"/></linearGradient></defs>',
-  files:'<rect width="56" height="56" rx="17" fill="url(#agf)"/><path d="M11 19a4.5 4.5 0 0 1 4.5-4.5h7.5l4.5 5.5h12.5A4.5 4.5 0 0 1 44.5 24.5V40a4.5 4.5 0 0 1-4.5 4.5h-25A4.5 4.5 0 0 1 11 40z" fill="#fff" fill-opacity=".95"/><defs><linearGradient id="agf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BA9F5"/><stop offset="1" stop-color="#2563C9"/></linearGradient></defs>',
-  terminal:'<rect width="56" height="56" rx="17" fill="url(#agt)"/><path d="M16 21.5l8 7.5-8 7.5" stroke="#fff" stroke-width="3.8"/><path d="M28.5 41h14" stroke="#fff" stroke-width="3.8"/><defs><linearGradient id="agt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#171C26"/></linearGradient></defs>',
-  settings:'<rect width="56" height="56" rx="17" fill="url(#ags)"/><path d="M28 12.5 30 18l5.2-1.6 3.8 3.8L37.4 25l5.6 2v5.9L37.4 34l1.6 5.2-3.8 3.8L30 41.4l-2 5.6h-5.9l-2-5.6-5.2 1.6-3.8-3.8L14.6 34 9 32V26.1L14.6 24l-1.6-5.2 3.8-3.8L22 16.6l2-5.6z" fill="#4A5468"/><circle cx="28" cy="28" r="6.5" fill="#E8EDF6" stroke="#4A5468" stroke-width="3"/><defs><linearGradient id="ags" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E8EDF6"/></linearGradient></defs>',
-  store:'<rect width="56" height="56" rx="17" fill="url(#agst)"/><path d="M15.5 22h25l-2.2 19.5a3.5 3.5 0 0 1-3.5 3h-13.6a3.5 3.5 0 0 1-3.5-3z" fill="#fff" fill-opacity=".95"/><path d="M21.5 22v-3.5a6.5 6.5 0 0 1 13 0V22" stroke="#fff" stroke-width="3.6"/><defs><linearGradient id="agst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA0F2"/><stop offset="1" stop-color="#2456C9"/></linearGradient></defs>',
-  music:'<rect width="56" height="56" rx="17" fill="url(#agm)"/><path d="M24.5 35V17.5l17.5-3.2V32" stroke="#fff" stroke-width="3.8"/><circle cx="21.5" cy="36.5" r="4.6" fill="#fff"/><circle cx="38.5" cy="33.5" r="4.6" fill="#fff"/><defs><linearGradient id="agm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F75C7E"/><stop offset="1" stop-color="#C22E86"/></linearGradient></defs>',
-  videos:'<rect width="56" height="56" rx="17" fill="url(#agv)"/><path d="M23 19.5 42.5 30 23 40.5z" fill="#fff"/><defs><linearGradient id="agv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B6BF3"/><stop offset="1" stop-color="#6A35D9"/></linearGradient></defs>',
-  photos:'<rect width="56" height="56" rx="17" fill="url(#agp)"/><ellipse cx="28" cy="21" rx="5" ry="7.6" fill="#F2536D"/><ellipse cx="36.4" cy="25.6" rx="5" ry="7.6" fill="#F7A53C" transform="rotate(72 32 28)"/><ellipse cx="35.4" cy="33.4" rx="5" ry="7.6" fill="#3EC28F" transform="rotate(144 32 28)"/><ellipse cx="21.6" cy="33.4" rx="5" ry="7.6" fill="#3D8BEB" transform="rotate(216 32 28)"/><ellipse cx="19.6" cy="25.6" rx="5" ry="7.6" fill="#9B6BF3" transform="rotate(288 32 28)"/><defs><linearGradient id="agp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E8EDF6"/></linearGradient></defs>',
-  calendar:'<rect width="56" height="56" rx="17" fill="url(#agc)"/><rect x="11" y="13.5" width="34" height="30" rx="6" fill="#fff" stroke="#E4574C" stroke-width="2.8"/><path d="M11 21.5h34" stroke="#E4574C" stroke-width="2.8"/><text x="28" y="38" font-family="sans-serif" font-size="14" font-weight="700" fill="#E4574C" text-anchor="middle">14</text><path d="M19 9.5v5M37 9.5v5" stroke="#E4574C" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="agc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E8EDF6"/></linearGradient></defs>',
-  weather:'<rect width="56" height="56" rx="17" fill="url(#agw)"/><circle cx="22.5" cy="21.5" r="6.8" fill="#FFD34D"/><path d="M17 41a6.6 6.6 0 0 1 .8-13.3 8.8 8.8 0 0 1 17-2 6.9 6.9 0 0 1 .7 13.6z" fill="#fff"/><defs><linearGradient id="agw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63B3F5"/><stop offset="1" stop-color="#3B7BD6"/></linearGradient></defs>',
-  sparkle:'<rect width="56" height="56" rx="17" fill="url(#agsp)"/><path d="M28 12c1.4 9.2 5.8 13.6 15 15-9.2 1.4-13.6 5.8-15 15-1.4-9.2-5.8-13.6-15-15 9.2-1.4 13.6-5.8 15-15z" fill="#fff"/><defs><linearGradient id="agsp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B6BF3"/><stop offset="1" stop-color="#5B2ED9"/></linearGradient></defs>',
-  monitor:'<rect width="56" height="56" rx="17" fill="url(#agmo)"/><rect x="9" y="13" width="38" height="25" rx="3.5" fill="#fff" fill-opacity=".95"/><path d="M21.5 44h13M28 38.5V44" stroke="#fff" stroke-width="3.4"/><defs><linearGradient id="agmo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5F7CF9"/><stop offset="1" stop-color="#3A48C2"/></linearGradient></defs>',
-  code:'<rect width="56" height="56" rx="17" fill="url(#agcd)"/><path d="M22 21l-9 10 9 10M34 21l9 10-9 10" stroke="#fff" stroke-width="3.8"/><path d="M31 17.5l-6 21" stroke="#8FD0FF" stroke-width="3.4"/><defs><linearGradient id="agcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5F7CF9"/><stop offset="1" stop-color="#3A48C2"/></linearGradient></defs>',
-  welcome:'<rect width="56" height="56" rx="17" fill="url(#agwl)"/><path d="M28 14c1.4 9.2 5.8 13.6 15 15-9.2 1.4-13.6 5.8-15 15-1.4-9.2-5.8-13.6-15-15 9.2-1.4 13.6-5.8 15-15z" fill="#fff"/><defs><linearGradient id="agwl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43C79A"/><stop offset="1" stop-color="#1F8FBA"/></linearGradient></defs>',
-};
-const APPS = [
-  {id:"browser", name:"Browser", icon:"browser", cat:"Internet"},
-  {id:"files", name:"Files", icon:"files", cat:"System", app:"files"},
-  {id:"terminal", name:"Terminal", icon:"terminal", cat:"System", app:"terminal"},
-  {id:"settings", name:"Settings", icon:"settings", cat:"System", app:"settings"},
-  {id:"store", name:"Store", icon:"store", cat:"Utility", app:"store"},
-  {id:"music", name:"Music", icon:"music", cat:"Entertainment", toast:"Music is simulated without a real player."},
-  {id:"videos", name:"Videos", icon:"videos", cat:"Entertainment", toast:"Videos is simulated without a real player."},
-  {id:"photos", name:"Photos", icon:"photos", cat:"Graphics", toast:"Photos is simulated without real images."},
-  {id:"calendar", name:"Calendar", icon:"calendar", cat:"Productivity", toast:"Calendar arrives with the applications milestone."},
-  {id:"weather", name:"Weather", icon:"weather", cat:"Utility", toast:"Weather needs a configured provider; none is set in the demo."},
-];
-const RECOMMENDED = [
-  {icon:"code", name:"Code Studio", sub:"Write better code", toast:"Code Studio is a demo catalogue entry."},
-  {icon:"photos", name:"Photos Pro", sub:"Design better", toast:"Photos Pro is a demo catalogue entry."},
-  {icon:"chat", name:"Chat Lounge", sub:"Chat freely", toast:"Chat Lounge is a demo catalogue entry."},
-  {icon:"sparkle", name:"Game Hub", sub:"Play your games", toast:"Game Hub is a demo catalogue entry."},
-];
-
-/* ================= rendering ================= */
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-function appIcon(name){
-  return `<svg viewBox="0 0 56 56">${APPSVG[name]||APPSVG.store}</svg>`;
-}
-function icon(name, w){
-  const P = {
-    settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/>',
-    monitor:'<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 17v3.5"/>',
-    folder:'<path d="M3 7a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-    trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13.5h10L18 7"/>',
-    trashf:'<path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13.5h10L18 7"/><path d="M10 10.5v7M14 10.5v7"/>',
-    home:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/>',
-    music:'<path d="M9 17.5v-11l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
-    photos:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l3.5 3.5L16 13l4 4"/>',
-    calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>',
-    weather:'<circle cx="7.5" cy="7.5" r="2.5"/><path d="M7.5 2.5v1.2M2.5 7.5h1.2"/><path d="M8 20a3.5 3.5 0 0 1 .4-7 4.6 4.6 0 0 1 8.9-1.1A3.6 3.6 0 0 1 17.5 20z"/>',
-    sparkle:'<path d="M12 3c.8 5.2 3.2 8.2 9 9-5.8.8-8.2 3.8-9 9-.8-5.2-3.2-8.2-9-9 5.8-.8 8.2-3.8 9-9z"/>',
-    star:'<path d="M12 3.5l2.5 5.5 5.7.6-4.3 4 1.2 5.9L12 16.6 6.9 19.5l1.2-5.9-4.3-4 5.7-.6z"/>',
-    list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="4.5" cy="18" r="1.1"/>',
-    grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
-    chat:'<path d="M16 6a5.5 5.5 0 0 1 0 11H9l-4 3.5V12a5.5 5.5 0 0 1 5.5-6z"/><circle cx="10.5" cy="11.5" r="1"/><circle cx="14" cy="11.5" r="1"/>',
-    store:'<path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-    code:'<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>',
-    activity:'<path d="M3 13h4l3-7 4 12 3-7h4"/>',
-    cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
-    bell:'<path d="M6.5 10a5.5 5.5 0 0 1 11 0v4l1.5 3h-14l1.5-3z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
-    check:'<path d="M5 12.5 10 17.5 19 7.5"/>',
-    restart:'<path d="M5.5 7.5A8 8 0 1 1 4.5 14"/><path d="M5.5 3v4.5H10"/>',
-    info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>',
-    power:'<path d="M12 3v8"/><path d="M7 5.8a8 8 0 1 0 10 0"/>',
-  };
-  return `<svg class="ico" viewBox="0 0 24 24" style="width:${w||18}px;height:${w||18}px;flex-shrink:0">${P[name]||P.grid}</svg>`;
-}
-
-function renderLauncher(){
-  const grid = $("#appgrid");
-  const search = state.search.trim().toLowerCase();
-  let apps;
-  if(search) apps = APPS.filter(a => a.name.toLowerCase().includes(search));
-  else if(state.view === "favorites") apps = [];
-  else if(state.view === "all") apps = APPS;
-  else apps = APPS.filter(a => ["browser","files","terminal","settings","store","music","videos","photos","calendar","weather"].includes(a.id));
-  $("#launchT").textContent = search ? "Results" : (state.view==="home" ? "Pinned Apps" : state.view==="favorites" ? "Favorites" : "All Apps");
-  grid.innerHTML = apps.map(a =>
-    `<div class="apptile" data-id="${a.id}"><div class="ic">${appIcon(a.icon)}</div><div class="l">${a.name}</div></div>`).join("")
-    || `<div style="grid-column:1/-1;text-align:center;color:var(--text3);font-size:13px;padding:20px">No applications match your search.</div>`;
-  $$("#appgrid .apptile").forEach(t => t.onclick = () => launch(t.dataset.id));
-  const recs = (state.view==="home" && !search) ? RECOMMENDED : [];
-  $("#reclist").innerHTML = recs.map(r =>
-    `<div class="recrow" data-toast="${r.toast}">${appIcon(r.icon)}<div><div class="n">${r.name}</div><div class="c">${r.sub}</div></div></div>`).join("");
-  $$("#reclist .recrow").forEach(r => r.onclick = () => showToast(r.dataset.toast));
-  $$("#launcher .navitem").forEach(n => {
-    n.classList.toggle("active", n.dataset.view === (state.view==="all"?"all":state.view));
-    n.onclick = () => { state.view = n.dataset.view; renderLauncher(); };
-  });
-}
-
-function renderDock(){
-  const dock = $("#dock");
-  dock.innerHTML = `
-    <div class="ditem" id="docklaunch" title="Launcher"><svg viewBox="0 0 24 24" style="width:calc(24px*var(--s));height:calc(24px*var(--s))"><g class="ico" style="stroke-width:1.75"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></g></svg></div>
-    ${["browser","files","terminal","settings","store"].map(id=>{
-      const a = APPS.find(x=>x.id===id);
-      return `<div class="ditem" data-launch="${a.app||a.id}" title="${a.name}">${appIcon(a.icon)}</div>`;
-    }).join("")}
-    <div class="ditem" data-toast="Kova intelligence is a prototype." title="Kova intelligence">${appIcon("sparkle")}</div>
-    <div class="dsep"></div>
-    <div class="ditem" data-toast="The Recycle Bin opens with the installed Files app." title="Trash"><svg class="ico glyph" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13.5h10L18 7"/><path d="M10 10.5v7M14 10.5v7"/></svg></div>`;
-  $("#docklaunch").onclick = () => togglePanel("launcher");
-  $$("#dock .ditem").forEach(d => {
-    if(d.dataset.launch) d.onclick = () => openApp(d.dataset.launch);
-    else if(d.dataset.toast) d.onclick = () => showToast(d.dataset.toast);
-  });
-}
-
-function renderPersonal(){
-  $("#packgrid").innerHTML = Object.entries(PACKS).map(([id,p]) =>
-    `<div class="packtile ${state.pack===id?"selected":""}" data-pack="${id}" style="--pk1:${p.accent};--pk2:${p.violet}"><div class="sw"></div>${p.label}</div>`).join("");
-  $$("#packgrid .packtile").forEach(t => t.onclick = () => applyPack(t.dataset.pack));
-  $$("#fontchoice button").forEach(b => {
-    b.classList.toggle("selected", state.font === b.dataset.f);
-    b.onclick = () => { state.font = b.dataset.f; save(); applyFont(); renderPersonal(); };
-  });
-  $$("#clockchoice button").forEach(b => {
-    b.classList.toggle("selected", state.clock === b.dataset.c);
-    b.onclick = () => { state.clock = b.dataset.c; save(); applyClock(); renderPersonal(); };
-  });
-  $$("#scalechoice button").forEach(b => {
-    b.classList.toggle("selected", Math.abs(state.scale - +b.dataset.s) < .01);
-    b.onclick = () => { state.scale = +b.dataset.s; save(); applyScale(); renderPersonal(); };
-  });
-  $("#wclock").classList.toggle("selected", !!state.widgets.clock);
-  $("#wsys").classList.toggle("selected", !!state.widgets.system);
-  $("#wclock").onclick = () => { state.widgets.clock = !state.widgets.clock; save(); renderWidgets(); renderPersonal(); };
-  $("#wsys").onclick = () => { state.widgets.system = !state.widgets.system; save(); renderWidgets(); renderPersonal(); };
-}
-
-function renderNotifs(){
-  const list = $("#notiflist");
-  list.innerHTML = state.notifs.length ? state.notifs.map((n,i)=>
-    `<div class="nrow"><div class="ic ${n.kind}">${icon(n.kind==="green"?"check":"restart",17)}</div>
-     <div><div class="t">${n.app}</div><div class="b">${n.sum}</div></div><div class="time">${n.time}</div></div>`).join("")
-    : `<div class="empty">${icon("bell",30)}<div>No notifications</div><div style="font-size:11.5px;color:var(--text3)">Notifications from applications appear here.</div></div>`;
-}
-function clearNotifs(){ state.notifs = []; save(); renderNotifs(); }
-let toastTimer;
-function showToast(msg){
-  $("#toasttext").textContent = msg;
-  $("#toast").classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>$("#toast").classList.remove("show"), 3200);
-}
-
-/* ================= theming ================= */
-function applyPack(id){
-  state.pack = id;
-  const p = PACKS[id];
-  state.mode = p.mode;
-  document.body.dataset.pack = id;
-  document.body.dataset.mode = p.mode;
-  document.documentElement.style.setProperty("--accent", p.accent);
-  document.documentElement.style.setProperty("--violet", p.violet);
-  document.documentElement.style.setProperty("--accentSoft", hexSoft(p.accent));
-  save(); applyClock();
-  $$("#packgrid .packtile").forEach(t => t.classList.toggle("selected", t.dataset.pack === id));
-  $$("#packgrid2 .packtile").forEach(t => t.classList.toggle("selected", t.dataset.pack === id));
-}
-function hexSoft(hex){
-  const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
-  return `rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},0.14)`;
-}
-function applyMode(){
-  document.body.dataset.mode = state.mode;
-  save();
-  const dark = state.mode === "dark";
-  $("#themico").innerHTML = dark
-    ? '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
-    : '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>';
-}
-function applyFont(){
-  document.documentElement.style.setProperty("--font", `'${state.font}', sans-serif`);
-  save();
-}
-function applyScale(){
-  document.documentElement.style.setProperty("--s", state.scale);
-  save();
-}
-function applyClock(){
-  const big = $("#bigclock");
-  big.className = state.clock;
-  $("#ckAnalog").style.display = state.clock === "analog" ? "block" : "none";
-  ["ckTime","ckSuffix","ckDate","ckDivider"].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.style.display = state.clock === "minimal" && id !== "ckTime" && id !== "ckDate" ? "none" : "";
-  });
-  if(state.clock === "minimal") $("#ckDate").style.display = "";
-  save();
-}
-function applyWidgets(){
-  // widgets: clock small + system bars, bottom-left
-  let host = $("#widgets");
-  if(!host){
-    host = document.createElement("div");
-    host.id = "widgets";
-    host.style.cssText = "position:absolute;right:calc(44px*var(--s));bottom:calc(84px*var(--s));display:flex;flex-direction:column;gap:14px;z-index:10";
-    $("#desktop").appendChild(host);
-  }
-  host.innerHTML = "";
-  if(state.widgets.system){
-    host.insertAdjacentHTML("beforeend", `<div class="glass" style="width:calc(210px*var(--s));border-radius:calc(16px*var(--s));padding:calc(14px*var(--s))">
-      <div style="font-size:calc(12.5px*var(--s));font-weight:700;color:var(--text);margin-bottom:8px">System</div>
-      ${["CPU","Memory","Disk"].map(n=>`<div style="margin-bottom:9px"><div style="font-size:calc(11px*var(--s));color:var(--text2);margin-bottom:4px">${n} <span class="wv" data-n="${n}"></span></div>
-      <div style="height:5px;border-radius:99px;background:var(--sep);overflow:hidden"><i class="wb" data-n="${n}" style="display:block;height:100%;background:var(--accent);border-radius:99px;width:30%"></i></div></div>`).join("")}
-    </div>`);
-  }
-  if(state.widgets.clock){
-    host.insertAdjacentHTML("beforeend", `<div class="glass" style="width:calc(210px*var(--s));border-radius:calc(16px*var(--s));padding:calc(14px*var(--s));text-align:center">
-      <div style="font-size:calc(26px*var(--s));font-weight:500;color:var(--text)" class="wt">10:24 AM</div>
-      <div style="font-size:calc(11.5px*var(--s));color:var(--text2);margin-top:3px" class="wd">Sat, Jun 14</div></div>`);
-  }
-  tickWidgets();
-}
-function tickWidgets(){
-  const d = new Date();
-  $$(".wt").forEach(e => e.textContent = fmtTime(d, true));
-  $$(".wd").forEach(e => e.textContent = d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}));
-}
-
-/* ================= clock ================= */
-function fmtTime(d, withSuffix){
-  let h = d.getHours(), m = String(d.getMinutes()).padStart(2,"0");
-  const suffix = h >= 12 ? "PM" : "AM";
-  const h12 = h % 12 || 12;
-  return { main:`${h12}:${m}`, suffix, full:`${h12}:${m} ${suffix}`,
-    h24:`${String(h).padStart(2,"0")}:${m}` };
-}
-function tick(){
-  const d = new Date();
-  const t = fmtTime(d);
-  const loc = d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  const sloc = d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
-  $("#ckTime").textContent = t.main;
-  $("#ckSuffix").textContent = t.suffix;
-  $("#ckDate").textContent = loc;
-  $("#tbTime").textContent = t.full;
-  $("#tbDate").textContent = sloc;
-  // analog hands
-  const s = d.getSeconds(), m = d.getMinutes(), h = d.getHours() % 12;
-  const set = (id, deg) => { const e = $(id); if(e) e.style.transform = `rotate(${deg}deg)`; };
-  set("#hh", (h + m/60) * 30);
-  set("#mh", m * 6 + s * .1);
-  set("#sh", s * 6);
-  for(let i = 0; i < 12; i++){
-    const tick = $$("#bigclock .tick")[i];
-    if(tick){
-      const ang = i * 30 * Math.PI / 180, r = $("#bigclock .analog").offsetWidth / 2 - 16;
-      tick.style.left = `calc(50% + ${Math.sin(ang)*r}px - 1.5px)`;
-      tick.style.top = `calc(50% - ${Math.cos(ang)*r}px - 1.5px)`;
-    }
-  }
-  tickWidgets();
-}
-setInterval(tick, 1000);
-
-/* ================= panels ================= */
-function togglePanel(name){
-  const isOpen = open[name];
-  Object.keys(open).forEach(k => {
-    open[k] = false;
-    const el = document.getElementById(k === "scratch" ? "scratch" :
-      k === "quick" ? "quick" : k === "notif" ? "notif" : k === "personal" ? "personal" : "launcher");
-    el.classList.remove("open");
-    setTimeout(()=>{ if(!open[k]) el.style.display = "none"; }, 240);
-  });
-  if(!isOpen){
-    open[name] = true;
-    const el = document.getElementById(name === "scratch" ? "scratch" :
-      name === "quick" ? "quick" : name === "notif" ? "notif" : name === "personal" ? "personal" : "launcher");
-    el.style.display = "";
-    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
-    if(name === "launcher") renderLauncher();
-    if(name === "personal") renderPersonal();
-    if(name === "notif") renderNotifs();
-    if(name === "scratch") $("#scratchta").focus();
-  }
-}
-function closeAll(){ Object.keys(open).forEach(k => { open[k] = true; togglePanel(k); }); }
-
-function openApp(id){
-  const win = document.getElementById("win-" + id);
-  if(!win){ showToast("That application is not part of the simulation."); return; }
-  win.classList.add("open");
-  appsOpen[id] = true;
-  if(id === "terminal") $("#terminput").focus();
-}
-function closeApp(id){
-  document.getElementById("win-" + id).classList.remove("open");
-  delete appsOpen[id];
-}
-function launch(id){
-  const app = APPS.find(a => a.id === id);
-  if(app && app.app) openApp(app.app);
-  else if(app && app.toast) showToast(app.toast);
-  else showToast("That application is a prototype in this build.");
-  closeAll();
-}
-
-/* ================= terminal ================= */
-function termPrint(text, cls){
-  const out = $("#termout");
-  out.insertAdjacentHTML("beforeend", `<div class="line ${cls||""}">${text}</div>`);
-  out.scrollTop = out.scrollHeight;
-}
-$("#terminput")?.addEventListener("keydown", e => {
-  if(e.key !== "Enter") return;
-  const raw = e.target.value.trim();
-  e.target.value = "";
-  if(!raw) return;
-  termPrint(`<span class="cmd">$ ${raw}</span>`);
-  const [cmd, ...args] = raw.split(/\s+/);
-  const arg = args.join(" ");
-  const commands = {
-    help: () => "Commands: help, about, theme <day|night|nord|rose|violet|forest>, font <grotesk|quicksand|mono>, clock <classic|minimal|analog>, notify <text>, clear, echo <text>, date, uname, whoami, exit",
-    about: () => "Kova OS 0.1.0 (browser simulation)\nA new desktop experience. Built on Linux.\nThis is a web demo of the real desktop shell.",
-    theme: () => { if(PACKS[arg]){ applyPack(arg); return `Theme set to ${PACKS[arg].label}`; } return "Usage: theme <" + Object.keys(PACKS).join("|") + ">"; },
-    font: () => { const m = {grotesk:"Space Grotesk", quicksand:"Quicksand", mono:"Cascadia Mono"}[arg]; if(!m) return "Usage: font <grotesk|quicksand|mono>"; state.font = m; applyFont(); renderPersonal(); return "Typeface set to " + m; },
-    clock: () => { if(["classic","minimal","analog"].includes(arg)){ state.clock = arg; applyClock(); renderPersonal(); return "Clock design set to " + arg; } return "Usage: clock <classic|minimal|analog>"; },
-    notify: () => { if(!arg) return "Usage: notify <text>"; state.notifs.unshift({app:"Terminal", sum:arg, kind:"blue", time:"just now"}); renderNotifs(); return "Notification sent"; },
-    clear: () => { $("#termout").innerHTML = ""; return null; },
-    echo: () => arg,
-    date: () => new Date().toString(),
-    uname: () => "KovaOS try-kova 0.1.0 web-simulation x86_64",
-    whoami: () => "kova",
-    exit: () => { closeApp("terminal"); return null; },
-  };
-  const fn = commands[cmd.toLowerCase()];
-  const result = fn ? fn() : `kova: command not found: ${cmd}. Try "help".`;
-  if(result) termPrint(result, cmd.toLowerCase() === "clear" ? "sys" : "");
-});
-
-/* ================= files fake ================= */
-const FAKEFS = {
-  Home: [["Documents","dir"],["Downloads","dir"],["Music","dir"],["Pictures","dir"],["welcome.txt","12 KB"]],
-  Documents: [["notes.txt","4 KB"],["kova-design.md","18 KB"],["resume.pdf","120 KB"]],
-  Downloads: [["KovaOS-0.1.0.iso","2.6 GB"],["wallpaper-pack.tar.gz","24 MB"]],
-  Music: [["ambient-vibes.mp3","8 MB"]],
-  Pictures: [["screenshot.png","1.2 MB"],["mountains.jpg","4.5 MB"]],
-};
-let currentDir = "Home";
-function renderFiles(){
-  const list = $("#fileslist");
-  if(!list) return;
-  list.innerHTML = `<div class="filesrow" data-up="1">${icon("chevron-left",16)} ..</div>` +
-    (FAKEFS[currentDir]||[]).map(([n,s]) =>
-      `<div class="filesrow">${icon(FAKEFS[n]?"folder":"file",18)}${n}<span class="size">${FAKEFS[n]?"Folder":s}</span></div>`).join("");
-  $$("#fileslist .filesrow").forEach(r => r.onclick = () => {
-    if(r.dataset.up){ currentDir = "Home"; renderFiles(); return; }
-    const name = r.textContent.replace(/Folder|\d+ (\wB|KB|MB|GB)/g,"").trim();
-    if(FAKEFS[name]){ currentDir = name; renderFiles(); }
-  });
-}
-
-/* ================= monitor ================= */
-let cpuVal = 12;
-function tickMonitor(){
-  cpuVal = Math.max(4, Math.min(92, cpuVal + (Math.random()*18 - 9)));
-  const mem = 34 + Math.sin(Date.now()/9000)*6, disk = 41;
-  if(!$("#mcpu")) return;
-  $("#mcpu").textContent = Math.round(cpuVal) + "%";
-  $("#mcpub").style.width = cpuVal + "%";
-  $("#mmem").textContent = Math.round(mem) + "%";
-  $("#mmemb").style.width = mem + "%";
-  $("#mdisk").textContent = disk + "%";
-  $("#mdiskb").style.width = disk + "%";
-  $("#mprocs").innerHTML = [["kova-shell",cpuVal],["systemd",1.2],["pipewire",0.8],["sddm",0.5]]
-    .map(([n,v])=>`<div class="proc"><span class="n">${n}</span><span>${v.toFixed(1)} %</span></div>`).join("");
-}
-setInterval(tickMonitor, 1200);
-
-/* ================= events ================= */
-function togglePanel(name){
-  // same logic as above
-  const isOpen = open[name];
-  Object.keys(open).forEach(k => {
-    open[k] = false;
-    const map = {launcher:"#launcher", quick:"#quick", notif:"#notif", personal:"#personal", scratch:"#scratch"};
-    document.querySelector(map[k]).classList.remove("open");
-  });
-  if(!isOpen){
-    open[name] = true;
-    const map = {launcher:"#launcher", quick:"#quick", notif:"#notif", personal:"#personal", scratch:"#scratch"};
-    const el = document.querySelector(map[name]);
-    el.classList.add("open");
-    if(name === "launcher") renderLauncher();
-    if(name === "personal") renderPersonal();
-    if(name === "notif") renderNotifs();
-    if(name === "scratch") $("#scratchta").focus();
-  }
-}
-function closeAll(){ ["launcher","quick","notif","personal"].forEach(k => { if(open[k]) togglePanel(k); }); }
-
-document.addEventListener("keydown", e => {
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); togglePanel("launcher"); state.view="all"; renderLauncher(); setTimeout(()=>$("#search").focus(),50); }
-  else if((e.ctrlKey || e.metaKey) && e.code === "Space"){ e.preventDefault(); togglePanel("launcher"); }
-  else if((e.ctrlKey || e.metaKey) && e.key === "`"){ e.preventDefault(); togglePanel("scratch"); }
-  else if(e.key === "Escape"){ closeAll(); Object.keys(appsOpen).forEach(closeApp); }
-});
-$("#search")?.addEventListener("input", e => {
-  state.search = e.target.value;
-  if(!open.launcher) togglePanel("launcher");
-  state.view = "all"; renderLauncher();
-});
-$("#allAppsLink").onclick = () => { state.view = "all"; renderLauncher(); };
-$("#themebtn").onclick = () => { state.mode = state.mode === "dark" ? "light" : "dark"; document.body.dataset.mode = state.mode; applyMode(); save(); };
-$("#darktoggle").onclick = () => { state.mode = state.mode === "dark" ? "light" : "dark"; document.body.dataset.mode = state.mode; applyMode(); save(); };
-$("#darktile2").onclick = $("#darktoggle").onclick;
-$("#bright").oninput = e => {
-  state.brightness = +e.target.value;
-  e.target.style.setProperty("--v", state.brightness + "%");
-  $("#bval").textContent = state.brightness + "%";
-  $("#brightness").style.opacity = (100 - state.brightness) / 100 * 0.55;
-  save();
-};
-$$(".qtoggle").forEach(t => t.onclick = () => {
-  if(t.dataset.toast){ showToast(t.dataset.toast); return; }
-  t.classList.toggle("on");
-});
-$$(".qsmall .tile.unavail, .sico.dim").forEach(t => t.onclick = () => showToast("This capability is simulated without real hardware."));
-$$("[data-toast]").forEach(el => { if(el.tagName !== "BUTTON") el.onclick = () => showToast(el.dataset.toast); });
-$$("button[data-toast]").forEach(b => b.onclick = () => showToast(b.dataset.toast));
-$$(".shortcut").forEach(sc => sc.ondblclick = () => {
-  const id = sc.dataset.app;
-  if(id) openApp(id);
-});
-$$(".shortcut").forEach(sc => {
-  sc.onclick = () => {};
-  sc.addEventListener("click", () => {}, {once:false});
-});
-// Settings app mirrors
-$$("#packgrid2, #packgrid") // placeholders
-function renderSettingsApp(){
-  const g = $("#packgrid2");
-  if(!g) return;
-  g.innerHTML = Object.entries(PACKS).map(([id,p]) =>
-    `<div class="packtile ${state.pack===id?"selected":""}" data-pack="${id}" style="--pk1:${p.accent};--pk2:${p.violet}"><div class="sw"></div>${p.label}</div>`).join("");
-  $$("#packgrid2 .packtile").forEach(t => t.onclick = () => { applyPack(t.dataset.pack); renderSettingsApp(); });
-  $$("#fontchoice2 button").forEach(b => {
-    b.classList.toggle("selected", state.font === b.dataset.f);
-    b.onclick = () => { state.font = b.dataset.f; applyFont(); renderSettingsApp(); };
-  });
-  $$("#modechoice button").forEach(b => {
-    b.classList.toggle("selected", state.mode === b.dataset.m);
-    b.onclick = () => { state.mode = b.dataset.m; document.body.dataset.mode = state.mode; applyMode(); save(); renderSettingsApp(); };
-  });
-}
-const mo = new MutationObserver(() => { if($("#win-settings")?.classList.contains("open")) renderSettingsApp(); });
-mo.observe($("#win-settings"), {attributes:true});
-const mo2 = new MutationObserver(() => { if($("#win-files")?.classList.contains("open")) renderFiles(); });
-mo2.observe($("#win-files"), {attributes:true});
-
-/* ================= wallpaper theme for widgets ================= */
-function renderWidgets(){ applyWidgets(); }
-
-/* ================= boot ================= */
-function boot(){
-  // logo: use the orbit-ring symbol inline
-  const logo = `<svg viewBox="0 0 128 128"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset=".55" stop-color="#7C5CFC"/><stop offset="1" stop-color="#B45CF7"/></linearGradient></defs><rect x="16" y="22" width="96" height="92" rx="30" fill="url(#lg)"/><g stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M48 44V86"/><path d="M79 47 62 65l17 18"/></g></svg>`;
-  $("#logoimg").src = "data:image/svg+xml," + encodeURIComponent(logo.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
-  $("#herologo").src = $("#logoimg").src;
-  // dock brand in winbars
-  $$(".appwin .winbar img").forEach(img => img.src = $("#logoimg").src);
-  // desktop shortcut icons
-  $("#sc1").innerHTML = icon("monitor", 24);
-  $("#sc2").innerHTML = icon("home", 24);
-  $("#sc3").innerHTML = icon("trash", 24);
-  $("#sc4").innerHTML = appIcon("store").replace('viewBox="0 0 56 56"','viewBox="0 0 56 56" width="32" height="32"');
-  $("#sc5").innerHTML = appIcon("browser").replace('viewBox="0 0 56 56"','viewBox="0 0 56 56" width="32" height="32"');
-
-  document.body.dataset.pack = state.pack;
-  document.body.dataset.mode = state.mode;
-  document.documentElement.style.setProperty("--accent", PACKS[state.pack].accent);
-  document.documentElement.style.setProperty("--violet", PACKS[state.pack].violet);
-  document.documentElement.style.setProperty("--accentSoft", hexSoft(PACKS[state.pack].accent));
-  applyFont(); applyScale(); applyClock(); applyMode(); applyWidgets();
-  renderDock(); renderLauncher(); renderNotifs(); renderFiles();
-  $("#scratchta").value = localStorage.getItem("kova-scratch") || "";
-  $("#scratchta").addEventListener("input", e => localStorage.setItem("kova-scratch", e.target.value));
-  $("#bright").style.setProperty("--v", state.brightness + "%");
-  $("#brightness").style.opacity = (100 - state.brightness) / 100 * 0.55;
-  $("#bval").textContent = state.brightness + "%";
-  tick();
-  $("#trybtn").onclick = () => { $("#landing").classList.add("gone"); setTimeout(()=>$("#landing").remove(), 700); };
-  // demo welcome notification on first entry
-  setTimeout(()=>{ if(state.notifs.length) renderNotifs(); }, 100);
-}
-boot();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
