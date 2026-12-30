@@ -1,5 +1,8 @@
 # Kova OS
 
+<p align="center"><img src="branding/logo/kova-logo-main.png" alt="Kova OS" width="560"></p>
+
+
 **A new desktop experience. Built on Linux.**
 
 Kova OS is an in-development desktop operating system built on Fedora Linux

@@ -7,6 +7,12 @@ const PACKS = {
   violet:{label:"Violet", mode:"dark",  accent:"#8B6BE8", violet:"#B57BEB"},
   forest:{label:"Forest", mode:"light", accent:"#2E7D5B", violet:"#55906F"},
 };
+const memStore = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return memStore[k] !== undefined ? memStore[k] : null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k] = v; } },
+};
+
 let state = Object.assign({
   pack:"day", mode:"light", font:"Space Grotesk", clock:"classic", scale:0.85,
   brightness:100, workspace:1,
@@ -23,11 +29,6 @@ let activeApp = null;
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const memStore = {};
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return memStore[k] !== undefined ? memStore[k] : null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k] = v; } },
-};
 function save(){ store.set("kova-demo", JSON.stringify(state)); }
 
 const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><defs><linearGradient id="kt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="0.55" stop-color="#7C5CFC"/><stop offset="1" stop-color="#B45CF7"/></linearGradient><linearGradient id="kr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.25"/></linearGradient></defs><g transform="rotate(-18 64 64)"><path d="M8 78 A 58 30 0 0 1 120 50" stroke="url(#kr)" stroke-width="5" stroke-linecap="round"/></g><rect x="16" y="22" width="96" height="92" rx="30" fill="url(#kt)"/><rect x="17.5" y="23.5" width="93" height="89" rx="28.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/><g stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M48 44V86"/><path d="M79 47 62 65l17 18"/></g><g transform="rotate(-18 64 64)"><path d="M10 84 A 58 30 0 0 0 122 58" stroke="url(#kr)" stroke-width="5.5" stroke-linecap="round"/></g></svg>';
@@ -478,9 +479,8 @@ const mo2 = new MutationObserver(() => { if($("#win-files").classList.contains("
 mo2.observe($("#win-files"), {attributes:true});
 
 function enterDesktop(){
-  const logoURI = "data:image/svg+xml," + encodeURIComponent(LOGO_SVG);
-  $("#herologo").src = logoURI;
-  $$(".klogo").forEach(img => img.src = logoURI);
+  $("#herologo").src = "kova-logo.png";
+  $$(".klogo").forEach(img => img.src = "kova-mark.png");
   $("#sc1").innerHTML = icon("monitor", 22);
   $("#sc2").innerHTML = icon("home", 22);
   $("#sc3").innerHTML = icon("trash", 22);
