@@ -25,3 +25,4 @@ CMakeUserPresets.json
 # Operating system noise
 .DS_Store
 Thumbs.db
+.zcode-site/
