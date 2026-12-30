@@ -29,6 +29,12 @@ VM or on a test machine, not on a production computer.
 - Kova OS is an independent project, based on Fedora Linux, and is not
   affiliated with the Fedora Project, Red Hat or the Qt Company.
 
+## Try it first — no download needed
+
+Open the interactive browser simulation of the Kova desktop:
+**https://try-kova-l527.zai-ai.site** — theme packs, typefaces, the
+launcher, quick settings and a demo terminal all work right in the page.
+
 ## Installation
 
 1. Reassemble the ISO (GitHub limits each download to 2 GiB):

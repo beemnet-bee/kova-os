@@ -26,6 +26,13 @@ bootable, installable, maintainable distribution for everyday computers.
 - **Toolchain bootstrap** — a script that provides CMake, Ninja and Qt 6 in
   user space on machines without administrator access.
 
+## Try it in your browser
+
+**[Try Kova OS in your browser](https://try-kova-l527.zai-ai.site)** — an
+interactive simulation of the Kova desktop. Nothing to download: theme
+packs, typefaces, the launcher, quick settings, the scratchpad and a demo
+terminal all work in the page.
+
 ## Getting started
 
 Requirements: Linux, a C++20 compiler, Python 3, and either the Qt 6
