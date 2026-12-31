@@ -114,8 +114,8 @@ QtObject {
 
     // ---- Branding --------------------------------------------------------
     readonly property url logoSymbol: "qrc:/kova/logo/kova-symbol.svg"
-    readonly property url logoMarkLight: "qrc:/kova/logo/kova-mark-light.svg"
-    readonly property url logoMarkDark: "qrc:/kova/logo/kova-mark-dark.svg"
+    readonly property url logoMarkLight: "qrc:/kova/logo/kova-symbol.svg"
+    readonly property url logoMarkDark: "qrc:/kova/logo/kova-symbol.svg"
     readonly property url wallpaper: activePack.wallpaper
     // Pre-blurred copy of the wallpaper, rendered by the shell's image
     // provider and used by GlassPanel for the frosted-glass effect.
