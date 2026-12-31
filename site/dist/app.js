@@ -155,6 +155,12 @@ function renderNotifs(){
 function dismissNotif(i){ state.notifs.splice(i,1); save(); renderNotifs(); }
 function clearNotifs(){ state.notifs = []; save(); renderNotifs(); }
 let toastTimer;
+function goHome(){
+  closeAll();
+  switchWorkspace(1);
+  showToast("Back to the desktop — Workspace 1.");
+}
+$("#wspill").onclick = () => switchWorkspace(ws % 9 + 1);
 function showToast(msg){
   $("#toasttext").textContent = msg;
   $("#toast").classList.add("show");
