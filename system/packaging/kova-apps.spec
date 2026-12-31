@@ -5,7 +5,7 @@
 # SPDX-FileCopyrightText: Kova OS contributors
 
 Name:           kova-apps
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Applications for the Kova OS desktop
 License:        GPL-3.0-or-later

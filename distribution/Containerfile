@@ -5,7 +5,7 @@
 # the login manager. The result is an installable, atomic-updating OS image.
 #
 # Build from the repository root after downloading the RPM artifact into
-# dist/rpms/:  docker build -t ghcr.io/beemnet-bee/kova-os:0.1.0 -f distribution/Containerfile .
+# dist/rpms/:  docker build -t ghcr.io/beemnet-bee/kova-os:0.2.0 -f distribution/Containerfile .
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: Kova OS contributors

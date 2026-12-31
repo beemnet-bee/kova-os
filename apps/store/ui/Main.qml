@@ -27,7 +27,7 @@ ApplicationWindow {
 
             RowLayout {
                 Layout.fillWidth: true; spacing: Theme.px(12)
-                Image { width: Theme.px(34); height: width; source: Theme.logoSymbol
+                Image { width: Theme.px(84); height: Theme.px(18); fillMode: Image.PreserveAspectFit; source: Theme.logoSymbol
                         anchors.verticalCenter: parent.verticalCenter }
                 Text { text: qsTr("Kova Store"); font.family: Theme.fontFamily
                        font.pixelSize: Theme.px(22); font.weight: Font.Bold

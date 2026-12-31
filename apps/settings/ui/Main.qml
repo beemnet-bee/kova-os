@@ -43,7 +43,7 @@ ApplicationWindow {
                     spacing: Theme.px(10)
                     Layout.bottomMargin: Theme.px(18)
                     Image {
-                        width: Theme.px(30); height: width; source: Theme.logoSymbol
+                        width: Theme.px(88); height: Theme.px(18); fillMode: Image.PreserveAspectFit; source: Theme.logoSymbol
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
@@ -373,7 +373,7 @@ ApplicationWindow {
                         width: parent.width; spacing: Theme.px(8)
                         Row {
                             spacing: Theme.px(12)
-                            Image { width: Theme.px(56); height: width; source: Theme.logoSymbol }
+                            Image { width: Theme.px(150); height: Theme.px(32); fillMode: Image.PreserveAspectFit; source: Theme.logoSymbol }
                             ColumnLayout {
                                 Text { text: qsTr("Kova OS"); font.family: Theme.fontFamily
                                        font.pixelSize: Theme.px(24); font.weight: Font.Bold

@@ -58,19 +58,12 @@ Item {
 
                 Image {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Theme.px(28)
-                    height: width
+                    width: Theme.px(96)
+                    height: Theme.px(20)
+                    fillMode: Image.PreserveAspectFit
                     source: Theme.logoSymbol
                     sourceSize: Qt.size(width * 2, height * 2)
                     smooth: true
-                }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Kova OS")
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.px(14.5)
-                    font.weight: Font.Bold
-                    color: "#FFFFFF"
                 }
             }
 

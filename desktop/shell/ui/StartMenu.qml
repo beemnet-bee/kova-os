@@ -17,8 +17,8 @@ import Kova.Shell
 GlassPanel {
     id: root
 
-    readonly property real menuWidth: Theme.px(884)
-    readonly property real menuHeight: Theme.px(560)
+    readonly property real menuWidth: Theme.px(1060)
+    readonly property real menuHeight: Math.max(Theme.px(620), (parent ? parent.height * 0.75 : Theme.px(620)))
     readonly property real sidebarWidth: Theme.px(248)
 
     property bool powerMenuOpen: false

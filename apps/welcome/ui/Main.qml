@@ -28,7 +28,7 @@ ApplicationWindow {
 
             RowLayout {
                 Layout.fillWidth: true
-                Image { width: Theme.px(44); height: width; source: Theme.logoSymbol
+                Image { width: Theme.px(120); height: Theme.px(25); fillMode: Image.PreserveAspectFit; source: Theme.logoSymbol
                         anchors.verticalCenter: parent.verticalCenter }
                 ColumnLayout {
                     spacing: Theme.px(2)
