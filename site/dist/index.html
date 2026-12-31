@@ -162,16 +162,16 @@ body[data-mode="dark"] #planet{opacity:.4}
 .ditem.active::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .dsep{width:1px;height:calc(24px*var(--s));background:var(--sep)}
-.panel{position:absolute;z-index:60;opacity:0;visibility:hidden;pointer-events:none;
+.panel{position:absolute;z-index:120;opacity:0;visibility:hidden;pointer-events:none;
   transform:scale(.94) translateY(8px);
-  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur),left .28s var(--ease),width .28s var(--ease)}
 .panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1) translateY(0)}
 .panel .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(14px*var(--s))}
 .panel .phead .t{font-size:calc(17px*var(--s));font-weight:700;color:var(--text)}
 .lbl{font-size:calc(11px*var(--s));font-weight:600;letter-spacing:1.2px;color:var(--text3);
   margin:calc(12px*var(--s)) 0 calc(8px*var(--s))}
 #launcher{left:50%;bottom:calc(76px*var(--s));transform:translateX(-50%) scale(.96);transform-origin:center bottom;
-  width:calc(640px*var(--s));border-radius:calc(24px*var(--s));padding:calc(20px*var(--s));display:flex}
+  width:min(1120px,94vw);height:min(78vh,780px);min-height:75vh;background:linear-gradient(135deg,var(--glassStrong),var(--glassStrong));backdrop-filter:blur(30px);border-radius:calc(24px*var(--s));padding:calc(20px*var(--s));display:flex;flex-direction:row}
 #launcher.open{transform:translateX(-50%) scale(1)}
 #launcher .sidebar{width:calc(196px*var(--s));border-right:1px solid var(--sep);padding-right:calc(14px*var(--s));
   display:flex;flex-direction:column;flex-shrink:0}
@@ -188,12 +188,14 @@ body[data-mode="dark"] #planet{opacity:.4}
 .navitem:hover{background:var(--surfaceAlt)}
 .navitem.active{background:var(--accentSoft);color:var(--accent);font-weight:600}
 .navitem svg{width:calc(16px*var(--s));height:calc(16px*var(--s))}
-#launcher .content{flex:1;padding-left:calc(16px*var(--s));display:flex;flex-direction:column;min-width:0}
+#launcher .content{flex:1;padding-left:calc(16px*var(--s));display:flex;flex-direction:column;min-width:0;overflow-y:auto}
+#lsearch{margin:0 0 calc(4px*var(--s));height:calc(40px*var(--s));border-radius:calc(12px*var(--s));border:1px solid var(--sep);background:var(--surfaceAlt);color:var(--text);padding:0 calc(14px*var(--s));font-family:inherit;font-size:calc(13.5px*var(--s));outline:none;width:100%}
+#lsearch:focus{border-color:var(--accent)}
 .contenthead{display:flex;align-items:center;justify-content:space-between}
 .contenthead .t{font-size:calc(16px*var(--s));font-weight:700;color:var(--text)}
 .link{font-size:calc(12.5px*var(--s));color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px}
 .link:hover{color:var(--accent)}
-.appgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(4px*var(--s));margin-top:calc(10px*var(--s))}
+.appgrid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:min-content;gap:calc(4px*var(--s));margin-top:calc(10px*var(--s))}
 .apptile{display:flex;flex-direction:column;align-items:center;padding:calc(7px*var(--s)) 0;cursor:pointer;
   border-radius:calc(14px*var(--s));transition:background var(--dur)}
 .apptile:hover{background:var(--accentSoft)}
@@ -312,16 +314,23 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
 #lock .hint{font-size:calc(13px*var(--s));color:#fff;opacity:.75;margin-top:calc(10px*var(--s))}
 #lock .btn{margin-top:calc(12px*var(--s));padding:calc(10px*var(--s)) calc(26px*var(--s));border-radius:14px;
   background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:calc(14px*var(--s));cursor:pointer}
-.appwin{position:absolute;z-index:70;inset:calc(66px*var(--s)) calc(56px*var(--s)) calc(84px*var(--s));
+.appwin{position:absolute;z-index:70;top:calc(66px*var(--s));bottom:calc(84px*var(--s));left:calc(26px*var(--s));width:calc(100vw - 52px*var(--s));
   border-radius:calc(18px*var(--s));overflow:hidden;display:flex;flex-direction:column;
   background:var(--glassStrong);border:1px solid var(--glassBorder);backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);box-shadow:0 18px 48px var(--shadow);
   opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);
-  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur),left .28s var(--ease),width .28s var(--ease)}
 .appwin.open{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+.appwin.min{display:none}
+.appwin.max{left:calc(26px*var(--s));width:calc(100vw - 52px*var(--s));z-index:90}
+.appwin .resizer{position:absolute;top:calc(38px*var(--s));bottom:0;right:-3px;width:7px;cursor:ew-resize;z-index:5}
+.appwin .wbtn{width:calc(24px*var(--s));height:calc(24px*var(--s));border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:calc(13px*var(--s))}
+.appwin .wbtn:hover{background:var(--surfaceAlt);color:var(--text)}
+.batwrap,.clockstack,.avatar{cursor:pointer;border-radius:10px}
 .appwin .winbar{height:calc(38px*var(--s));display:flex;align-items:center;gap:calc(10px*var(--s));
   padding:0 calc(14px*var(--s));border-bottom:1px solid var(--sep);flex-shrink:0;background:var(--glassStrong)}
 .appwin .winbar img{width:calc(46px*var(--s));height:auto}
+#search,#search::placeholder{font-family:inherit;letter-spacing:inherit}
 .appwin .winbar .t{font-size:calc(13px*var(--s));font-weight:600;color:var(--text);flex:1}
 .appwin .winbar .x{width:calc(24px*var(--s));height:calc(24px*var(--s));border-radius:8px;display:flex;
   align-items:center;justify-content:center;cursor:pointer;color:var(--text2)}
@@ -341,6 +350,11 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
 .setcard .packgrid{width:100%}
 .setcard .choice{flex-direction:column}
 .setcard .choice button{text-align:left;padding:0 calc(12px*var(--s))}
+.setrow{display:flex;align-items:center;gap:calc(12px*var(--s));font-size:calc(13px*var(--s));color:var(--text)}
+.setrow input[type=range]{accent-color:var(--accent)}
+.setv{font-size:calc(12px*var(--s));color:var(--text2);min-width:36px;text-align:right}
+.choiced{font-family:inherit;font-size:calc(12.5px*var(--s));padding:calc(5px*var(--s)) calc(14px*var(--s));border-radius:99px;border:1px solid var(--sep);background:var(--surfaceAlt);color:var(--text);cursor:pointer}
+.choiced.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .monbody{padding:calc(20px*var(--s));display:flex;flex-direction:column;gap:calc(16px*var(--s))}
 .monbar .lbl{display:flex;justify-content:space-between;margin-bottom:calc(6px*var(--s));font-size:calc(13px*var(--s));color:var(--text)}
 .monbar .lbl .v{font-weight:600}
@@ -411,7 +425,7 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
 <div id="desktop">
   <div class="shortcut" style="top:8vmin" data-app="monitor"><div class="tile" id="sc1"></div><div class="lbl">This PC</div></div>
   <div class="shortcut" style="top:calc(8vmin + 84px)" data-app="files"><div class="tile" id="sc2"></div><div class="lbl">Home</div></div>
-  <div class="shortcut" style="top:calc(8vmin + 168px)" data-toast="The Recycle Bin opens with the installed Files app."><div class="tile" id="sc3"></div><div class="lbl">Recycle Bin</div></div>
+  <div class="shortcut" style="top:calc(8vmin + 168px)" data-app="files" data-toast="Trash — empty in the demo. Deleted files would land here."><div class="tile" id="sc3"></div><div class="lbl">Recycle Bin</div></div>
   <div class="shortcut" style="top:calc(8vmin + 252px)" data-app="store"><div class="tile" id="sc4"></div><div class="lbl">Kova Store</div></div>
   <div class="shortcut" style="top:calc(8vmin + 336px)" data-toast="The demo Browser is not part of this simulation."><div class="tile" id="sc5"></div><div class="lbl">Browser</div></div>
   <div id="bigclock" class="classic">
@@ -450,10 +464,10 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <div class="sico dim" title="Wi-Fi — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 9.5C8.3 5.1 15.7 5.1 20.5 9.5"/><path d="M6.8 13C9.9 10.4 14.1 10.4 17.2 13"/><path d="M10 16.4c1.2-.9 2.8-.9 4 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor" stroke="none"/></svg></div>
       <div class="sico dim" title="Bluetooth — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7.5 17 16.5 12 21V3l5 4.5-10 9"/></svg></div>
       <div class="sico dim" title="Sound — not in the simulation"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5l5-4v13l-5-4H4z"/><path d="M15.5 9.3c1.6 1.3 1.6 4.1 0 5.4"/></svg></div>
-      <div class="batwrap"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/></svg><span>87%</span></div>
+      <div class="batwrap" role="button" tabindex="0" onclick="togglePanel('quick')" title="Battery & power — quick settings"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/></svg><span>87%</span></div>
       <div class="vsep"></div>
-      <div class="clockstack"><div class="t" id="tbTime">10:24 AM</div><div class="d" id="tbDate">Sat, Jun 14</div></div>
-      <div class="avatar">K</div>
+      <div class="clockstack" role="button" tabindex="0" onclick="togglePanel('notif')" title="Notifications & calendar"><div class="t" id="tbTime">10:24 AM</div><div class="d" id="tbDate">Sat, Jun 14</div></div>
+      <div class="avatar" role="button" tabindex="0" onclick="showToast('Signed in as Kova User (demo session)')" title="Kova User">K</div>
     </div>
   </div>
   <div class="glass" id="dock"></div>
@@ -468,7 +482,7 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <div class="poweritem" onclick="togglePanel('power')"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 5.8a8 8 0 1 0 10 0"/></svg>Power Menu</div>
     </div>
     <div class="content">
-      <div class="contenthead"><div class="t" id="launchT">Pinned Apps</div><div class="link" id="allAppsLink">All Apps <svg class="ico" style="width:13px;height:13px;display:inline" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div></div>
+      <input id="lsearch" placeholder="Search apps and settings..." autocomplete="off"><div class="contenthead" style="margin-top:calc(10px*var(--s))"><div class="t" id="launchT">Pinned Apps</div><div class="link" id="allAppsLink">All Apps <svg class="ico" style="width:13px;height:13px;display:inline" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div></div>
       <div class="appgrid" id="appgrid"></div>
       <div class="contenthead" style="margin-top:calc(14px*var(--s))"><div class="t" style="font-size:calc(14px*var(--s))">Recommended</div></div>
       <div id="reclist" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
@@ -560,6 +574,12 @@ input[type=range].off{opacity:.4;cursor:not-allowed}
       <div class="setcard"><h3>Theme</h3><div class="packgrid" id="packgrid2" style="width:100%"></div></div>
       <div class="setcard"><h3>Typeface</h3><div class="choice" id="fontchoice2" style="flex-direction:column"><button data-f="Space Grotesk">Space Grotesk</button><button data-f="Quicksand">Quicksand</button><button data-f="Cascadia Mono">Cascadia Mono</button></div></div>
       <div class="setcard"><h3>Colour mode</h3><div class="choice" id="modechoice"><button data-m="light">Light</button><button data-m="dark">Dark</button><button data-m="system">System</button></div></div>
+      <div class="setcard"><h3>Sound</h3><div class="setrow"><span>Output volume</span><input type="range" id="volset" min="0" max="100" style="flex:1"><span class="setv" id="volval">70%</span></div></div>
+      <div class="setcard"><h3>Dock & desktop scale</h3><div class="setrow"><span>Interface scale</span><input type="range" id="scaleset" min="0.7" max="1.25" step="0.05" style="flex:1"><span class="setv" id="scaleval">85%</span></div></div>
+      <div class="setcard"><h3>Clock</h3><div class="choice" id="clockchoice" style="flex-direction:row"><button data-c="12">12-hour</button><button data-c="24">24-hour</button></div></div>
+      <div class="setcard"><h3>Notifications</h3><div class="setrow"><span>Do not disturb</span><button class="choiced" id="dndset">Off</button></div></div>
+      <div class="setcard"><h3>Network (simulated)</h3><div style="font-size:13px;color:var(--text2);line-height:1.8">Wi-Fi: <b>zai-guest</b> — connected<br>Wired: not connected<br><span style="font-size:12px">Real hardware comes with the installed OS.</span></div></div>
+      <div class="setcard"><h3>Displays (simulated)</h3><div style="font-size:13px;color:var(--text2);line-height:1.8">Resolution: <b>follows your window</b><br>Refresh: browser-driven<br>Scale: set under “Dock & desktop scale”</div></div>
       <div class="setcard"><h3>About Kova OS</h3><div style="font-size:13px;color:var(--text2);line-height:1.7">Version 0.1.0 (browser simulation)<br>Hostname: try-kova<br><br>Kova OS is an independent project, based on Fedora Linux, and is not affiliated with the Fedora Project, Red Hat or the Qt Company.</div></div>
     </div></div>
   </div>

@@ -177,6 +177,7 @@ function switchWorkspace(n){
   ws = n; state.workspace = n; save();
   $("#wsnum").textContent = n;
   (appsOpen[n]||[]).forEach(id => { const w = document.getElementById("win-"+id); if(w) w.classList.add("open"); });
+  tileWindows();
   const flash = $("#wsflash");
   flash.textContent = "Workspace " + n;
   flash.classList.add("show");
@@ -262,6 +263,9 @@ function tickWidgets(){
 
 function fmtTime(d){
   let h = d.getHours(), m = String(d.getMinutes()).padStart(2,"0");
+  if(state.clock12 === false){
+    return { main: String(h).padStart(2,"0") + ":" + m, suffix: "", full: String(h).padStart(2,"0") + ":" + m };
+  }
   const suffix = h >= 12 ? "PM" : "AM";
   const h12 = h % 12 || 12;
   return { main: h12 + ":" + m, suffix: suffix, full: h12 + ":" + m + " " + suffix };
@@ -317,21 +321,104 @@ function closeAll(){
   });
 }
 
+
+/* omarchy-style scrolling tiling: open windows sit side by side, equally
+   sized, resizable by dragging the right edge; minimize/maximize too. */
+function tileOrder(){
+  return (appsOpen[ws] || []).map(id => document.getElementById("win-" + id))
+    .filter(w => w && w.classList.contains("open") && !w.classList.contains("min")
+                 && !w.classList.contains("max"));
+}
+function tileWindows(){
+  const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+  const vis = tileOrder();
+  const top = 66 * s, bottom = 84 * s, pad = 26 * s, gap = 12 * s;
+  const x0 = pad, x1 = window.innerWidth - pad;
+  const y0 = top, h = window.innerHeight - top - bottom;
+  const n = vis.length;
+  vis.forEach((w, i) => {
+    if(n === 1){ w.style.left = x0 + "px"; w.style.width = (x1 - x0) + "px"; }
+    else{
+      const each = (x1 - x0 - gap * (n - 1)) / n;
+      w.style.left = (x0 + i * (each + gap)) + "px";
+      w.style.width = each + "px";
+    }
+    w.style.top = y0 + "px";
+    w.style.height = h + "px";
+    w.style.zIndex = 70 + i;
+  });
+}
+function windowButtons(){
+  $$(".appwin").forEach(w => {
+    const bar = w.querySelector(".winbar");
+    if(!bar || bar.querySelector(".wbtn")) return;
+    const id = w.id.replace("win-", "");
+    bar.insertAdjacentHTML("beforeend",
+      '<div class="wbtn" data-act="min" title="Minimize">–</div>' +
+      '<div class="wbtn" data-act="max" title="Maximize / restore">□</div>');
+    bar.querySelectorAll(".wbtn").forEach(b => {
+      b.onclick = () => {
+        if(b.dataset.act === "min"){ w.classList.remove("max"); w.classList.add("min"); showToast(id + " minimized — open it again from the dock."); }
+        else w.classList.toggle("max");
+        tileWindows();
+      };
+    });
+    const r = document.createElement("div");
+    r.className = "resizer"; w.appendChild(r);
+    let st = null;
+    r.addEventListener("pointerdown", e => {
+      if(w.classList.contains("max")) return;
+      const order = tileOrder(), i = order.indexOf(w);
+      if(i < 0) return;
+      st = { w, i, x: e.clientX, w0: w.getBoundingClientRect().width,
+             nb: order[i + 1] || null, nb0: order[i + 1] ? order[i + 1].getBoundingClientRect().width : 0 };
+      r.setPointerCapture(e.pointerId);
+    });
+    r.addEventListener("pointermove", e => {
+      if(!st) return;
+      const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+      const minW = 300 * s;
+      const x1 = window.innerWidth - 26 * s;
+      let nw = Math.max(minW, Math.min(st.w0 + (e.clientX - st.x), x1 - st.w.getBoundingClientRect().left));
+      st.w.style.width = nw + "px";
+      st.w.style.transition = "none";
+      if(st.nb){
+        const shift = nw - st.w0;
+        st.nb.style.width = Math.max(minW, st.nb0 - shift) + "px";
+        st.nb.style.left = (st.w.getBoundingClientRect().right + 12 * s) + "px";
+        st.nb.style.transition = "none";
+      }
+    });
+    const end = () => { if(st){ st.w.style.transition = ""; if(st.nb) st.nb.style.transition = ""; st = null; } };
+    r.addEventListener("pointerup", end);
+    r.addEventListener("pointercancel", end);
+  });
+}
+
 function openApp(id){
   const win = document.getElementById("win-" + id);
   if(!win){ showToast("That application is not part of the simulation."); return; }
+  const wasMin = win.classList.contains("min");
+  win.classList.remove("min");
   win.classList.add("open");
   appsOpen[ws] = appsOpen[ws] || [];
   if(!appsOpen[ws].includes(id)) appsOpen[ws].push(id);
   activeApp = id;
-  if(id === "terminal") $("#terminput").focus();
+  if(id === "terminal" && !wasMin) $("#terminput").focus();
+  windowButtons();
+  tileWindows();
 }
 function closeApp(id){
   const w = document.getElementById("win-" + id);
   if(w) w.classList.remove("open");
   if(appsOpen[ws]) appsOpen[ws] = appsOpen[ws].filter(x => x !== id);
   if(activeApp === id) activeApp = null;
+  tileWindows();
 }
+$("#lsearch").addEventListener("input", e => {
+  state.search = e.target.value;
+  renderLauncher();
+});
 function launch(id){
   const app = APPS.find(a => a.id === id);
   if(app && app.app) openApp(app.app);
@@ -463,7 +550,8 @@ $$(".qsmall .tile.unavail, .sico.dim").forEach(t => t.onclick = () => showToast(
 $$("[data-toast]").forEach(el => el.addEventListener("click", () => showToast(el.dataset.toast)));
 $$(".shortcut").forEach(sc => sc.onclick = () => {
   const id = sc.dataset.app;
-  if(id) openApp(id); else if(sc.dataset.toast) showToast(sc.dataset.toast);
+  if(id) openApp(id);
+  if(sc.dataset.toast) showToast(sc.dataset.toast);
 });
 function renderSettingsApp(){
   const g = $("#packgrid2");
@@ -478,6 +566,21 @@ function renderSettingsApp(){
     b.classList.toggle("selected", state.mode === b.dataset.m);
     b.onclick = () => { state.mode = b.dataset.m; document.body.dataset.mode = state.mode; applyMode(); save(); renderSettingsApp(); };
   });
+  const vol = $("#volset"), svol = state.volume ?? 70;
+  if(vol){ vol.value = svol; $("#volval").textContent = svol + "%";
+    vol.oninput = () => { state.volume = +vol.value; $("#volval").textContent = vol.value + "%"; save(); }; }
+  const sc = $("#scaleset");
+  if(sc){ sc.value = state.scale; $("#scaleval").textContent = Math.round(state.scale * 100) + "%";
+    sc.oninput = () => { state.scale = +sc.value; $("#scaleval").textContent = Math.round(state.scale * 100) + "%";
+      document.documentElement.style.setProperty("--s", state.scale); save(); }; }
+  $$("#clockchoice button").forEach(b => {
+    b.classList.toggle("selected", (state.clock12 ? "12" : "24") === b.dataset.c);
+    b.onclick = () => { state.clock12 = b.dataset.c === "12"; save(); renderSettingsApp(); tick(); };
+  });
+  const dnd = $("#dndset");
+  if(dnd){ dnd.classList.toggle("on", !!state.dnd); dnd.textContent = state.dnd ? "On" : "Off";
+    dnd.onclick = () => { state.dnd = !state.dnd; save(); renderSettingsApp();
+      showToast(state.dnd ? "Do Not Disturb on — notifications are held." : "Do Not Disturb off."); }; }
 }
 const mo = new MutationObserver(() => { if($("#win-settings").classList.contains("open")) renderSettingsApp(); });
 mo.observe($("#win-settings"), {attributes:true});
